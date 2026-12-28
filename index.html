@@ -163,7 +163,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.22808, "USD": 1337.87, "EUR": 1427.82, "VND": 0.051516, "THB": 39.3375, "TWD": 40.4814, "CNY": 200.565, "HKD": 170.684, "PHP": 20.7737, "SGD": 1028.02, "MYR": 321.217, "IDR": 0.0724819, "GBP": 1708.21, "CHF": 1547.03, "AUD": 870.329, "NZD": 718.976, "CAD": 931.275, "TRY": 25.9062, "CZK": 58.2001, "HUF": 3.90527, "MOP": 165.717, "KHR": 0.328802, "LAK": 0.0595032, "MNT": 0.370089, "INR": 14.3118, "AED": 364.284, "DKK": 190.966, "NOK": 134.459, "SEK": 127.233, "PLN": 321.835, "RON": 266.968, "RSD": 12.185, "ALL": 16.1131, "BAM": 730.438, "MKD": 23.3689, "RUB": 16.2196, "GEL": 519.299, "AMD": 3.75342, "AZN": 787.214, "KZT": 2.94205, "UZS": 0.109828, "NPR": 8.97688, "LKR": 4.01004, "MVR": 86.762, "PKR": 4.85105, "BDT": 10.6901, "BND": 1028.58, "QAR": 367.547, "SAR": 356.765, "OMR": 3475.89, "BHD": 3549.67, "KWD": 4314.32, "JOD": 1890.18, "ILS": 403.362, "EGP": 24.8536, "MAD": 130.361, "TND": 429.424, "KES": 10.2992, "TZS": 0.481421, "UGX": 0.310001, "RWF": 0.906969, "ZAR": 74.9734, "NAD": 75.0078, "ZMW": 58.8075, "MUR": 28.2788, "SCR": 92.3293, "MGA": 0.289384, "MXN": 67.1615, "BRL": 235.785, "ARS": 0.821283, "CLP": 1.31407, "PEN": 382.62, "COP": 0.392582, "BOB": 115.433, "PYG": 0.217215, "UYU": 32.3939, "CRC": 3.00638, "GTQ": 174.611, "DOP": 22.0117, "JMD": 8.47397, "BSD": 1337.87, "XPF": 12.0042}, STAMP="2026년 12월 29일 01:45", BUILT=1798476326790;
+const RATES={"JPY": 8.22758, "USD": 1337.87, "EUR": 1427.82, "VND": 0.051516, "THB": 39.3375, "TWD": 40.4814, "CNY": 200.565, "HKD": 170.686, "PHP": 20.7737, "SGD": 1028.02, "MYR": 321.217, "IDR": 0.0724819, "GBP": 1707.99, "CHF": 1547.39, "AUD": 870.442, "NZD": 719.13, "CAD": 931.275, "TRY": 25.9052, "CZK": 58.2034, "HUF": 3.90521, "MOP": 165.719, "KHR": 0.328802, "LAK": 0.0595032, "MNT": 0.370089, "INR": 14.3118, "AED": 364.284, "DKK": 190.969, "NOK": 134.451, "SEK": 127.226, "PLN": 321.882, "RON": 266.973, "RSD": 12.185, "ALL": 16.1131, "BAM": 730.318, "MKD": 23.3689, "RUB": 16.2196, "GEL": 519.299, "AMD": 3.75342, "AZN": 787.214, "KZT": 2.94205, "UZS": 0.109828, "NPR": 8.97688, "LKR": 4.01004, "MVR": 86.762, "PKR": 4.85105, "BDT": 10.6901, "BND": 1028.58, "QAR": 367.547, "SAR": 356.765, "OMR": 3475.89, "BHD": 3549.67, "KWD": 4314.32, "JOD": 1890.18, "ILS": 403.362, "EGP": 24.8536, "MAD": 130.361, "TND": 429.424, "KES": 10.2992, "TZS": 0.481421, "UGX": 0.310001, "RWF": 0.906969, "ZAR": 74.9961, "NAD": 75.0078, "ZMW": 58.8075, "MUR": 28.2788, "SCR": 92.3293, "MGA": 0.289384, "MXN": 67.2195, "BRL": 236.01, "ARS": 0.821283, "CLP": 1.31366, "PEN": 382.62, "COP": 0.392634, "BOB": 115.433, "PYG": 0.217215, "UYU": 32.3939, "CRC": 3.00638, "GTQ": 174.611, "DOP": 22.0117, "JMD": 8.47397, "BSD": 1337.87, "XPF": 12.0042}, STAMP="2026년 12월 29일 02:02", BUILT=1798477335782;
 let liveAt=0,failed=false;
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
@@ -471,10 +471,10 @@ function tag(s,dec){ // "1.280" "12,90" "35K" 같은 표기를 숫자로
   return m[2].length<=Math.max(dec,k>1?2:0)?+(m[1].replace(/[.,]/g,"")+"."+m[2])*k:NaN}
 function prices(words,dec){
   const out=[],ws=[];
-  for(const w of words){ // "¥1," "280"처럼 쪼개진 가격은 다시 붙인다
+  for(const w of words){ // "¥1," "280"이나 "4," "20"처럼 쪼개진 가격은 다시 붙인다
     const p=ws[ws.length-1],h=p?p.y1-p.y0:0,n=w.y1-w.y0;
-    if(p&&/^\D?\d{1,3}([.,]\d{3})*[.,]?$/.test(p.text)&&/^\d{3}(?!\d)/.test(w.text)&&w.x0-p.x1<h*.45&&w.x0>p.x0&&n>h*.5&&n<h*1.4&&Math.abs((w.y0+w.y1-p.y0-p.y1)/2)<h*.3)
-      ws[ws.length-1]={text:p.text.replace(/[.,]$/,"")+","+w.text,c:Math.min(p.c,w.c),x0:p.x0,x1:w.x1,y0:Math.min(p.y0,w.y0),y1:Math.max(p.y1,w.y1)};
+    if(p&&(/^\D?\d{1,3}([.,]\d{3})*[.,]?$/.test(p.text)&&/^\d{3}(?!\d)/.test(w.text)||dec===2&&/^\D?\d[\d.,]*[.,]$/.test(p.text)&&/^\d\d(?!\d)/.test(w.text))&&w.x0-p.x1<h*.45&&w.x0>p.x0&&n>h*.5&&n<h*1.4&&Math.abs((w.y0+w.y1-p.y0-p.y1)/2)<h*.3)
+      ws[ws.length-1]={text:(/[.,]$/.test(p.text)?p.text:p.text+",")+w.text,c:Math.min(p.c,w.c),x0:p.x0,x1:w.x1,y0:Math.min(p.y0,w.y0),y1:Math.max(p.y1,w.y1)};
     else ws.push({...w,text:w.text.trim()})}
   ws.forEach((w,i)=>{const t=w.text;if(w.used)return;
     if(/%|off|\d[:\/]\d|\d-\d+-/i.test(t))return;
@@ -499,7 +499,14 @@ const over=(a,b)=>{const x=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),y=Math.min(a.
 function vote(all){ // 같은 자리에서 읽은 숫자끼리 모아 가장 믿을 만한 값 하나만 남긴다. sure: 읽을 때마다 같았다
   const g=[];for(const o of all){const m=g.find(m=>m.some(q=>over(q,o)));m?m.push(o):g.push([o])}
   return g.map(m=>{const by={};for(const o of m)(by[o.v]=by[o.v]||[]).push(o);
-    const a=Object.values(by).sort((p,q)=>q.reduce((n,o)=>n+30+o.c,0)-p.reduce((n,o)=>n+30+o.c,0))[0].sort((p,q)=>q.c-p.c);return{...a[0],n:a.length,sure:a.length===m.length&&a[0].c>=60}})}
+    if(DEC(S.code)===2)for(const v in by){const d=+(v/100).toFixed(4);if(by[d]){by[d].push(...by[v].map(o=>({...o,v:d,guess:true})));delete by[v]}} // 1.35와 135로 엇갈리면 소수점을 놓친 것이다
+    const a=Object.values(by).sort((p,q)=>q.reduce((n,o)=>n+30+o.c,0)-p.reduce((n,o)=>n+30+o.c,0))[0].sort((p,q)=>q.c-p.c);return{...a[0],n:a.length,sure:a.length===m.length&&!a.some(o=>o.guess)&&a[0].c>=60}})}
+function order(a){ // 사진에 보이는 순서: 윗줄부터, 왼쪽에서 오른쪽. 기울어진 줄은 옆 가격과 높이를 견줘 잇는다
+  const y=o=>(o.y0+o.y1)/2,x=o=>(o.x0+o.x1)/2,rows=[];
+  for(const o of[...a].sort((p,q)=>y(p)-y(q))){
+    const fit=rows.map(m=>{const n=m.reduce((p,q)=>Math.abs(x(q)-x(o))<Math.abs(x(p)-x(o))?q:p),side=o.x0>=n.x1||o.x1<=n.x0;return[side?Math.abs(y(n)-y(o))/Math.max(n.y1-n.y0,o.y1-o.y0):9,m]}).sort((p,q)=>p[0]-q[0])[0];
+    fit&&fit[0]<.9?fit[1].push(o):rows.push([o])}
+  return rows.sort((p,q)=>p.reduce((n,o)=>n+y(o),0)/p.length-q.reduce((n,o)=>n+y(o),0)/q.length).flatMap(m=>m.sort((p,q)=>p.x0-q.x0))}
 let ocr=null,job=0,P=null,rest; // P: 지금 사진 {img, a: 찾은 가격, s: 고른 순서}
 function reader(){
   clearTimeout(rest);
@@ -528,7 +535,7 @@ async function look(b,tap){
   try{const a=await read(b);if(me!==job||p!==P)return;
     const add=a.filter(o=>!P.a.some(q=>q.v===o.v&&over(q,o)));
     P.a=P.a.filter(q=>!add.some(o=>over(q,o)));P.s=P.s.filter(o=>P.a.includes(o)); // 다시 읽은 자리는 새 값으로 바꾼다
-    P.a=[...P.a,...add].slice(0,tap?20:10);if(P.a.length===1&&P.a[0].sure)P.s=[...P.a]; // 확실할 때만 미리 고른다
+    P.a=order([...P.a,...add].slice(0,tap?20:10));if(P.a.length===1&&P.a[0].sure)P.s=[...P.a]; // 확실할 때만 미리 고른다
    
     scanned(P.a.length?(tap&&!add.length?"새로 찾은 가격이 없어요. 더 가까이서 다시 찍어 보세요.":HELP):"가격을 찾지 못했어요. 숫자를 누르거나, 더 가까이서 밝게 다시 찍어 보세요.")}
   catch(e){if(me===job)scanned(navigator.onLine?"사진을 읽지 못했어요. 다시 찍어 보세요.":"처음 한 번은 인터넷이 필요해요. 연결된 곳에서 한 번 쓰면 다음부터는 없어도 돼요.")}}
