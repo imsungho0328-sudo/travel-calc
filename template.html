@@ -58,15 +58,17 @@ h2{font-size:20px;margin:0;font-weight:600}
 .bar{height:10px;border-radius:5px;background:var(--key);overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--mark)}
 #bud p{margin:0}#bud .big{font-weight:600;font-size:18px}
 #bud .over{color:light-dark(#b3201c,#ff9a92)}
-.cat{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;margin-top:4px}.cat .bar{margin:0}
+.cat{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;margin-top:4px}.cat .bar{margin:0}
 .day{display:flex;justify-content:space-between;font-weight:600;padding:18px 0 6px}
 .row{width:100%;text-align:left;padding:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line)}
 .row span{overflow-wrap:anywhere}.row small{display:block;color:var(--sub);font-size:14px}.row b{white-space:nowrap;font-weight:600}
 .pay .main{flex:1;max-width:170px;line-height:1.15;padding:0 6px;font-weight:600}.pay .main small{display:block;font-size:13px;font-weight:400;white-space:nowrap}.pay .main:disabled{opacity:.55}
 #copy{flex:1;display:block;color:inherit;padding:0}#out{display:block}
 .set{position:relative}#toast{position:absolute;inset:0 calc(-1*max(16px,4vw));padding:0 max(16px,4vw);background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:0 14px;z-index:1;font-size:15px;line-height:1.3}#toast[hidden]{display:none}#toast>b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toast>button{text-decoration:underline;white-space:nowrap;padding:0 2px}
-#tcat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}#tcat button{flex:none;min-height:36px;padding:0 12px;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:18px;white-space:nowrap}#tcat [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
-@media(max-width:899px){#toast.two{flex-wrap:wrap;align-content:center}#toast.two>button{min-height:30px}.two #tcat{flex:1 0 100%;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw)}}
+#tcat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:0 1 420px}#tcat button{min-height:38px;padding:0;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:19px;white-space:nowrap}#tcat [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
+#tform{display:flex;gap:8px;flex:0 1 420px;margin:0}#tm{flex:1;height:38px;text-align:left;font-weight:500;border:0;border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}#tform button{min-height:38px;padding:0 18px;border-radius:10px;background:var(--mark);color:light-dark(#fff,#161616);font-weight:600}
+@media(min-width:681px){#tgo{display:none}}
+@media(max-width:899px){#toast.two{flex-wrap:wrap;align-content:center}#toast.two>button{min-height:30px}#tcat,#tform{flex:1 0 100%}}
 #ck{grid-template-columns:1fr 1fr}#wals{margin-top:14px}.wal{width:100%;text-align:left;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:6px;display:block}
 .wal span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.wal b{font-size:19px;font-weight:600}.wal small{font-size:14px;display:block}
 #trip{font-size:20px;font-weight:600;text-align:left;overflow-wrap:anywhere}#trip img,#trips img{width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #8886;vertical-align:-2px;margin-right:8px}
@@ -161,7 +163,7 @@ const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,
 const PL={jp:["일본","JPY","도쿄 오사카 후쿠오카 교토 삿포로 오키나와"],us:["미국","USD","뉴욕 하와이 로스앤젤레스 사이판"],gu:["괌","USD",""],vn:["베트남","VND","다낭 나트랑 하노이 호치민 푸꾸옥"],th:["태국","THB","방콕 푸켓 치앙마이"],tw:["대만","TWD","타이베이 타이완"],cn:["중국","CNY","상하이 베이징 칭다오"],hk:["홍콩","HKD",""],ph:["필리핀","PHP","세부 보라카이 마닐라"],sg:["싱가포르","SGD",""],my:["말레이시아","MYR","코타키나발루 쿠알라룸푸르"],id:["인도네시아","IDR","발리"],eu:["유로존","EUR","유럽"],fr:["프랑스","EUR","파리","#24387c"],it:["이탈리아","EUR","로마 밀라노 베네치아","#1c6540"],es:["스페인","EUR","바르셀로나 마드리드","#9a1f24"],de:["독일","EUR","베를린 뮌헨","#8a2320"],at:["오스트리아","EUR","빈 비엔나","#9c2230"],nl:["네덜란드","EUR","암스테르담","#26407f"],pt:["포르투갈","EUR","리스본 포르투","#1c6540"],gr:["그리스","EUR","아테네 산토리니","#1f5796"],gb:["영국","GBP","런던"],ch:["스위스","CHF","취리히 인터라켄"],cz:["체코","CZK","프라하"],hu:["헝가리","HUF","부다페스트"],tr:["튀르키예","TRY","터키 이스탄불"],au:["호주","AUD","시드니 멜버른"],nz:["뉴질랜드","NZD","오클랜드"],ca:["캐나다","CAD","밴쿠버 토론토"],mo:["마카오","MOP",""],kh:["캄보디아","KHR","앙코르와트 시엠립"],la:["라오스","LAK","비엔티안 루앙프라방"],mn:["몽골","MNT","울란바토르"],in:["인도","INR","뉴델리"],ae:["아랍에미리트","AED","두바이 아부다비"]};
 const FLAGS=/*FLAGS*/{};
 const KIND={ex:"환전",atm:"ATM 인출",fix:"잔액 맞추기"};
-const CATS=["식비","카페·간식","교통","쇼핑","관광","숙소","항공","유심·보험","기타"];
+const CATS=["식비","교통","숙소","쇼핑","관광","기타"];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const KEY="trip-fx-1";
 let S={cc:"jp",code:"JPY",expr:"1200+850×3",rev:false,own:{},fee:"",n:1,recent:["jp","vn","th","tw","us","fr"],trips:[],trip:"",cat:"식비",view:"calc"},done=false,old=null;
@@ -290,11 +292,18 @@ function say(a,rec,undo,more){ // 환율 줄 자리에 잠깐 뜨는 알림. rec
   const e=$("toast"),wait=ms=>{clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,ms)};
   e.className=rec?"two":"";e.innerHTML=`<b>${esc(a)}</b>`+(rec?'<button id="tundo">되돌리기</button><button id="tmore">자세히</button><div id="tcat" role="group" aria-label="분류"></div>':"");e.hidden=false;wait(rec?6000:1500);
   if(!rec)return;
-  const draw=()=>$("tcat").innerHTML=CATS.map(k=>`<button data-k="${k}" aria-pressed="${k===rec.k}">${k}</button>`).join("");draw();
-  const on=$("tcat").querySelector("[aria-pressed=true]");if(on)$("tcat").scrollLeft=on.offsetLeft-$("tcat").offsetLeft-60;
-  $("tundo").onclick=()=>{e.hidden=true;undo()};$("tmore").onclick=()=>{e.hidden=true;more()};
-  $("tcat").onscroll=$("tcat").onpointerdown=()=>wait(6000);
-  $("tcat").onclick=x=>{const b=x.target.closest("[data-k]");if(!b)return;rec.k=S.cat=b.dataset.k;const at=$("tcat").scrollLeft;draw();$("tcat").scrollLeft=at;list();setTimeout(()=>wait(900))};
+  const undoBtn=()=>$("tundo").onclick=()=>{e.hidden=true;undo()};undoBtn();
+  $("tmore").onclick=()=>{e.hidden=true;more()};
+  $("tcat").innerHTML=CATS.map(k=>`<button data-k="${k}" aria-pressed="${k===rec.k}">${k}</button>`).join("");
+  $("tcat").onclick=x=>{ // 분류를 누르면 그 자리에서 메모를 받는다. 쓰는 대로 저장되고, 저장하기 전에는 닫히지 않는다
+    const b=x.target.closest("[data-k]");if(!b)return;rec.k=S.cat=b.dataset.k;clearTimeout(timer);
+    e.innerHTML=`<b>${esc(rec.k)}, ${esc(won(mine(rec)))}</b><button id="tback">분류 바꾸기</button><button id="tundo">되돌리기</button><form id="tform"><input id="tm" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="메모" placeholder="메모 (예: 라멘)"><button>저장</button></form>`;
+    const m=$("tm");m.value=rec.m;m.focus();undoBtn();list();
+    m.oninput=()=>{rec.m=m.value.trim();list()};
+    $("tback").onclick=()=>say(a,rec,undo,more);
+    $("tform").onsubmit=x=>{x.preventDefault();m.blur();e.className="";e.innerHTML=`<b>가계부에 담았어요${rec.m?": "+esc(rec.m):""}</b><button id="tgo">가계부 보기</button>`;wait(3000);
+      $("tgo").onclick=()=>{e.hidden=true;view("book");list();scrollTo(0,0)}};
+  };
 }
 $("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b)choose(b.dataset.c)};
 /* ── 여행 ── 여행마다 지출(rec), 현금 넣은 기록(cash), 기간(a, b), 예산(t)을 따로 둔다 */
@@ -468,6 +477,8 @@ function start(d){
     delete S.rec;delete S.bud;
   }
   try{take(JSON.parse(localStorage.getItem(KEY+"-rates")))}catch{}
+  const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
+  S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
   if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e4);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
