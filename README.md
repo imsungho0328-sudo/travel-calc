@@ -25,3 +25,7 @@ Vercel에서 이 저장소를 가져와 Deploy를 누르면 됩니다. 환경 �
 - `api/rates.js`: 환율을 받아 오는 서버 함수
 
 환율은 Yahoo Finance의 비공식 데이터이며 참고용입니다. 은행이나 카드사의 적용 환율과 다를 수 있습니다.
+
+## 가격표 촬영
+
+사진 속 숫자를 휴대폰 안에서 읽습니다. 사진은 어디에도 보내지 않습니다. `scan/`에 [tesseract.js](https://github.com/naptha/tesseract.js) 6.0.1과 영어 인식 데이터가 들어 있고(Apache-2.0, `scan/LICENSE`), `촬영`을 처음 누를 때 내려받아 오프라인용으로 보관합니다.

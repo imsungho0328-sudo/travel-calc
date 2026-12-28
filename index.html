@@ -90,6 +90,10 @@ h2{font-size:20px;margin:0;font-weight:600}
 #share,#ep{grid-template-columns:1fr 1fr}
 .go{width:100%;background:var(--note);color:#fff;border-radius:12px;height:52px;font-weight:600;margin-top:16px;flex:none}
 #tabs{display:none}
+.top button{white-space:nowrap}#pick{overflow:hidden;text-overflow:ellipsis}#cam{flex:none;padding:0 14px}#cam svg{vertical-align:-4px;margin-right:6px}#swap{flex:none}@media(max-width:430px){#pick{padding:0 12px}.mini{font-size:0}#cam.mini svg{margin:0}}
+#scan>*{flex:none}#scan{height:fit-content;max-height:94dvh;overflow-y:auto}#shot{position:relative;width:fit-content;margin:0 auto;line-height:0;border-radius:10px;overflow:hidden}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:32dvh}
+#shot button{position:absolute;min-height:0;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #000a;padding:0}#shot [aria-pressed=true]{background:color-mix(in srgb,var(--note) 45%,transparent)}
+#sst{margin:8px 0;font-size:15px}#found{display:grid;grid-template-columns:1fr 1fr;gap:7px}#found button{border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left;line-height:1.3}#found b{display:block;font-weight:600;overflow-wrap:anywhere}#found small{font-size:14px}#found [aria-pressed=true]{background:var(--soft);border-color:var(--mark)}#sgo:disabled{opacity:.5}
 dialog{border:0;border-radius:18px;padding:18px;width:min(460px,calc(100vw - 24px));height:min(620px,86dvh);background:var(--bg);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0009}
@@ -115,7 +119,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 </style></head><body>
 <header><div id="flag"></div>
 <div class="w">
-<div class="top"><h1>여행 환율 계산기</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
+<div class="top"><h1>여행 환율 계산기</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
 <div class="amt"><input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0"><label for="expr" id="from"></label></div>
 <div class="mid"><div id="parts" aria-label="항목별 금액"></div><div id="sum"></div></div>
 <div class="won"><div id="each"></div><button id="copy" aria-label="결과 복사"><output id="out" for="expr"></output></button></div>
@@ -151,11 +155,15 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <label class="f"><span id="cl"></span><input id="ca" inputmode="decimal" autocomplete="off"></label>
 <label class="f" id="cwl"><span id="cwt"></span><input id="cw" inputmode="numeric" autocomplete="off"></label>
 <label class="f">날짜<input id="cd" type="date"></label><p id="ce" class="err" role="alert"></p><button class="go" id="cok">저장</button><div id="ch"></div></dialog>
+<dialog id="scan" aria-label="가격표 촬영"><div class="rh"><h2>가격표 촬영</h2><button class="txt" data-close>닫기</button></div>
+<div id="shot" hidden></div><p id="sst" role="status"></p><div id="found" role="group" aria-label="찾은 가격"></div>
+<button class="go" id="sgo" hidden></button><div class="opts" style="grid-template-columns:1fr 1fr"><button id="snew">사진 찍기</button><button id="sold">앨범에서 고르기</button></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="falb" accept="image/*" hidden></dialog>
 <nav id="tabs" aria-label="화면"><button data-v="calc" aria-pressed="true">계산기</button><button data-v="book" aria-pressed="false">가계부</button></nav>
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.22879, "USD": 1337.87, "EUR": 1428.13, "VND": 0.051516, "THB": 39.3375, "TWD": 40.4814, "CNY": 200.565, "HKD": 170.673, "PHP": 20.7737, "SGD": 1028.1, "MYR": 321.217, "IDR": 0.0724819, "GBP": 1709.74, "CHF": 1547.74, "AUD": 871.009, "NZD": 719.749, "CAD": 931.989, "TRY": 25.9064, "CZK": 58.244, "HUF": 3.90619, "MOP": 165.711, "KHR": 0.328802, "LAK": 0.0595032, "MNT": 0.370089, "INR": 14.3118, "AED": 364.284, "DKK": 191.001, "NOK": 134.419, "SEK": 127.296, "PLN": 322.083, "RON": 267.035, "RSD": 12.185, "ALL": 16.1131, "BAM": 730.438, "MKD": 23.3689, "RUB": 16.2196, "GEL": 519.299, "AMD": 3.75342, "AZN": 787.214, "KZT": 2.94205, "UZS": 0.109828, "NPR": 8.97688, "LKR": 4.01004, "MVR": 86.762, "PKR": 4.85105, "BDT": 10.6901, "BND": 1028.58, "QAR": 367.547, "SAR": 356.765, "OMR": 3475.89, "BHD": 3549.67, "KWD": 4314.32, "JOD": 1890.18, "ILS": 403.715, "EGP": 24.8536, "MAD": 130.361, "TND": 429.424, "KES": 10.2992, "TZS": 0.481421, "UGX": 0.310001, "RWF": 0.906969, "ZAR": 74.9948, "NAD": 75.0078, "ZMW": 58.8075, "MUR": 28.2788, "SCR": 92.3293, "MGA": 0.289384, "MXN": 67.1146, "BRL": 235.869, "ARS": 0.821283, "CLP": 1.31304, "PEN": 382.62, "COP": 0.39298, "BOB": 115.433, "PYG": 0.217215, "UYU": 32.3939, "CRC": 3.00638, "GTQ": 174.611, "DOP": 22.0117, "JMD": 8.47397, "BSD": 1337.87, "XPF": 12.0042}, STAMP="2026년 12월 29일 00:44", BUILT=1798472674013;
+const RATES={"JPY": 8.2295, "USD": 1337.87, "EUR": 1428.28, "VND": 0.051516, "THB": 39.3375, "TWD": 40.4814, "CNY": 200.565, "HKD": 170.682, "PHP": 20.7737, "SGD": 1028.18, "MYR": 321.217, "IDR": 0.0724819, "GBP": 1709.08, "CHF": 1547.92, "AUD": 870.726, "NZD": 719.517, "CAD": 931.535, "TRY": 25.9074, "CZK": 58.2295, "HUF": 3.90926, "MOP": 165.717, "KHR": 0.328802, "LAK": 0.0595032, "MNT": 0.370089, "INR": 14.3118, "AED": 364.284, "DKK": 191.045, "NOK": 134.389, "SEK": 127.248, "PLN": 322.045, "RON": 267.083, "RSD": 12.185, "ALL": 16.1131, "BAM": 730.757, "MKD": 23.3689, "RUB": 16.2196, "GEL": 519.299, "AMD": 3.75342, "AZN": 787.214, "KZT": 2.94205, "UZS": 0.109828, "NPR": 8.97688, "LKR": 4.01004, "MVR": 86.762, "PKR": 4.85105, "BDT": 10.6901, "BND": 1028.58, "QAR": 367.547, "SAR": 356.765, "OMR": 3475.89, "BHD": 3549.67, "KWD": 4314.32, "JOD": 1890.18, "ILS": 403.362, "EGP": 24.8536, "MAD": 130.361, "TND": 429.424, "KES": 10.2992, "TZS": 0.481421, "UGX": 0.310001, "RWF": 0.906969, "ZAR": 74.9927, "NAD": 75.0078, "ZMW": 58.8075, "MUR": 28.2788, "SCR": 92.3293, "MGA": 0.289384, "MXN": 67.145, "BRL": 236.014, "ARS": 0.821283, "CLP": 1.31438, "PEN": 382.62, "COP": 0.392736, "BOB": 115.433, "PYG": 0.217215, "UYU": 32.3939, "CRC": 3.00638, "GTQ": 174.611, "DOP": 22.0117, "JMD": 8.47397, "BSD": 1337.87, "XPF": 12.0042}, STAMP="2026년 12월 29일 01:05", BUILT=1798473942422;
 let liveAt=0,failed=false;
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
@@ -240,7 +248,7 @@ function frame(){
   const c=S.code,p=S.cc,[u,k,color]=CUR[c];
   document.documentElement.style.setProperty("--note",PL[p][3]||color);
   $("flag").style.backgroundImage=`url("${url(p)}")`;
-  $("pick").innerHTML=pic(p)+PL[p][0]+" ▾";
+  $("pick").innerHTML=pic(p)+PL[p][0]+" ▾";$("cam").classList.toggle("mini",PL[p][0].length>4);
   $("from").textContent=S.rev?"원":u;$("expr").setAttribute("aria-label","금액 또는 계산식");
   $("unit").textContent=k+u+" =";
   if(document.activeElement!==$("rate"))$("rate").value=rateText(c);
@@ -451,6 +459,79 @@ function all(){
 $("pick").onclick=()=>{$("q").value="";all();$("dlg").showModal();$("all").scrollTop=0};
 $("q").oninput=all;$("shut").onclick=()=>$("dlg").close();
 $("dlg").onclick=e=>{if(e.target===$("dlg"))return $("dlg").close();const b=e.target.closest("[data-c]");if(b){$("dlg").close();choose(b.dataset.c)}};
+/* ── 가격표 촬영 ── 사진 속 숫자를 휴대폰 안에서 읽는다(scan/의 Tesseract). 사진은 어디에도 보내지 않는다 */
+const DEC=c=>/JPY|VND|IDR|KHR|LAK|MMK|CLP|COP|HUF|UZS|PYG|CRC/.test(c)?0:/KWD|OMR|BHD|JOD|TND/.test(c)?3:2;
+function tag(s,dec){ // "1.280" "12,90" "35K" 같은 표기를 숫자로
+  let k=1;if(/\d\s?k$/i.test(s)){k=1000;s=s.slice(0,-1)}
+  s=s.replace(/[^\d.,]/g,"").replace(/^[.,]+|[.,]+$/g,"");if(!s||/^0\d/.test(s))return NaN;
+  if(!dec)s=s.replace(/^(\d{1,3}(?:[.,]\d{3})*[.,]\d{3})\d$/,"$1"); // 65.000₫의 ₫를 숫자로 읽은 경우
+  const m=s.match(/^(.*)[.,](\d+)$/);if(!m)return +s*k;
+  const g=s.split(/[.,]/);
+  if(m[2].length===3&&!(dec===3&&g.length===2)&&g[0].length<4&&g.slice(1).every(x=>x.length===3))return +g.join("")*k;
+  return m[2].length<=Math.max(dec,k>1?2:0)?+(m[1].replace(/[.,]/g,"")+"."+m[2])*k:NaN}
+function prices(words,dec){
+  const out=[];
+  words.forEach((w,i)=>{const t=w.text.trim();
+    if(/%|off|\d[:\/]\d|\d-\d+-/i.test(t))return;
+    const m=t.match(/\d[\d.,]*(?:\s?k(?![a-z]))?/i);if(!m||/^(g|kg|ml|oz|l|cm|mm|pcs)\b/i.test(t.slice(m.index+m[0].length))||m[0].replace(/\D/g,"").length>9)return;
+    let v=tag(m[0],dec),x1=w.x1;const n=words[i+1];
+    if(dec===2&&/^\D?\d+$/.test(t)&&n&&/^\d\d$/.test(n.text)&&n.y1-n.y0<(w.y1-w.y0)*.75&&Math.abs(n.y0-w.y0)<(w.y1-w.y0)*.3&&n.x0-w.x1<(w.y1-w.y0)*.5){v+=+n.text/100;x1=n.x1} // $4⁹⁹처럼 작게 쓴 센트
+    if(v>0)out.push({v:+v.toFixed(3),c:w.c,x0:w.x0,y0:w.y0,x1,y1:w.y1})});
+  return out}
+function ink(img,b,local){ // 초록 성분만 쓰면 빨강, 노랑 가격표도 글자가 또렷하다. local은 그늘지거나 색이 반전된 사진용
+  const k=Math.min(3,1400/Math.max(b.w,b.h)),c=document.createElement("canvas"),W=c.width=Math.round(b.w*k),H=c.height=Math.round(b.h*k),x=c.getContext("2d",{willReadFrequently:true});
+  x.imageSmoothingQuality="high";x.drawImage(img,b.x,b.y,b.w,b.h,0,0,W,H);const im=x.getImageData(0,0,W,H),d=im.data,n=W*H;
+  if(!local){const h=new Uint32Array(256);for(let i=0;i<n;i++)h[d[i*4+1]]++;let lo=0,hi=255,a=0;while(lo<254&&(a+=h[lo])<n*.005)lo++;a=0;while(hi>lo+1&&(a+=h[hi])<n*.005)hi--;
+    for(let i=0;i<n;i++)d[i*4]=d[i*4+1]=d[i*4+2]=(d[i*4+1]-lo)*255/(hi-lo)}
+  else{const g=new Float32Array(n),I=new Float64Array((W+1)*(H+1)),R=Math.round(W*.09);for(let i=0;i<n;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+    for(let y=0;y<H;y++)for(let q=0,s=0;q<W;q++){s+=g[y*W+q];I[(y+1)*(W+1)+q+1]=I[y*(W+1)+q+1]+s}
+    for(let y=0;y<H;y++)for(let q=0;q<W;q++){const l=Math.max(0,q-R),r=Math.min(W,q+R),t=Math.max(0,y-R),u=Math.min(H,y+R),m=(I[u*(W+1)+r]-I[t*(W+1)+r]-I[u*(W+1)+l]+I[t*(W+1)+l])/((r-l)*(u-t)),i=(y*W+q)*4;d[i]=d[i+1]=d[i+2]=128+(g[y*W+q]-m)*2.2}}
+  x.putImageData(im,0,0);return[c,k]}
+let ocr=null,job=0,P=null,rest; // P: 지금 사진 {img, a: 찾은 가격, s: 고른 순서}
+function reader(){
+  clearTimeout(rest);
+  return ocr||=(async()=>{
+    if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="scan/tesseract.min.js";s.onload=ok;s.onerror=()=>{s.remove();no(0)};document.head.append(s)});
+    const at=new URL("scan",location.href).href,w=await Tesseract.createWorker("eng",1,{workerPath:at+"/worker.min.js",corePath:at,langPath:at,workerBlobURL:false,cacheMethod:"none",errorHandler:()=>{}});
+    await w.setParameters({tessedit_pageseg_mode:"11"});return w})().catch(e=>{ocr=null;throw e})}
+async function read(b){ // 사진의 한 부분(b)에서 가격을 찾는다
+  const w=await reader();
+  for(const local of[false,true]){const[c,k]=ink(P.img,b,local),r=await w.recognize(c,{},{blocks:true,text:false});
+    const ws=(r.data.blocks||[]).flatMap(o=>o.paragraphs).flatMap(o=>o.lines).flatMap(o=>o.words).map(o=>({text:o.text,c:o.confidence,x0:o.bbox.x0/k+b.x,x1:o.bbox.x1/k+b.x,y0:o.bbox.y0/k+b.y,y1:o.bbox.y1/k+b.y}));
+    const a=prices(ws,DEC(S.code)).sort((p,q)=>(q.y1-q.y0)-(p.y1-p.y0));if(a.length)return a}
+  return[]}
+function scanned(msg){
+  const a=P?P.a:[],s=P?P.s:[],on=o=>s.includes(o);
+  $("sst").textContent=msg;$("shot").hidden=!P;$("snew").textContent=P?"다시 찍기":"사진 찍기";
+  $("shot").querySelectorAll("button").forEach(b=>b.remove());
+  if(P)$("shot").insertAdjacentHTML("beforeend",a.map((o,i)=>{const W=P.img.naturalWidth/100,H=P.img.naturalHeight/100;return`<button data-i="${i}" tabindex="-1" aria-label="${f(o.v,3)}" aria-pressed="${on(o)}" style="left:${o.x0/W}%;top:${o.y0/H}%;width:${(o.x1-o.x0)/W}%;height:${(o.y1-o.y0)/H}%"></button>`}).join(""));
+  $("found").innerHTML=a.map((o,i)=>`<button data-i="${i}" aria-pressed="${on(o)}"><b>${f(o.v,3)} ${CUR[S.code][0]}</b><small>${won(o.v*eff())}</small></button>`).join("");
+  $("sgo").hidden=!a.length;$("sgo").disabled=!s.length;$("sgo").textContent=s.length?won(s.reduce((n,o)=>n+o.v,0)*eff())+" 계산기에 넣기":"가격을 골라 주세요"}
+const HELP="맞는 가격을 누르세요. 여러 개면 더해져요. 빠진 가격은 사진에서 그 숫자를 누르면 다시 읽어요.";
+async function look(b,tap){
+  const me=++job,p=P;scanned(tap?"그 부분을 다시 읽고 있어요…":window.Tesseract?"가격을 읽고 있어요…":"가격을 읽고 있어요… 처음에는 준비하느라 조금 걸려요.");
+  try{const a=await read(b);if(me!==job||p!==P)return;
+    const add=a.filter(o=>!P.a.some(q=>q.v===o.v&&o.x0<q.x1&&q.x0<o.x1&&o.y0<q.y1&&q.y0<o.y1));
+    P.a=[...P.a,...add].slice(0,tap?20:10);if(P.a.length===1&&P.a[0].c>=60)P.s=[...P.a]; // 확실할 때만 미리 고른다
+   
+    scanned(P.a.length?(tap&&!add.length?"새로 찾은 가격이 없어요. 더 가까이서 다시 찍어 보세요.":HELP):"가격을 찾지 못했어요. 숫자를 누르거나, 더 가까이서 밝게 다시 찍어 보세요.")}
+  catch(e){if(me===job)scanned(navigator.onLine?"사진을 읽지 못했어요. 다시 찍어 보세요.":"처음 한 번은 인터넷이 필요해요. 연결된 곳에서 한 번 쓰면 다음부터는 없어도 돼요.")}}
+const whole=()=>({x:0,y:0,w:P.img.naturalWidth,h:P.img.naturalHeight});
+$("fcam").onchange=$("falb").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;
+  if(P)URL.revokeObjectURL(P.img.src);job++;const img=new Image();img.alt="찍은 가격표";img.src=URL.createObjectURL(file);
+  try{await img.decode()}catch{P=null;return scanned("이 사진은 열 수 없어요. 다른 사진을 골라 주세요.")}
+  P={img,a:[],s:[]};$("shot").replaceChildren(img);look(whole())};
+$("cam").onclick=()=>{if(P)URL.revokeObjectURL(P.img.src);P=null;job++;$("shot").replaceChildren();scanned(PL[S.cc][0]+" "+CUR[S.code][0]+" 가격으로 읽어요. 사진은 휴대폰 밖으로 나가지 않아요.");$("scan").showModal();reader().catch(()=>{});$("fcam").click()};
+$("snew").onclick=()=>$("fcam").click();$("sold").onclick=()=>$("falb").click();
+$("found").onclick=$("shot").onclick=e=>{if(!P)return;const b=e.target.closest("[data-i]");
+  if(b){const o=P.a[+b.dataset.i];P.s=P.s.includes(o)?P.s.filter(q=>q!==o):[...P.s,o];return scanned($("sst").textContent)}
+  if(e.target!==P.img)return;const r=P.img.getBoundingClientRect(),W=P.img.naturalWidth,H=P.img.naturalHeight,w=W*.5,h=Math.min(H,w*.4);
+  look({x:Math.max(0,Math.min(W-w,(e.clientX-r.left)/r.width*W-w/2)),y:Math.max(0,Math.min(H-h,(e.clientY-r.top)/r.height*H-h/2)),w,h},true)};
+$("sgo").onclick=()=>{ // 식이 +나 ×로 끝나 있으면 이어 붙이고, 아니면 새로 시작한다
+  const t=P.s.map(o=>String(o.v)).join("+"),go=!S.rev&&/[+−×÷(]$/.test(S.expr),v=go?S.expr+(P.s.length>1&&/[−×÷]$/.test(S.expr)?"("+t+")":t):t;
+  $("scan").close();if(S.rev){S.rev=false;frame()}put(v,v);done=true};
+$("scan").onclose=()=>{job++;rest=setTimeout(()=>{ocr?.then(w=>w.terminate()).catch(()=>{});ocr=null},6e4)};
+if(window.claude)$("cam").hidden=true; // 미리보기에서는 글자 읽기를 쓸 수 없다
 /* ── 실시간 환율 ── 서버(/api/rates)가 있으면 1분마다 갱신, 없으면 마지막 환율을 쓴다 */
 function stamp(){
   if(!liveAt)return STAMP+" 시장 환율";
