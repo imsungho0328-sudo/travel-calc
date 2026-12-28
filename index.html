@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행 환율 계산기</title>
+<meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고치고, 쓴 돈을 담아 합계를 본다. 지폐 무늬가 있는 색 화면과 큰 숫자 키패드. Travel currency converter with a built-in calculator, exchange rate, KRW.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#161616,#f3f3f3);--sub:light-dark(#5c5c5c,#ababab);--key:light-dark(#f1f1f0,#242424);--line:light-dark(#dcdcda,#363636);--note:#7a3b1d;--soft:light-dark(color-mix(in srgb,var(--note) 16%,#fff),color-mix(in srgb,var(--note) 48%,#131313))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.w{max-width:1040px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--note);color:#fff;position:relative;overflow:hidden;transition:background .25s}
+header svg{position:absolute;right:-90px;top:50%;width:460px;height:460px;transform:translateY(-50%);opacity:.24;pointer-events:none}
+header .w{position:relative;padding-block:14px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:16px;font-weight:500;margin:0}
+.pill{border:1px solid #ffffff8c;border-radius:22px;padding:0 16px;font-weight:500}
+#expr{width:100%;background:none;border:0;border-bottom:2px solid #ffffff73;border-radius:0;font-size:clamp(28px,7vw,44px);font-weight:500;text-align:right;padding:8px 0 4px;color:#fff;outline-offset:0}
+#expr:focus{outline:0;border-color:#fff}
+.lab{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+#sum{text-align:right;min-height:24px}
+#out{display:block;text-align:right;font-size:clamp(40px,12vw,76px);font-weight:600;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.acts .main{background:#fff;color:#161616;border-color:#fff}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding-block:8px;border-bottom:1px solid var(--line)}
+.set label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.set input{width:96px;height:44px;border:0;border-bottom:1px solid var(--sub);background:none;text-align:right;font-weight:600}
+#fee{width:48px}
+#stamp{color:var(--sub);font-size:14px}
+#reset{text-decoration:underline;padding:0 4px;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 44px;padding-block:12px 40px}
+#chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding:3px}
+#chips button{flex:none;padding:0 14px;border-radius:22px;border:1px solid var(--line)}
+#chips [aria-pressed=true]{background:var(--soft);border-color:var(--note);font-weight:600}
+#pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#pad button{height:50px;border-radius:12px;background:var(--key);font-size:23px;font-weight:500;user-select:none;-webkit-user-select:none}
+#pad [data-k="⌫"]{font-size:17px}#pad .op{background:var(--soft)}
+#pad .eq{grid-column:span 2;background:var(--note);color:#fff}
+#pad button:active{filter:brightness(.88)}
+h2{font-size:20px;margin:0;font-weight:600}
+.rh{display:flex;justify-content:space-between;align-items:center;min-height:50px}
+#total{font-size:32px;font-weight:600;line-height:1.2;margin:0 0 8px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;border-top:1px solid var(--line)}
+#list .go{flex:1;text-align:left;padding:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#list span{overflow-wrap:anywhere;color:var(--sub);font-size:15px}
+#list b{white-space:nowrap;font-weight:600}
+.x{width:44px;font-size:20px;color:var(--sub)}
+.txt{text-decoration:underline;padding:0 4px}
+#empty{color:var(--sub);margin:0;border-top:1px solid var(--line);padding-top:12px}
+dialog{border:0;border-radius:18px;padding:18px;width:min(460px,calc(100vw - 24px));height:min(620px,86dvh);background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0009}
+#q{width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 14px;margin:6px 0 8px;flex:none}
+#all{overflow-y:auto;flex:1}
+#all button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+#all i{font-style:normal;color:var(--sub);font-size:14px}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}#rec{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+</style></head><body>
+<header><svg id="art" viewBox="-100 -100 200 200" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width=".45"/><path fill="none" stroke="#fff" stroke-width=".45"/></svg>
+<div class="w">
+<div class="top"><h1>여행 환율 계산기</h1><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
+<div class="lab"><label for="expr" id="from"></label><button class="txt" id="swap" style="min-height:0">방향 바꾸기</button></div>
+<input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0">
+<div id="sum"></div>
+<output id="out" for="expr"></output>
+<div class="acts"><button class="pill" id="copy">복사</button><button class="pill main" id="save">쓴 돈에 담기</button></div>
+</div></header>
+<div class="w">
+<div class="set"><label><span id="unit"></span><input id="rate" inputmode="decimal" autocomplete="off">원</label>
+<label>카드 수수료<input id="fee" inputmode="decimal" autocomplete="off">%</label>
+<span id="stamp"></span><button id="reset" hidden>기준 환율로 되돌리기</button></div>
+<main><section><div id="chips" role="group" aria-label="최근 통화"></div><div id="pad"></div></section>
+<section id="rec"><div class="rh"><h2>쓴 돈</h2><button class="txt" id="clear" hidden>모두 지우기</button><button class="txt" id="undo" hidden>되돌리기</button></div>
+<p id="total" hidden></p><ul id="list"></ul><p id="empty">계산한 금액을 담으면 여기에 쌓이고, 원화 합계가 나와요.</p></section></main></div>
+<dialog id="dlg" aria-label="통화 고르기"><div class="rh"><h2>어디로 가세요?</h2><button id="shut" class="txt">닫기</button></div><input id="q" placeholder="나라 또는 통화 검색" aria-label="나라 또는 통화 검색" autocomplete="off"><div id="all"></div></dialog>
+<script>
+{
+// RATES: 외화 1단위당 원화. build.py가 채웁니다.
+const RATES={"JPY": 8.23424, "USD": 1339.11, "EUR": 1429.3, "VND": 0.0515637, "THB": 39.3509, "TWD": 40.5189, "CNY": 200.751, "HKD": 170.84, "PHP": 20.7698, "SGD": 1028.98, "MYR": 321.554, "IDR": 0.0726198, "GBP": 1710.45, "CHF": 1547.75, "AUD": 870.174, "NZD": 719.913, "CAD": 932.853, "TRY": 25.9282, "CZK": 58.2721, "HUF": 3.91047, "MOP": 165.867, "KHR": 0.329106, "LAK": 0.0595584, "MNT": 0.369463, "INR": 14.3251, "AED": 364.602}, STAMP="2026년 12월 28일 23:30", BUILT=1798468221546;
+let liveAt=0,failed=false;
+// 코드: [나라(검색어 포함), 단위 이름, 표시 단위, 지폐 색]
+const CUR={JPY:["일본","엔",100,"#7a3b1d"],USD:["미국 괌 사이판","달러",1,"#2f5a43"],EUR:["유럽 프랑스 이탈리아 스페인 독일","유로",1,"#1d4f86"],VND:["베트남","동",100,"#0f6273"],THB:["태국","밧",1,"#5b4a86"],TWD:["대만","대만 달러",1,"#1f558c"],CNY:["중국","위안",1,"#a32a35"],HKD:["홍콩","홍콩 달러",1,"#8a4a10"],PHP:["필리핀","페소",1,"#23589a"],SGD:["싱가포르","싱가포르 달러",1,"#7b3560"],MYR:["말레이시아","링깃",1,"#99343f"],IDR:["인도네시아 발리","루피아",100,"#a13a4a"],GBP:["영국","파운드",1,"#6b3a7d"],CHF:["스위스","프랑",1,"#8c3b2a"],AUD:["호주","호주 달러",1,"#7a5410"],NZD:["뉴질랜드","뉴질랜드 달러",1,"#6a3d78"],CAD:["캐나다","캐나다 달러",1,"#8f2f3f"],TRY:["튀르키예 터키","리라",1,"#34597f"],CZK:["체코","코루나",1,"#5f4a86"],HUF:["헝가리","포린트",100,"#4a5a2c"],MOP:["마카오","파타카",1,"#8a3c50"],KHR:["캄보디아","리엘",100,"#35506f"],LAK:["라오스","킵",100,"#74412f"],MNT:["몽골","투그릭",100,"#37566f"],INR:["인도","루피",1,"#665035"],AED:["아랍에미리트 두바이","디르함",1,"#315b63"]};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const KEY="trip-fx-1";
+let S={code:"JPY",expr:"1200+850×3",rev:false,own:{},fee:"",recent:["JPY","USD","VND","THB","EUR","TWD"],rec:[]},done=false,old=null;
+
+/* ── 계산 ── */
+const strip=s=>s.replace(/,/g,"");
+function clean(s){
+  return strip(s).replace(/[*xX]/g,"×").replace(/\//g,"÷").replace(/[-–]/g,"−").replace(/[^\d.+−×÷()%]/g,"")
+    .replace(/[+−×÷]+(?=[+−×÷])/g,"").replace(/^[+×÷%]+/,"").replace(/\([+×÷%]+/g,"(")
+    .replace(/[\d.]+/g,n=>{const p=n.split(".");const a=p[0].replace(/^0+(?=\d)/,"");return p.length>1?(a||"0")+"."+p.slice(1).join(""):a}).slice(0,120);
+}
+const pretty=s=>s.replace(/\d+(\.\d*)?/g,n=>{const[a,b]=n.split(".");return a.replace(/\B(?=(\d{3})+$)/g,",")+(b===undefined?"":"."+b)});
+function calc(src){
+  const t=src.replace(/[+−×÷(]+$/,"").match(/\d+\.?\d*|[+−×÷()%]/g)||[];let i=0;
+  if(!t.length)return 0;
+  const factor=()=>{
+    if(t[i]==="−"){i++;const f=factor();return{v:-f.v,p:f.p}}
+    let v;
+    if(t[i]==="("){i++;v=sum();if(t[i]===")")i++}
+    else if(/^\d/.test(t[i]||""))v=+t[i++];else throw 0;
+    let p=false;while(t[i]==="%"){i++;v/=100;p=true}
+    return{v,p};
+  };
+  const term=()=>{
+    const a=factor();
+    while(t[i]==="×"||t[i]==="÷"||(t[i]&&/^[\d(]/.test(t[i]))){
+      const d=t[i]==="÷";if(d||t[i]==="×")i++;
+      const b=factor();if(d&&b.v===0)throw"zero";
+      a.v=d?a.v/b.v:a.v*b.v;a.p=false;
+    }
+    return a;
+  };
+  const sum=()=>{ // 1000+10% 는 1100: 앞 금액의 비율로 더하고 뺀다
+    let v=term().v;
+    while(t[i]==="+"||t[i]==="−"){const g=t[i++]==="+"?1:-1,b=term();v+=g*(b.p?v*b.v:b.v)}
+    return v;
+  };
+  const v=sum();if(i<t.length)throw 0;
+  if(!isFinite(v))throw 0;
+  return +v.toPrecision(13);
+}
+/* ── 환산 ── */
+const num=s=>{const n=parseFloat(strip(String(s)));return n>=0&&isFinite(n)?n:0};
+const base=c=>S.own[c]||RATES[c],eff=()=>base(S.code)*(1+num(S.fee)/100);
+const f=(n,d)=>n.toLocaleString("ko-KR",{maximumFractionDigits:d});
+const won=n=>f(n,Math.abs(n)<10?2:0)+"원",fx=(n,c)=>f(n,2)+" "+CUR[c][1],place=c=>CUR[c][0].split(" ")[0];
+const plain=n=>String(+n.toFixed(2)).replace("-","−");
+const rateText=c=>f(base(c)*CUR[c][2],base(c)*CUR[c][2]<100?3:2);
+let R=null;
+function show(){
+  const c=S.code,e=$("expr");let msg="";
+  try{const v=calc(S.expr);R=S.rev?{krw:v,fx:v/eff()}:{fx:v,krw:v*eff()}}
+  catch(x){R=null;msg=x==="zero"?"0으로는 나눌 수 없어요":"식을 확인해 주세요"}
+  const o=$("out");o.textContent=R?(S.rev?fx(R.fx,c):won(R.krw)):"–";
+  o.style.fontSize="";const fs=parseFloat(getComputedStyle(o).fontSize);
+  if(o.scrollWidth>o.clientWidth)o.style.fontSize=Math.max(18,fs*o.clientWidth/o.scrollWidth*.97)+"px";
+  $("sum").textContent=R?(/[+−×÷%(]/.test(S.expr.slice(1))?"= "+(S.rev?won(R.krw):fx(R.fx,c)):""):msg;
+  $("save").disabled=$("copy").disabled=!R;
+  if(clean(e.value)!==S.expr||e.value!==pretty(S.expr))e.value=pretty(S.expr);
+  keep();
+}
+function frame(){
+  const c=S.code,[,u,k,color]=CUR[c];
+  document.documentElement.style.setProperty("--note",color);
+  $("pick").textContent=place(c)+" "+u+" ▾";
+  $("from").textContent=(S.rev?"원":u)+"으로 입력".replace(/^으/,((w)=>{const j=(w.charCodeAt(w.length-1)-44032)%28;return j&&j!==8?"으":""})(S.rev?"원":u));
+  $("unit").textContent=k+u+" =";
+  if(document.activeElement!==$("rate"))$("rate").value=rateText(c);
+  if(document.activeElement!==$("fee"))$("fee").value=S.fee||"0";
+  $("stamp").textContent=S.own[c]?"직접 입력한 환율":stamp();$("reset").hidden=!S.own[c];
+  $("chips").innerHTML=S.recent.map(r=>`<button data-c="${r}" aria-pressed="${r===c}">${place(r)}</button>`).join("");
+  art(c);show();
+}
+function art(c){ // 지폐의 세밀한 곡선 무늬, 통화마다 다르게
+  const n=Object.keys(CUR).indexOf(c),k=7+n%9;
+  document.querySelectorAll("#art path").forEach((p,j)=>{let d="";
+    for(let i=0;i<=1400;i++){const a=i/1400*Math.PI*2*(j?11:13),r=(j?42:72)+(j?16:22)*Math.sin(a*(k+j)/(j?11:13)*(j?5:4));d+=(i?"L":"M")+(r*Math.cos(a)).toFixed(1)+" "+(r*Math.sin(a)).toFixed(1)}
+    p.setAttribute("d",d)});
+}
+function choose(c){S.code=c;if(!S.recent.includes(c))S.recent=[c,...S.recent].slice(0,6);frame()}
+/* ── 입력 ── */
+function put(text,left){ // 쉼표를 다시 찍어도 커서 자리를 지킨다
+  S.expr=clean(text);const e=$("expr"),n=clean(left).length;e.value=pretty(S.expr);
+  let p=0,k=0;while(k<n&&p<e.value.length)if(e.value[p++]!==",")k++;
+  try{e.setSelectionRange(p,p)}catch{}
+  if(p===e.value.length)e.scrollLeft=e.scrollWidth;
+  show();
+}
+function press(k){
+  const e=$("expr");
+  if(k==="C"){done=false;return put("","")}
+  if(k==="="){if(!R)return;const v=plain(S.rev?R.krw:R.fx);put(v,v);done=true;return}
+  let a=e.selectionStart??e.value.length,b=e.selectionEnd??a;const v=e.value;
+  if(done&&/[\d.(]/.test(k)){done=false;return put(k,k)}
+  done=false;
+  if(k==="⌫"){if(a===b){a--;if(v[a]===",")a--;if(a<0)return}return put(v.slice(0,a)+v.slice(b),v.slice(0,a))}
+  put(v.slice(0,a)+k+v.slice(b),v.slice(0,a)+k);
+}
+const KEYS=["C","(",")","⌫","7","8","9","÷","4","5","6","×","1","2","3","−","0","00",".","+","%","000","="],
+ NAME={C:"모두 지우기","⌫":"한 글자 지우기","÷":"나누기","×":"곱하기","−":"빼기","+":"더하기","%":"퍼센트","=":"계산","(":"여는 괄호",")":"닫는 괄호"};
+$("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k}</button>`).join("");
+$("pad").onpointerdown=e=>e.preventDefault();
+$("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b)press(b.dataset.k)};
+$("expr").oninput=e=>{const t=e.target;done=false;put(t.value,t.value.slice(0,t.selectionStart))};
+$("expr").onkeydown=e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Enter"||e.key==="="){e.preventDefault();press("=")}
+  else if(e.key==="Escape")press("C");
+  else if(e.key==="Backspace"){e.preventDefault();press("⌫")}
+  else if(/^[\d.+\-*\/()%]$/.test(e.key)){e.preventDefault();press({"-":"−","*":"×","/":"÷"}[e.key]||e.key)}
+};
+$("rate").oninput=e=>{const n=num(e.target.value);if(n>0)S.own[S.code]=n/CUR[S.code][2];else delete S.own[S.code];frame()};
+$("rate").onfocus=$("fee").onfocus=e=>e.target.select();
+$("rate").onblur=$("fee").onblur=()=>setTimeout(frame);
+$("fee").oninput=e=>{S.fee=String(Math.min(num(e.target.value),100)||"");show()};
+$("reset").onclick=()=>{delete S.own[S.code];frame()};
+$("swap").onclick=()=>{if(R)S.expr=clean(plain(S.rev?R.fx:Math.round(R.krw)));S.rev=!S.rev;done=true;frame();put(S.expr,S.expr)};
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText($("out").textContent);b.textContent="복사했어요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="복사",1500)};
+$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b)choose(b.dataset.c)};
+/* ── 쓴 돈 ── */
+function list(){
+  $("list").innerHTML=S.rec.map((r,i)=>`<li><button class="go" data-i="${i}" aria-label="이 계산 다시 불러오기"><span>${esc(place(r.c))} ${esc(pretty(r.e))}${r.rev?"원":" "+esc(CUR[r.c][1])}</span><b>${esc(won(r.w))}</b></button><button class="x" data-x="${i}" aria-label="삭제">×</button></li>`).join("");
+  const n=S.rec.length;$("empty").hidden=n>0;$("total").hidden=$("clear").hidden=!n;$("undo").hidden=!old;
+  $("total").textContent="합계 "+won(S.rec.reduce((a,r)=>a+Math.round(r.w),0));keep();
+}
+$("save").onclick=()=>{if(!R||!R.krw)return;S.rec.unshift({c:S.code,e:S.expr.replace(/[+−×÷(]+$/,""),w:Math.round(R.krw),rev:S.rev});old=null;list();const b=$("save");b.textContent="담았어요";setTimeout(()=>b.textContent="쓴 돈에 담기",1200)};
+$("list").onclick=e=>{const x=e.target.closest("[data-x]"),g=e.target.closest("[data-i]");
+  if(x){old=[...S.rec];S.rec.splice(+x.dataset.x,1);list()}
+  else if(g){const r=S.rec[+g.dataset.i];S.expr=r.e;S.rev=!!r.rev;done=false;choose(r.c);put(r.e,r.e);scrollTo(0,0)}};
+$("clear").onclick=()=>{old=[...S.rec];S.rec=[];list()};
+$("undo").onclick=()=>{S.rec=old;old=null;list()};
+/* ── 통화 고르기 ── */
+function all(){const q=$("q").value.trim().toLowerCase();
+  $("all").innerHTML=Object.keys(CUR).filter(c=>(c+CUR[c][0]+CUR[c][1]).toLowerCase().includes(q)).map(c=>`<button data-c="${c}"><span>${place(c)} <i>${CUR[c][1]} ${c}</i></span><i>${CUR[c][2]}${CUR[c][1]} = ${rateText(c)}원</i></button>`).join("")||"<p>찾는 통화가 없어요.</p>"}
+$("pick").onclick=()=>{$("q").value="";all();$("dlg").showModal()};
+$("q").oninput=all;$("shut").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))return $("dlg").close();const b=e.target.closest("[data-c]");if(b){$("dlg").close();choose(b.dataset.c)}};
+/* ── 실시간 환율 ── 서버(/api/rates)가 있으면 1분마다 갱신, 없으면 마지막 환율을 쓴다 */
+function stamp(){
+  if(!liveAt)return STAMP+" 시장 환율";
+  const d=new Date(liveAt),t=d.toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});
+  return Date.now()-liveAt<18e4&&!failed?"실시간 환율, "+t+" 갱신":"마지막으로 받은 환율, "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+t;
+}
+function take(d){
+  if(!d||!(d.at>BUILT)||!d.rates)return false;
+  let n=0;for(const c in CUR)if(d.rates[c]>0&&isFinite(d.rates[c])){RATES[c]=+d.rates[c];n++}
+  if(n)liveAt=d.at;return n>0;
+}
+async function live(){
+  if(document.hidden)return;
+  try{const r=await fetch("api/rates",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!take(d))throw 0;failed=false;
+    try{localStorage.setItem(KEY+"-rates",JSON.stringify(d))}catch{}}
+  catch{failed=true}
+  frame();
+}
+/* ── 저장 ── */
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function start(d){
+  let s=d&&d.code?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(s&&CUR[s.code])S={...S,...s};
+  try{take(JSON.parse(localStorage.getItem(KEY+"-rates")))}catch{}
+  frame();list();put(S.expr,S.expr);
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e4);document.addEventListener("visibilitychange",live);addEventListener("online",live)}
+  if(matchMedia("(hover:hover)").matches)$("expr").focus();
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+addEventListener("resize",show);document.fonts?.ready.then(show);
+}
+</script></body></html>
