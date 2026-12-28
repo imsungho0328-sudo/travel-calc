@@ -155,7 +155,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.23381, "USD": 1338.53, "EUR": 1428.53, "VND": 0.0515414, "THB": 39.3338, "TWD": 40.4977, "CNY": 200.664, "HKD": 170.768, "PHP": 20.7801, "SGD": 1028.53, "MYR": 321.376, "IDR": 0.0725176, "GBP": 1709.71, "CHF": 1548.15, "AUD": 871.099, "NZD": 719.795, "CAD": 932.644, "TRY": 25.9169, "CZK": 58.2283, "HUF": 3.90779, "MOP": 165.797, "KHR": 0.328964, "LAK": 0.0595326, "MNT": 0.370271, "INR": 14.3189, "AED": 364.464}, STAMP="2026년 12월 29일 00:21", BUILT=1798471296403;
+const RATES={"JPY": 8.23339, "USD": 1338.19, "EUR": 1428.32, "VND": 0.0515283, "THB": 39.3238, "TWD": 40.4886, "CNY": 200.613, "HKD": 170.727, "PHP": 20.7735, "SGD": 1028.43, "MYR": 321.294, "IDR": 0.0724992, "GBP": 1709.93, "CHF": 1548.11, "AUD": 870.821, "NZD": 719.573, "CAD": 932.732, "TRY": 25.9114, "CZK": 58.2569, "HUF": 3.90814, "MOP": 165.757, "KHR": 0.32888, "LAK": 0.0595174, "MNT": 0.370177, "INR": 14.3153, "AED": 364.371}, STAMP="2026년 12월 29일 00:27", BUILT=1798471621754;
 let liveAt=0,failed=false;
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"]};
@@ -416,8 +416,11 @@ $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()
 $("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
 $("clear").onclick=()=>{old=[...T.rec];T.rec=[];list()};
 $("undo").onclick=()=>{T.rec=old;old=null;list()};
-$("export").onclick=async()=>{const b=$("export"),q=v=>/^[=+\-@]/.test(v)?"'"+v:v;
-  const t=[["날짜","분류","메모","결제","나라","계산식","통화","인원","외화","원화"],...T.rec.map(r=>[r.d,r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],q(pretty(r.e)),r.rev?"KRW":r.c,r.n,+(r.x/r.n).toFixed(2),mine(r)]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),...(T.cash.length?[[""],["날짜","현금 지갑","통화","외화","원화"],...T.cash.map(x=>[x.d,KIND[x.k],x.c,x.v,x.w])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
+$("export").onclick=async()=>{const b=$("export");
+  // 엑셀은 날짜로 읽은 값이 칸보다 길면 #####로 보여 준다. 짧은 글자로 넣고 연도는 따로 둔다
+  const md=d=>d.slice(5).replace("-",".")+" ("+date(d).toLocaleDateString("ko-KR",{weekday:"short"})+")",byDay=a=>[...a].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  const q=v=>/^[=+\-@]/.test(v)?"'"+v:v;
+  const t=[["날짜","분류","메모","결제","나라","계산식","통화","인원","외화","원화","연도"],...byDay(T.rec).map(r=>[md(r.d),r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],q(pretty(r.e)),r.rev?"KRW":r.c,r.n,+(r.x/r.n).toFixed(2),mine(r),r.d.slice(0,4)]),...(T.cash.length?[[""],["날짜","현금 지갑","통화","외화","원화","연도"],...byDay(T.cash).map(x=>[md(x.d),KIND[x.k],x.c,x.v,x.w,x.d.slice(0,4)])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
   try{await navigator.clipboard.writeText(t);b.textContent="복사했어요. 엑셀에 붙여넣으세요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="엑셀용으로 복사",2500)};
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)

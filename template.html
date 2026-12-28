@@ -416,8 +416,11 @@ $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()
 $("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
 $("clear").onclick=()=>{old=[...T.rec];T.rec=[];list()};
 $("undo").onclick=()=>{T.rec=old;old=null;list()};
-$("export").onclick=async()=>{const b=$("export"),q=v=>/^[=+\-@]/.test(v)?"'"+v:v;
-  const t=[["날짜","분류","메모","결제","나라","계산식","통화","인원","외화","원화"],...T.rec.map(r=>[r.d,r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],q(pretty(r.e)),r.rev?"KRW":r.c,r.n,+(r.x/r.n).toFixed(2),mine(r)]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),...(T.cash.length?[[""],["날짜","현금 지갑","통화","외화","원화"],...T.cash.map(x=>[x.d,KIND[x.k],x.c,x.v,x.w])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
+$("export").onclick=async()=>{const b=$("export");
+  // 엑셀은 날짜로 읽은 값이 칸보다 길면 #####로 보여 준다. 짧은 글자로 넣고 연도는 따로 둔다
+  const md=d=>d.slice(5).replace("-",".")+" ("+date(d).toLocaleDateString("ko-KR",{weekday:"short"})+")",byDay=a=>[...a].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  const q=v=>/^[=+\-@]/.test(v)?"'"+v:v;
+  const t=[["날짜","분류","메모","결제","나라","계산식","통화","인원","외화","원화","연도"],...byDay(T.rec).map(r=>[md(r.d),r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],q(pretty(r.e)),r.rev?"KRW":r.c,r.n,+(r.x/r.n).toFixed(2),mine(r),r.d.slice(0,4)]),...(T.cash.length?[[""],["날짜","현금 지갑","통화","외화","원화","연도"],...byDay(T.cash).map(x=>[md(x.d),KIND[x.k],x.c,x.v,x.w,x.d.slice(0,4)])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
   try{await navigator.clipboard.writeText(t);b.textContent="복사했어요. 엑셀에 붙여넣으세요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="엑셀용으로 복사",2500)};
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)
