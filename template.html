@@ -422,7 +422,7 @@ $("export").onclick=async()=>{const b=$("export");
   const md=d=>d.slice(5).replace("-",".")+" ("+date(d).toLocaleDateString("ko-KR",{weekday:"short"})+")",byDay=a=>[...a].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
   const q=v=>/^[=+\-@]/.test(v)?"'"+v:v;
   // 외화는 통화끼리만 더한다. 통화가 하나면 총 지출 한 줄, 여럿이면 통화별 합계를 먼저 둔다
-  const add=(a,g)=>a.reduce((n,r)=>n+g(r),0),line=(l,c,a)=>[l,"","","","","",c,c?f(add(a,r=>r.x/r.n),2):"",f(add(a,mine),0)];
+  const add=(a,g)=>a.reduce((n,r)=>n+g(r),0),line=(l,c,a)=>[l,"","","","","","",c?f(add(a,r=>r.x/r.n),2):"",f(add(a,mine),0)];
   const cs=[...new Set(byDay(T.rec).map(r=>r.c))],sums=cs.length>1?[...cs.map(c=>line(CUR[c][0]+" 합계",c,T.rec.filter(r=>r.c===c))),line("총 지출","",T.rec)]:cs.length?[line("총 지출",cs[0],T.rec)]:[];
   const t=[["연도","날짜","분류","메모","결제","나라","통화","외화","원화"],...byDay(T.rec).map(r=>[r.d.slice(0,4),md(r.d),r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],r.c,f(r.x/r.n,2),f(mine(r),0)]),...sums,...(T.cash.length?[[""],["연도","날짜","현금 지갑","통화","외화","원화"],...byDay(T.cash).map(x=>[x.d.slice(0,4),md(x.d),KIND[x.k],x.c,f(x.v,2),f(x.w,0)])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
   try{await navigator.clipboard.writeText(t);b.textContent="복사했어요. 엑셀에 붙여넣으세요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="엑셀용으로 복사",2500)};
