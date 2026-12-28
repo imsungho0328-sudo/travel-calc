@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>여행 환율 계산기</title>
-<meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고친다. 인원수로 나누고, 가계부에 분류별로 담고, 여행별로 예산과 현금 지갑 잔액, 오늘 쓸 수 있는 돈을 본다. 고른 나라의 국기가 배경에 깔린다. Travel currency converter, calculator and expense tracker, KRW.">
+<meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고친다. 인원수로 나누고, 가계부에 분류별로 담고, 결과 아래 현금 쓰기, 카드 쓰기 버튼으로 바로 기록한다. 여행별로 예산과 현금 지갑 잔액, 오늘 쓸 수 있는 돈을 본다. 고른 나라의 국기가 배경에 깔린다. Travel currency converter, calculator and expense tracker, KRW.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#58131f">
@@ -62,7 +62,10 @@ h2{font-size:20px;margin:0;font-weight:600}
 .day{display:flex;justify-content:space-between;font-weight:600;padding:18px 0 6px}
 .row{width:100%;text-align:left;padding:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line)}
 .row span{overflow-wrap:anywhere}.row small{display:block;color:var(--sub);font-size:14px}.row b{white-space:nowrap;font-weight:600}
-#wals{margin-top:14px}.wal{width:100%;text-align:left;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:6px;display:block}
+.pay .main{flex:1;max-width:170px;line-height:1.15;padding:0 6px;font-weight:600}.pay .main small{display:block;font-size:13px;font-weight:400;white-space:nowrap}.pay .main:disabled{opacity:.55}
+#copy{flex:1;display:block;color:inherit;padding:0}#out{display:block}
+.set{position:relative}#toast{position:absolute;inset:0 calc(-1*max(16px,4vw));padding:0 max(16px,4vw);background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:12px;z-index:1;font-size:15px;line-height:1.35}#toast[hidden]{display:none}#toast span{flex:1}#toast b{display:block;font-weight:600}#toast button{text-decoration:underline;white-space:nowrap;padding:0 2px}
+#ck{grid-template-columns:1fr 1fr}#wals{margin-top:14px}.wal{width:100%;text-align:left;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:6px;display:block}
 .wal span{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.wal b{font-size:19px;font-weight:600}.wal small{font-size:14px;display:block}
 #trip{font-size:20px;font-weight:600;text-align:left;overflow-wrap:anywhere}#trip img,#trips img{width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #8886;vertical-align:-2px;margin-right:8px}
 #total+p{margin:0;color:var(--sub);font-size:15px}
@@ -100,8 +103,8 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 .set{padding-block:0 4px;gap:0 16px;justify-content:space-between}.set input{height:40px;width:84px}#fee{width:40px}
 .sub{width:100%}#stamp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.sub button{min-height:28px;white-space:nowrap}
 @media(max-height:760px){#chips{display:none}}
-.amt{height:36px}.pay{flex-wrap:nowrap}.pay .pill{white-space:nowrap;padding:0 13px}.pay{gap:6px}
-@media(max-width:379px){.pay .pill{padding:0 10px;font-size:15px}.who{gap:0}}
+.amt{height:36px}.pay{flex-wrap:nowrap}.pay{gap:6px}
+@media(max-width:379px){.pay .main{font-size:15px}.who{gap:0}}
 @media(max-height:600px){body{padding-bottom:44px}nav#tabs button{height:44px;min-height:0}#pad{gap:4px;grid-auto-rows:minmax(36px,1fr)}body[data-v=calc] main{padding-block:5px}header .w{padding-block:4px 6px}}
 #tabs{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}#tabs button{height:52px;color:var(--sub);font-weight:500}#tabs [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--mark)}body:not([data-v=book]) #rec,[data-v=book] header,[data-v=book] .set,[data-v=book] #calc{display:none}}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
@@ -111,11 +114,11 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <div class="top"><h1>여행 환율 계산기</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
 <div class="amt"><input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0"><label for="expr" id="from"></label></div>
 <div class="mid"><div id="parts" aria-label="항목별 금액"></div><div id="sum"></div></div>
-<div class="won"><div id="each"></div><output id="out" for="expr"></output></div>
-<div class="pay"><span class="who"><button id="less" aria-label="인원 줄이기">−</button><span id="n"></span><button id="more" aria-label="인원 늘리기">+</button></span><button class="pill" id="copy">복사</button><button class="pill main" id="save">가계부에 담기</button></div>
+<div class="won"><div id="each"></div><button id="copy" aria-label="결과 복사"><output id="out" for="expr"></output></button></div>
+<div class="pay"><span class="who"><button id="less" aria-label="인원 줄이기">−</button><span id="n"></span><button id="more" aria-label="인원 늘리기">+</button></span><button class="pill main" id="bcash" data-pay="cash">현금 쓰기<small id="cleft"></small></button><button class="pill main" id="bcard" data-pay="card">카드 쓰기</button></div>
 </div></header>
 <div class="w">
-<div class="set"><label><span id="unit"></span><input id="rate" inputmode="decimal" autocomplete="off">원</label>
+<div class="set"><div id="toast" role="status" hidden></div><label><span id="unit"></span><input id="rate" inputmode="decimal" autocomplete="off">원</label>
 <label><span><span class="wide">카드 </span>수수료</span><input id="fee" inputmode="decimal" autocomplete="off">%</label>
 <div class="sub"><span id="stamp"></span><button id="reset" hidden>되돌리기</button><button id="wallet"></button></div></div>
 <main><section id="calc"><div id="chips" role="group" aria-label="최근 나라"></div><div id="pad"></div></section>
@@ -148,7 +151,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.23492, "USD": 1339.27, "EUR": 1429.01, "VND": 0.0515699, "THB": 39.3325, "TWD": 40.5017, "CNY": 200.442, "HKD": 170.851, "PHP": 20.7868, "SGD": 1028.86, "MYR": 321.553, "IDR": 0.0725577, "GBP": 1710.22, "CHF": 1548.29, "AUD": 870.56, "NZD": 719.999, "CAD": 932.834, "TRY": 25.932, "CZK": 58.2671, "HUF": 3.91032, "MOP": 165.881, "KHR": 0.328333, "LAK": 0.0594861, "MNT": 0.369047, "INR": 14.3268, "AED": 364.646}, STAMP="2026년 12월 28일 23:59", BUILT=1798469948016;
+const RATES={"JPY": 8.23382, "USD": 1338.77, "EUR": 1428.63, "VND": 0.0515506, "THB": 39.3178, "TWD": 40.4964, "CNY": 200.7, "HKD": 170.796, "PHP": 20.7919, "SGD": 1028.72, "MYR": 321.433, "IDR": 0.0725306, "GBP": 1710.45, "CHF": 1548.79, "AUD": 871.255, "NZD": 720.117, "CAD": 932.811, "TRY": 25.9218, "CZK": 58.2431, "HUF": 3.90779, "MOP": 165.827, "KHR": 0.329023, "LAK": 0.0595432, "MNT": 0.370337, "INR": 14.3215, "AED": 364.519}, STAMP="2026년 12월 29일 00:08", BUILT=1798470487735;
 let liveAt=0,failed=false;
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"]};
@@ -159,7 +162,7 @@ const KIND={ex:"환전",atm:"ATM 인출",fix:"잔액 맞추기"};
 const CATS=["식비","교통","숙소","쇼핑","관광","기타"];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const KEY="trip-fx-1";
-let S={cc:"jp",code:"JPY",expr:"1200+850×3",rev:false,own:{},fee:"",n:1,recent:["jp","vn","th","tw","us","fr"],trips:[],trip:"",pay:"cash",cat:"식비",view:"calc"},done=false,old=null;
+let S={cc:"jp",code:"JPY",expr:"1200+850×3",rev:false,own:{},fee:"",n:1,recent:["jp","vn","th","tw","us","fr"],trips:[],trip:"",cat:"식비",view:"calc"},done=false,old=null;
 
 /* ── 계산 ── */
 const url=p=>"data:image/svg+xml,"+encodeURIComponent(FLAGS[p]||""),pic=p=>`<img alt="" src="${url(p)}">`;
@@ -220,7 +223,7 @@ function show(){
   $("sum").textContent=R?(/[+−×÷%(]/.test(S.expr.slice(1))?"= "+(S.rev?won(R.krw):fx(R.fx,c)):""):msg;
   $("parts").innerHTML=R&&parts.length>1?parts.map(([a,v])=>`<span>${esc(pretty(a))} <b>${S.rev?f(v/eff(),2)+" "+CUR[c][0]:won(v*eff())}</b></span>`).join(""):"";
   $("n").textContent=S.n+"명";$("less").disabled=S.n<2;
-  $("save").disabled=$("copy").disabled=!R;
+  $("bcash").disabled=$("bcard").disabled=$("copy").disabled=!R;cashLabel();
   if(clean(e.value)!==S.expr||e.value!==pretty(S.expr))e.value=pretty(S.expr);
   // 결과가 길면 두 금액을 같은 비율로 함께 줄인다(입력:결과 = 약 0.72)
   o.style.fontSize=e.style.fontSize="";
@@ -263,7 +266,7 @@ const KEYS=["7","8","9","÷","⌫","4","5","6","×","C","1","2","3","−","(","0
  NAME={C:"모두 지우기","⌫":"한 글자 지우기","÷":"나누기","×":"곱하기","−":"빼기","+":"더하기","%":"퍼센트","=":"계산","(":"여는 괄호",")":"닫는 괄호"};
 $("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k}</button>`).join("");
 $("pad").onpointerdown=e=>e.preventDefault();
-$("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b)press(b.dataset.k)};
+$("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b){$("toast").hidden=true;press(b.dataset.k)}};
 $("expr").oninput=e=>{const t=e.target;done=false;put(t.value,t.value.slice(0,t.selectionStart))};
 $("expr").onkeydown=e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -279,7 +282,13 @@ $("fee").oninput=e=>{S.fee=String(Math.min(num(e.target.value),100)||"");show()}
 $("reset").onclick=()=>{delete S.own[S.code];frame()};
 $("swap").onclick=()=>{if(R)S.expr=clean(plain(S.rev?R.fx:Math.round(R.krw)));S.rev=!S.rev;done=true;frame();put(S.expr,S.expr)};
 $("less").onclick=()=>{S.n=Math.max(1,S.n-1);show()};$("more").onclick=()=>{S.n=Math.min(50,S.n+1);show()};
-$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText($("out").textContent);b.textContent="복사했어요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="복사",1500)};
+$("copy").onclick=async()=>{const t=$("out").textContent;try{await navigator.clipboard.writeText(t);say(t+" 복사했어요")}catch{say("복사가 막혀 있어요")}};
+let timer;
+function say(a,b,undo,more){ // 환율 줄 자리에 잠깐 뜨는 알림. 금액과 키패드는 가리지 않는다
+  const e=$("toast");e.innerHTML=(undo?'<button id="tundo">되돌리기</button>':"")+`<span><b>${esc(a)}</b>${esc(b||"")}</span>`+(undo?'<button id="tmore">자세히</button>':"");e.hidden=false;
+  if(undo){$("tundo").onclick=()=>{e.hidden=true;undo()};$("tmore").onclick=()=>{e.hidden=true;more()}}
+  clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,undo?5000:1500);
+}
 $("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b)choose(b.dataset.c)};
 /* ── 여행 ── 여행마다 지출(rec), 현금 넣은 기록(cash), 기간(a, b), 예산(t)을 따로 둔다 */
 let T=null;
@@ -293,7 +302,12 @@ function purse(c,skip){
   const rv=sum(real,x=>x.v);
   return{has:ins.length>0,got,left:+(got-out).toFixed(2),rate:rv>0?sum(real,x=>x.w)/rv:base(c)};
 }
+const short=n=>Math.abs(n)>=1e6?f(n/1e4,0)+"만":f(n,Math.abs(n)>=1e4?0:2);
+let spent=null; // 방금 저장한 식에는 부족 표시를 하지 않는다
+function cashLabel(){const p=purse(S.code),need=R&&S.n<2&&S.expr!==spent?R.fx:0;
+  $("cleft").textContent=!p.has?"":need>p.left?short(need-Math.max(0,p.left))+" 부족":short(p.left)+" 남음"}
 function wallets(){
+  cashLabel();
   $("wals").innerHTML=[...new Set(T.cash.map(x=>x.c))].map(c=>{const p=purse(c);
     return `<button class="wal" data-c="${c}"><span>현금 지갑<b>${fx(p.left,c)}</b></span><div class="bar"><i style="width:${p.got>0?Math.max(0,Math.min(100,p.left/p.got*100)):0}%"></i></div><small>${p.left<0?"넣은 돈보다 많이 썼어요. 눌러서 잔액을 맞춰 주세요":"약 "+won(p.left*p.rate)+" 남음"}</small></button>`}).join("")+(T.cash.length?"":'<button class="wal" data-c=""><span>현금 지갑<b>현금 넣기</b></span><small>환전하거나 뽑은 돈을 넣으면, 현금을 쓸 때마다 줄어들어요.</small></button>');
   const p=purse(S.code);$("wallet").textContent=p.has?"지갑 "+fx(p.left,S.code):"현금 넣기";
@@ -303,15 +317,15 @@ function cash(){
   const{c,k}=W,p=purse(c),u=CUR[c][0];$("ct").textContent="현금 지갑";$("cs").textContent=p.has?fx(p.left,c)+" 남음, 평균 "+f(p.rate*CUR[c][1],2)+"원/"+CUR[c][1]+u:tname(T)+"에 가져갈 현금을 넣어 주세요.";
   const cs=[...new Set([S.code,...T.cash.map(x=>x.c)])];$("cc").style.display=cs.length>1?"":"none";
   $("cc").innerHTML=cs.map(x=>`<button data-c="${x}" aria-pressed="${x===c}">${CUR[x][0]}</button>`).join("");
-  $("ck").innerHTML=Object.keys(KIND).map(x=>`<button data-k="${x}" aria-pressed="${x===k}">${KIND[x]}</button>`).join("");
-  $("cl").textContent=(k==="ex"?"환전해서 받은 돈":k==="atm"?"뽑은 돈":"지금 실제로 남은 돈")+"("+u+")";
+  $("ck").innerHTML=[["use","현금 쓰기"],["ex","환전한 돈 넣기"],["atm","뽑은 돈 넣기"],["fix",KIND.fix]].map(([x,l])=>`<button data-k="${x}" aria-pressed="${x===k}">${l}</button>`).join("");
+  $("cl").textContent=(k==="use"?"현금으로 쓴 돈":k==="ex"?"환전해서 받은 돈":k==="atm"?"뽑은 돈":"지금 실제로 남은 돈")+"("+u+")";
   $("cwt").textContent=k==="atm"?"통장에서 나간 돈(원), 모르면 비워 두세요":"환전에 낸 돈(원), 모르면 비워 두세요";
-  $("cwl").style.display=k==="fix"?"none":"";
+  $("cwl").style.display=k==="fix"||k==="use"?"none":"";
   const v=amount($("ca"));$("cw").placeholder=v>0?"현재 환율로 약 "+f(Math.round(v*base(c)),0):"";
   $("ch").innerHTML=T.cash.map((x,i)=>[x,i]).filter(([x])=>x.c===c).sort((a,b)=>a[0].d<b[0].d?1:-1).map(([x,i])=>`<div><span>${dayName(x.d)} ${KIND[x.k]} ${x.v>0?"+":""}${fx(x.v,c)}${x.k==="fix"?"":" ("+won(x.w)+")"}</span><button class="x" data-x="${i}" aria-label="삭제">×</button></div>`).join("");
 }
 function amount(e){try{return e.value.trim()?calc(clean(e.value)):NaN}catch{return NaN}}
-function openCash(c){W={c:c||S.code,k:purse(c||S.code).has?"atm":"ex"};$("ca").value=$("cw").value=$("ce").textContent="";$("cd").value=today();cash();$("csh").showModal()}
+function openCash(c){W={c:c||S.code,k:purse(c||S.code).has?"use":"ex"};$("ca").value=$("cw").value=$("ce").textContent="";$("cd").value=today();cash();$("csh").showModal()}
 $("wals").onclick=e=>{const b=e.target.closest("[data-c]");if(b)openCash(b.dataset.c)};$("wallet").onclick=()=>openCash();
 $("cc").onclick=e=>{const b=e.target.closest("[data-c]");if(b){W.c=b.dataset.c;cash()}};
 $("ck").onclick=e=>{const b=e.target.closest("[data-k]");if(b){W.k=b.dataset.k;$("ce").textContent="";cash()}};
@@ -319,8 +333,10 @@ $("ca").oninput=$("cw").oninput=e=>{const t=e.target;if(t.selectionStart===t.val
 $("cok").onclick=()=>{
   const{c,k}=W,v=amount($("ca")),paid=amount($("cw")),d=$("cd").value||today();
   if(!(k==="fix"?v>=0:v>0)||paid<0){$("ce").textContent="금액을 확인해 주세요.";return}
+  if(k==="use"){const p=PL[S.cc][1]===c?S.cc:PL[T.cc][1]===c?T.cc:Object.keys(PL).find(x=>PL[x][1]===c);
+    D={p,c,e:clean($("ca").value).replace(/[+−×÷(]+$/,""),rev:false,x:v,card:Math.round(v*base(c)*(1+num(S.fee)/100)),t:0,pay:"cash",n:1,of:1,k:S.cat,m:"",d};at=-1;$("csh").close();price();record();return}
   if(k==="fix"){const g=+(v-purse(c).left).toFixed(2);if(g)T.cash.push({c,k,v:g,w:0,d})}
-  else{T.cash.push({c,k,v,w:Math.round(paid>0?paid:v*base(c)),d});S.pay="cash"}
+  else{T.cash.push({c,k,v,w:Math.round(paid>0?paid:v*base(c)),d})}
   $("csh").close();list()};
 $("ch").onclick=e=>{const b=e.target.closest("[data-x]");if(b){T.cash.splice(+b.dataset.x,1);cash();list()}};
 /* ── 가계부 ── */
@@ -348,9 +364,18 @@ function list(){
   $("empty").hidden=n>0;$("export").hidden=!n&&!T.cash.length;$("clear").hidden=$("note").hidden=!n;$("undo").hidden=!old;keep();
 }
 let D=null,at=-1; // 작성 중인 항목, 고치는 위치(-1은 새 항목)
+function price(){ // 현금은 환전한 환율, 카드는 수수료를 넣은 환율
+  const p=purse(D.c,at<0?null:T.rec[at]);D.t=D.pay==="cash"&&!D.rev?Math.round(D.x*(D.wr||p.rate)):D.card;return p}
+function keepRate(){if(D.pay==="cash")D.wr=D.x?D.t/D.x:0;else delete D.wr;T.cc=D.p}
+function record(){ // 새 지출을 저장하고 되돌리기를 보여 준다
+  const rec=D,trip=T;keepRate();old=null;T.rec.unshift(rec);S.n=1;done=true;spent=S.expr;list();show();navigator.storage?.persist?.().catch(()=>{});
+  const p=purse(rec.c),v=rec.x/rec.n,cash=rec.pay==="cash";
+  say(cash?"현금 "+fx(v,rec.c)+" 썼어요":"카드로 "+won(mine(rec))+" 썼어요",!cash?tname(T)+"에 담았어요":!p.has?"현금을 넣으면 잔액도 보여요":p.left<0?"지갑보다 "+fx(-p.left,rec.c)+" 더 썼어요":"지갑에 "+fx(p.left,rec.c)+" 남음",
+    ()=>{const i=trip.rec.indexOf(rec);if(i>=0)trip.rec.splice(i,1);spent=null;list();show()},
+    ()=>{const i=T.rec.indexOf(rec);if(i>=0){D={...rec};edit(i)}});
+}
 function entry(){
-  const p=purse(D.c,at<0?null:T.rec[at]);
-  D.t=D.pay==="cash"&&!D.rev?Math.round(D.x*(D.wr||p.rate)):D.card;
+  const p=price();
   $("ep").innerHTML=[["cash","현금"],["card","카드"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${D.pay===k}">${l}</button>`).join("");
   $("ew").textContent=D.pay==="cash"&&p.has?`지갑 ${fx(p.left,D.c)}에서 ${fx(D.x/D.n,D.c)} 나가고 ${fx(+(p.left-D.x/D.n).toFixed(2),D.c)} 남아요`:"";
   $("eh").textContent=won(mine(D));$("es").textContent=tname(T)+", "+src(D);
@@ -359,14 +384,18 @@ function entry(){
   $("ec").innerHTML=CATS.map(k=>`<button data-k="${k}" aria-pressed="${k===D.k}">${k}</button>`).join("");
 }
 function edit(i){at=i;$("em").value=D.m;$("ed").value=D.d;$("eo").hidden=i<0;$("eo").style.display=i<0?"none":"";$("em").blur();entry();$("ent").showModal();$("eok").focus()}
-$("save").onclick=()=>{if(!R||!(R.krw>0))return;D={p:S.cc,c:S.code,e:S.expr.replace(/[+−×÷(]+$/,""),rev:S.rev,x:R.fx,card:Math.round(R.krw),t:0,pay:purse(S.code).has?S.pay:"card",n:S.n,of:S.n,k:S.cat,m:"",d:today()};edit(-1)};
+let last=0;
+document.querySelector(".pay").onclick=e=>{const b=e.target.closest("[data-pay]");if(!b||!R||!(R.krw>0)||Date.now()-last<700)return;last=Date.now();
+  D={p:S.cc,c:S.code,e:S.expr.replace(/[+−×÷(]+$/,""),rev:S.rev,x:R.fx,card:Math.round(R.krw),t:0,pay:b.dataset.pay,n:S.n,of:S.n,k:S.cat,m:"",d:today()};
+  if(S.n>1)return edit(-1); // 여럿이면 내 몫인지 전체인지 묻는다
+  at=-1;price();record()};
 $("list").onclick=e=>{const b=e.target.closest("[data-i]");if(b){D={...T.rec[+b.dataset.i]};edit(+b.dataset.i)}};
 $("ep").onclick=e=>{const b=e.target.closest("[data-k]");if(b){D.pay=b.dataset.k;entry()}};
 $("share").onclick=e=>{const b=e.target.closest("[data-n]");if(b){D.n=+b.dataset.n;entry()}};
 $("ec").onclick=e=>{const b=e.target.closest("[data-k]");if(b){D.k=b.dataset.k;entry()}};
-$("eok").onclick=()=>{D.m=$("em").value.trim();D.d=$("ed").value||today();S.cat=D.k;old=null;if(D.pay==="cash")D.wr=D.x?D.t/D.x:0;else delete D.wr;if(purse(D.c).has)S.pay=D.pay;T.cc=D.p;
-  if(at<0){T.rec.unshift(D);S.n=1;const b=$("save");b.textContent="담았어요";setTimeout(()=>b.textContent="가계부에 담기",1200);navigator.storage?.persist?.().catch(()=>{})}else T.rec[at]=D;
-  $("ent").close();list();show()};
+$("eok").onclick=()=>{D.m=$("em").value.trim();D.d=$("ed").value||today();S.cat=D.k;$("ent").close();
+  if(at<0)return record();
+  old=null;keepRate();T.rec[at]=D;list();show()};
 $("em").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()};
 $("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
