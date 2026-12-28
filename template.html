@@ -19,28 +19,29 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
 #flag{position:absolute;inset:0;background:center/cover no-repeat}
 #flag::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 20%,#ffffff1f 34%,#0000 48%,#00000026 62%,#ffffff17 76%,#0000 90%),color-mix(in srgb,var(--deep) 66%,transparent)}
-@media(min-width:900px){#expr,#sum,#out,#parts,#each,.pay{width:60%;margin-left:auto}#expr{display:block}.who{margin:0}#flag{right:auto;aspect-ratio:4/3;height:100%}#flag::after{background:linear-gradient(100deg,#0000 12%,#ffffff24 26%,#0000 40%,#00000024 54%,#0000 70%),linear-gradient(90deg,#0000 22%,color-mix(in srgb,var(--deep) 72%,transparent) 62%,var(--deep) 96%)}h1,#from{background:#000a;padding:3px 10px;border-radius:8px}}
+@media(min-width:900px){.amt,.mid,.won,.pay{width:60%;margin-left:auto}.who{margin:0}#flag{right:auto;aspect-ratio:4/3;height:100%}#flag::after{background:linear-gradient(100deg,#0000 12%,#ffffff24 26%,#0000 40%,#00000024 54%,#0000 70%),linear-gradient(90deg,#0000 22%,color-mix(in srgb,var(--deep) 72%,transparent) 62%,var(--deep) 96%)}h1{background:#000a;padding:3px 10px;border-radius:8px}}
 header .w{position:relative;padding-block:14px 18px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:16px;font-weight:500;margin:0}
+h1{font-size:16px;font-weight:500;margin:0 auto 0 0}
 .pill{border:1px solid #ffffff8c;border-radius:22px;padding:0 16px;font-weight:500}
-#expr{width:100%;background:none;border:0;border-bottom:2px solid #ffffff73;border-radius:0;font-size:clamp(28px,7vw,44px);font-weight:500;text-align:right;padding:8px 0 4px;color:#fff;outline-offset:0}
-#expr:focus{outline:0;border-color:#fff}
-.lab{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
-#sum{text-align:right;min-height:24px}
-#out{display:block;text-align:right;font-size:clamp(40px,12vw,76px);font-weight:600;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.amt{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #ffffff73;margin-top:4px}.amt:focus-within{border-color:#fff}
+#expr{flex:1;background:none;border:0;border-radius:0;font-size:32px;font-weight:500;text-align:right;padding:2px 0;color:#fff;line-height:1.25}
+#expr:focus{outline:0}
+#from{font-size:18px;font-weight:500;white-space:nowrap}
+.mid{display:flex;justify-content:flex-end;gap:14px;height:26px;align-items:center;font-size:15px;white-space:nowrap}#sum{flex:none}
+.won{display:flex;align-items:center;gap:12px;height:56px}
+#out{flex:1;text-align:right;font-size:44px;font-weight:600;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
 .pay{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.who{display:flex;align-items:center;gap:4px;margin-right:auto}
 .who button{width:44px;border:1px solid #ffffff8c;border-radius:50%;font-size:22px;line-height:1;background:#0003}
-#each{text-align:right;font-weight:600;font-size:20px;white-space:nowrap}#n{min-width:36px;text-align:center}
-#parts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 16px;font-size:15px}
-#parts b{font-weight:600}
+#each{font-weight:600;font-size:16px;white-space:nowrap;flex:none}#n{min-width:36px;text-align:center}
+#parts{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}#parts span{flex:none}#parts b{font-weight:600}
 .pay .main{background:#fff;color:#161616;border-color:#fff}
 .pill img,#chips img,#all img{width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #8886;vertical-align:-3px;margin-right:7px}
 .set{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding-block:8px;border-bottom:1px solid var(--line)}
 .set label{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .set input{width:96px;height:44px;border:0;border-bottom:1px solid var(--sub);background:none;text-align:right;font-weight:600}
 #fee{width:48px}
-#stamp{color:var(--sub);font-size:14px}
+.sub{display:flex;align-items:center;gap:12px}#stamp{color:var(--sub);font-size:14px}
 #reset{text-decoration:underline;padding:0 4px;font-size:14px}
 main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 44px;padding-block:12px 40px}
 #chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding:3px}
@@ -89,24 +90,34 @@ dialog::backdrop{background:#0009}
 #all{overflow-y:auto;flex:1}
 #all button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
 #all i{font-style:normal;color:var(--sub);font-size:14px}
-@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}body{padding-bottom:64px}#tabs{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}#tabs button{height:58px;color:var(--sub);font-weight:500}#tabs [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--mark)}body:not([data-v=book]) #rec,[data-v=book] header,[data-v=book] .set,[data-v=book] #calc{display:none}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}body{padding-bottom:52px}
+/* 계산기 화면: 금액부터 키패드까지 한 화면. 남는 높이는 모두 키패드가 쓴다 */
+body[data-v=calc]{min-height:100dvh;display:flex;flex-direction:column}body[data-v=calc]>.w{flex:1;display:flex;flex-direction:column;width:100%}
+body[data-v=calc] main{flex:1;padding-block:8px}#calc{display:flex;flex-direction:column}
+#pad{flex:1;grid-auto-rows:minmax(38px,1fr);gap:6px;max-height:460px}#pad button{height:auto;min-height:0;font-size:25px}
+h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.wide{display:none}
+.top{flex-direction:row-reverse;justify-content:space-between}header .w{padding-block:8px 10px}#expr{font-size:26px}#from{font-size:16px}#out{font-size:36px}.won{height:46px}.mid{height:22px;font-size:14px}.pay{margin-top:2px}
+.set{padding-block:0 4px;gap:0 16px;justify-content:space-between}.set input{height:40px;width:84px}#fee{width:40px}
+.sub{width:100%}#stamp{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.sub button{min-height:28px;white-space:nowrap}
+@media(max-height:760px){#chips{display:none}}
+.amt{height:36px}.pay{flex-wrap:nowrap}.pay .pill{white-space:nowrap;padding:0 13px}.pay{gap:6px}
+@media(max-width:379px){.pay .pill{padding:0 10px;font-size:15px}.who{gap:0}}
+@media(max-height:600px){body{padding-bottom:44px}nav#tabs button{height:44px;min-height:0}#pad{gap:4px;grid-auto-rows:minmax(36px,1fr)}body[data-v=calc] main{padding-block:5px}header .w{padding-block:4px 6px}}
+#tabs{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}#tabs button{height:52px;color:var(--sub);font-weight:500}#tabs [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--mark)}body:not([data-v=book]) #rec,[data-v=book] header,[data-v=book] .set,[data-v=book] #calc{display:none}}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 </style></head><body>
 <header><div id="flag"></div>
 <div class="w">
-<div class="top"><h1>여행 환율 계산기</h1><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
-<div class="lab"><label for="expr" id="from"></label><button class="txt" id="swap" style="min-height:0">방향 바꾸기</button></div>
-<input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0">
-<div id="sum"></div>
-<output id="out" for="expr"></output>
-<div id="parts" aria-label="항목별 금액"></div>
-<div id="each"></div>
+<div class="top"><h1>여행 환율 계산기</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
+<div class="amt"><input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0"><label for="expr" id="from"></label></div>
+<div class="mid"><div id="parts" aria-label="항목별 금액"></div><div id="sum"></div></div>
+<div class="won"><div id="each"></div><output id="out" for="expr"></output></div>
 <div class="pay"><span class="who"><button id="less" aria-label="인원 줄이기">−</button><span id="n"></span><button id="more" aria-label="인원 늘리기">+</button></span><button class="pill" id="copy">복사</button><button class="pill main" id="save">가계부에 담기</button></div>
 </div></header>
 <div class="w">
 <div class="set"><label><span id="unit"></span><input id="rate" inputmode="decimal" autocomplete="off">원</label>
-<label>카드 수수료<input id="fee" inputmode="decimal" autocomplete="off">%</label>
-<span id="stamp"></span><button id="wallet"></button><button id="reset" hidden>기준 환율로 되돌리기</button></div>
+<label><span><span class="wide">카드 </span>수수료</span><input id="fee" inputmode="decimal" autocomplete="off">%</label>
+<div class="sub"><span id="stamp"></span><button id="reset" hidden>되돌리기</button><button id="wallet"></button></div></div>
 <main><section id="calc"><div id="chips" role="group" aria-label="최근 나라"></div><div id="pad"></div></section>
 <section id="rec"><div class="rh"><button id="trip" aria-haspopup="dialog"></button><button class="txt" id="budget">여행 고치기</button></div>
 <p id="total"></p><p id="split"></p><div id="bud"></div><div id="wals"></div><div id="cats"></div><div id="list"></div>
@@ -205,14 +216,15 @@ function show(){
   try{const v=calc(S.expr);R=S.rev?{krw:v,fx:v/eff()}:{fx:v,krw:v*eff()}}
   catch(x){R=null;msg=x==="zero"?"0으로는 나눌 수 없어요":"식을 확인해 주세요"}
   const o=$("out");o.textContent=R?(S.rev?fx(R.fx,c):won(R.krw)):"–";
-  o.style.fontSize="";const fs=parseFloat(getComputedStyle(o).fontSize);
-  if(o.scrollWidth>o.clientWidth)o.style.fontSize=Math.max(18,fs*o.clientWidth/o.scrollWidth*.97)+"px";
+  $("each").textContent=S.n>1&&R?"1인당 "+(S.rev?fx(R.fx/S.n,c):won(Math.round(Math.round(R.krw)/S.n))):"";
   $("sum").textContent=R?(/[+−×÷%(]/.test(S.expr.slice(1))?"= "+(S.rev?won(R.krw):fx(R.fx,c)):""):msg;
   $("parts").innerHTML=R&&parts.length>1?parts.map(([a,v])=>`<span>${esc(pretty(a))} <b>${S.rev?f(v/eff(),2)+" "+CUR[c][0]:won(v*eff())}</b></span>`).join(""):"";
   $("n").textContent=S.n+"명";$("less").disabled=S.n<2;
-  $("each").textContent=S.n>1&&R?"1인당 "+(S.rev?fx(R.fx/S.n,c):won(Math.round(Math.round(R.krw)/S.n))):"";
   $("save").disabled=$("copy").disabled=!R;
   if(clean(e.value)!==S.expr||e.value!==pretty(S.expr))e.value=pretty(S.expr);
+  // 결과가 길면 두 금액을 같은 비율로 함께 줄인다(입력:결과 = 약 0.72)
+  o.style.fontSize=e.style.fontSize="";
+  if(o.scrollWidth>o.clientWidth){const g=Math.max(.45,o.clientWidth/o.scrollWidth*.97);for(const x of[o,e])x.style.fontSize=parseFloat(getComputedStyle(x).fontSize)*g+"px"}
   keep();
 }
 function frame(){
@@ -220,7 +232,7 @@ function frame(){
   document.documentElement.style.setProperty("--note",PL[p][3]||color);
   $("flag").style.backgroundImage=`url("${url(p)}")`;
   $("pick").innerHTML=pic(p)+PL[p][0]+" ▾";
-  $("from").textContent=(S.rev?"원":u)+"으로 입력".replace(/^으/,((w)=>{const j=(w.charCodeAt(w.length-1)-44032)%28;return j&&j!==8?"으":""})(S.rev?"원":u));
+  $("from").textContent=S.rev?"원":u;$("expr").setAttribute("aria-label","금액 또는 계산식");
   $("unit").textContent=k+u+" =";
   if(document.activeElement!==$("rate"))$("rate").value=rateText(c);
   if(document.activeElement!==$("fee"))$("fee").value=S.fee||"0";
@@ -383,7 +395,7 @@ function view(v){S.view=v;document.body.dataset.v=v;document.querySelectorAll("#
 $("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view(b.dataset.v);scrollTo(0,0);if(b.dataset.v==="book")list();else show()}};
 /* ── 통화 고르기 ── */
 function all(){const q=$("q").value.trim().toLowerCase();
-  $("all").innerHTML=Object.keys(PL).filter(p=>{const c=PL[p][1];return(PL[p][0]+" "+PL[p][2]+" "+c+" "+CUR[c][0]).toLowerCase().includes(q)}).map(p=>{const c=PL[p][1];return`<button data-c="${p}"><span>${pic(p)}${PL[p][0]}</span><i>${CUR[c][1]}${CUR[c][0]} = ${rateText(c)}원</i></button>`}).join("")||"<p>찾는 나라가 없어요.</p>"}
+  $("all").innerHTML=[...new Set([...S.recent,...Object.keys(PL)])].filter(p=>{const c=PL[p][1];return(PL[p][0]+" "+PL[p][2]+" "+c+" "+CUR[c][0]).toLowerCase().includes(q)}).map(p=>{const c=PL[p][1];return`<button data-c="${p}"><span>${pic(p)}${PL[p][0]}</span><i>${CUR[c][1]}${CUR[c][0]} = ${rateText(c)}원</i></button>`}).join("")||"<p>찾는 나라가 없어요.</p>"}
 $("pick").onclick=()=>{$("q").value="";all();$("dlg").showModal()};
 $("q").oninput=all;$("shut").onclick=()=>$("dlg").close();
 $("dlg").onclick=e=>{if(e.target===$("dlg"))return $("dlg").close();const b=e.target.closest("[data-c]");if(b){$("dlg").close();choose(b.dataset.c)}};
