@@ -130,7 +130,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <label><span><span class="wide">카드 </span>수수료</span><input id="fee" inputmode="decimal" autocomplete="off">%</label>
 <div class="sub"><span id="stamp"></span><button id="reset" hidden>되돌리기</button><button id="wallet"></button></div></div>
 <main><section id="calc"><div id="chips" role="group" aria-label="최근 나라"></div><div id="pad"></div></section>
-<section id="rec"><div class="rh"><button id="trip" aria-haspopup="dialog"></button><button class="txt" id="budget">여행 고치기</button></div>
+<section id="rec"><div class="rh"><button id="trip" aria-haspopup="dialog"></button><button class="txt" id="budget">여행 수정하기</button></div>
 <p id="total"></p><p id="split"></p><div id="bud"></div><div id="wals"></div><div id="cats"></div><div id="list"></div>
 <p id="empty">계산한 금액을 담으면 날짜별로 정리되고, 분류별 합계가 나와요.</p>
 <div class="links"><button class="txt" id="export" hidden>엑셀용으로 복사</button><button class="txt" id="clear" hidden>지출 모두 지우기</button><button class="txt" id="undo" hidden>되돌리기</button></div>
@@ -433,7 +433,7 @@ $("export").onclick=async()=>{const b=$("export");
   try{await navigator.clipboard.writeText(t);b.textContent="복사했어요. 엑셀에 붙여넣으세요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="엑셀용으로 복사",2500)};
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)
-function tripForm(t){N=t;const b=t||T;$("bh").textContent=t?"새 여행":"여행 고치기";$("bn").value=b.name;$("bn").placeholder=PL[b.cc][0]+" 여행";
+function tripForm(t){N=t;const b=t||T;$("bh").textContent=t?"새 여행":"여행 수정하기";$("bn").value=b.name;$("bn").placeholder=PL[b.cc][0]+" 여행";
   $("bt").value=b.t?f(b.t,0):"";$("b1").value=b.a;$("b2").value=b.b;$("be").textContent="";sure=false;$("bdel").textContent="이 여행 지우기";$("bdel").hidden=!!t;$("bdg").showModal()}
 $("budget").onclick=()=>tripForm(null);
 $("tnew").onclick=()=>{$("trs").close();tripForm(trip(S.cc))};
