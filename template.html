@@ -484,15 +484,22 @@ function prices(words,dec){
     if(v>0&&!(!dec&&v<10))out.push({v:+v.toFixed(3),c:w.c,x0:w.x0,y0:w.y0,x1,y1:w.y1,weak:/^\d{1,2}$/.test(m[0])&&!/[¥￥$€£฿₫₩]/.test(t)})});
   // 통화 표시도 없는 작은 한두 자리 숫자는 무게나 잘못 읽은 글씨다
   const top=Math.max(...out.map(o=>o.y1-o.y0));return out.filter(o=>!(o.weak&&o.y1-o.y0<top*.5))}
-function ink(img,b,local){ // 초록 성분만 쓰면 빨강, 노랑 가격표도 글자가 또렷하다. local은 그늘지거나 색이 반전된 사진용
-  const k=Math.min(3,1400/Math.max(b.w,b.h)),c=document.createElement("canvas"),W=c.width=Math.round(b.w*k),H=c.height=Math.round(b.h*k),x=c.getContext("2d",{willReadFrequently:true});
-  x.imageSmoothingQuality="high";x.drawImage(img,b.x,b.y,b.w,b.h,0,0,W,H);const im=x.getImageData(0,0,W,H),d=im.data,n=W*H;
+function ink(img,b,local,size){ // 초록 성분만 쓰면 빨강, 노랑 가격표도 글자가 또렷하다. local은 그늘지거나 색이 반전된 사진용
+  const k=Math.min(3,size/Math.max(b.w,b.h)),c=document.createElement("canvas"),W=c.width=Math.round(b.w*k),H=c.height=Math.round(b.h*k),x=c.getContext("2d",{willReadFrequently:true});
+  x.imageSmoothingQuality="high";
+  let s=img,o=b;while(o.w/2>W){const h=document.createElement("canvas"),w=h.width=Math.round(o.w/2),t=h.height=Math.round(o.h/2);h.getContext("2d").drawImage(s,o.x,o.y,o.w,o.h,0,0,w,t);s=h;o={x:0,y:0,w,h:t}} // 반씩 줄여야 물결무늬가 덜 생긴다
+  x.drawImage(s,o.x,o.y,o.w,o.h,0,0,W,H);const im=x.getImageData(0,0,W,H),d=im.data,n=W*H;
   if(!local){const h=new Uint32Array(256);for(let i=0;i<n;i++)h[d[i*4+1]]++;let lo=0,hi=255,a=0;while(lo<254&&(a+=h[lo])<n*.005)lo++;a=0;while(hi>lo+1&&(a+=h[hi])<n*.005)hi--;
     for(let i=0;i<n;i++)d[i*4]=d[i*4+1]=d[i*4+2]=(d[i*4+1]-lo)*255/(hi-lo)}
   else{const g=new Float32Array(n),I=new Float64Array((W+1)*(H+1)),R=Math.round(W*.09);for(let i=0;i<n;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
     for(let y=0;y<H;y++)for(let q=0,s=0;q<W;q++){s+=g[y*W+q];I[(y+1)*(W+1)+q+1]=I[y*(W+1)+q+1]+s}
     for(let y=0;y<H;y++)for(let q=0;q<W;q++){const l=Math.max(0,q-R),r=Math.min(W,q+R),t=Math.max(0,y-R),u=Math.min(H,y+R),m=(I[u*(W+1)+r]-I[t*(W+1)+r]-I[u*(W+1)+l]+I[t*(W+1)+l])/((r-l)*(u-t)),i=(y*W+q)*4;d[i]=d[i+1]=d[i+2]=128+(g[y*W+q]-m)*2.2}}
   x.putImageData(im,0,0);return[c,k]}
+const over=(a,b)=>{const x=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),y=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0),z=o=>(o.x1-o.x0)*(o.y1-o.y0);return x>0&&y>0&&x*y>.3*Math.min(z(a),z(b))};
+function vote(all){ // 같은 자리에서 읽은 숫자끼리 모아 가장 믿을 만한 값 하나만 남긴다. sure: 읽을 때마다 같았다
+  const g=[];for(const o of all){const m=g.find(m=>m.some(q=>over(q,o)));m?m.push(o):g.push([o])}
+  return g.map(m=>{const by={};for(const o of m)(by[o.v]=by[o.v]||[]).push(o);
+    const a=Object.values(by).sort((p,q)=>q.reduce((n,o)=>n+30+o.c,0)-p.reduce((n,o)=>n+30+o.c,0))[0].sort((p,q)=>q.c-p.c);return{...a[0],n:a.length,sure:a.length===m.length&&a[0].c>=60}})}
 let ocr=null,job=0,P=null,rest; // P: 지금 사진 {img, a: 찾은 가격, s: 고른 순서}
 function reader(){
   clearTimeout(rest);
@@ -501,24 +508,27 @@ function reader(){
     const at=new URL("scan",location.href).href,w=await Tesseract.createWorker("eng",1,{workerPath:at+"/worker.min.js",corePath:at,langPath:at,workerBlobURL:false,cacheMethod:"none",errorHandler:()=>{}});
     await w.setParameters({tessedit_pageseg_mode:"11"});return w})().catch(e=>{ocr=null;throw e})}
 async function read(b){ // 사진의 한 부분(b)에서 가격을 찾는다
-  const w=await reader();
-  for(const local of[false,true]){const[c,k]=ink(P.img,b,local),r=await w.recognize(c,{},{blocks:true,text:false});
-    const ws=(r.data.blocks||[]).flatMap(o=>o.paragraphs).flatMap(o=>o.lines).flatMap(o=>o.words).map(o=>({text:o.text,c:o.confidence,x0:o.bbox.x0/k+b.x,x1:o.bbox.x1/k+b.x,y0:o.bbox.y0/k+b.y,y1:o.bbox.y1/k+b.y}));
-    const a=prices(ws,DEC(S.code)).sort((p,q)=>(q.y1-q.y0)-(p.y1-p.y0));if(a.length)return a}
+  const w=await reader(),p=P;
+  const one=async(local,size)=>{const[c,k]=ink(p.img,b,local,size),r=await w.recognize(c,{},{blocks:true,text:false});
+    return prices((r.data.blocks||[]).flatMap(o=>o.paragraphs).flatMap(o=>o.lines).flatMap(o=>o.words).map(o=>({text:o.text,c:o.confidence,x0:o.bbox.x0/k+b.x,x1:o.bbox.x1/k+b.x,y0:o.bbox.y0/k+b.y,y1:o.bbox.y1/k+b.y})),DEC(S.code))};
+  for(const way of[[[false,1400],[false,1000],[false,700]],[[true,1400]]]){ // 크기를 바꿔 세 번 읽고 다수결. 하나도 없으면 다른 방식으로
+    const all=[];for(const[l,z]of way){if(p!==P)return[];all.push(...await one(l,z))}
+    const a=vote(all).filter(o=>o.n>1||o.c>=60||way.length<2).sort((p,q)=>(q.y1-q.y0)-(p.y1-p.y0));if(a.length)return a}
   return[]}
 function scanned(msg){
   const a=P?P.a:[],s=P?P.s:[],on=o=>s.includes(o);
   $("sst").textContent=msg;$("shot").hidden=!P;$("snew").textContent=P?"다시 찍기":"사진 찍기";
   $("shot").querySelectorAll("button").forEach(b=>b.remove());
   if(P)$("shot").insertAdjacentHTML("beforeend",a.map((o,i)=>{const W=P.img.naturalWidth/100,H=P.img.naturalHeight/100;return`<button data-i="${i}" tabindex="-1" aria-label="${f(o.v,3)}" aria-pressed="${on(o)}" style="left:${o.x0/W}%;top:${o.y0/H}%;width:${(o.x1-o.x0)/W}%;height:${(o.y1-o.y0)/H}%"></button>`}).join(""));
-  $("found").innerHTML=a.map((o,i)=>`<button data-i="${i}" aria-pressed="${on(o)}"><b>${f(o.v,3)} ${CUR[S.code][0]}</b><small>${won(o.v*eff())}</small></button>`).join("");
+  $("found").innerHTML=a.map((o,i)=>`<button data-i="${i}" aria-pressed="${on(o)}"><b>${f(o.v,3)} ${CUR[S.code][0]}</b><small>${won(o.v*eff())}${o.sure?"":", 숫자 확인"}</small></button>`).join("");
   $("sgo").hidden=!a.length;$("sgo").disabled=!s.length;$("sgo").textContent=s.length?won(s.reduce((n,o)=>n+o.v,0)*eff())+" 계산기에 넣기":"가격을 골라 주세요"}
 const HELP="맞는 가격을 누르세요. 여러 개면 더해져요. 빠진 가격은 사진에서 그 숫자를 누르면 다시 읽어요.";
 async function look(b,tap){
   const me=++job,p=P;scanned(tap?"그 부분을 다시 읽고 있어요…":window.Tesseract?"가격을 읽고 있어요…":"가격을 읽고 있어요… 처음에는 준비하느라 조금 걸려요.");
   try{const a=await read(b);if(me!==job||p!==P)return;
-    const add=a.filter(o=>!P.a.some(q=>q.v===o.v&&o.x0<q.x1&&q.x0<o.x1&&o.y0<q.y1&&q.y0<o.y1));
-    P.a=[...P.a,...add].slice(0,tap?20:10);if(P.a.length===1&&P.a[0].c>=60)P.s=[...P.a]; // 확실할 때만 미리 고른다
+    const add=a.filter(o=>!P.a.some(q=>q.v===o.v&&over(q,o)));
+    P.a=P.a.filter(q=>!add.some(o=>over(q,o)));P.s=P.s.filter(o=>P.a.includes(o)); // 다시 읽은 자리는 새 값으로 바꾼다
+    P.a=[...P.a,...add].slice(0,tap?20:10);if(P.a.length===1&&P.a[0].sure)P.s=[...P.a]; // 확실할 때만 미리 고른다
    
     scanned(P.a.length?(tap&&!add.length?"새로 찾은 가격이 없어요. 더 가까이서 다시 찍어 보세요.":HELP):"가격을 찾지 못했어요. 숫자를 누르거나, 더 가까이서 밝게 다시 찍어 보세요.")}
   catch(e){if(me===job)scanned(navigator.onLine?"사진을 읽지 못했어요. 다시 찍어 보세요.":"처음 한 번은 인터넷이 필요해요. 연결된 곳에서 한 번 쓰면 다음부터는 없어도 돼요.")}}
