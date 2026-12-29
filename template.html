@@ -85,7 +85,7 @@ h2{font-size:20px;margin:0;font-weight:600}
 .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px}
 .txt{text-decoration:underline;padding:0 4px}.rh .txt{flex:none;white-space:nowrap}
 #empty{color:var(--sub);margin:12px 0 0}
-#note{color:var(--sub);font-size:14px;margin:8px 0 0}
+#note{color:var(--sub);font-size:14px;margin:8px 0 0}#priv{display:inline-block;color:var(--sub);font-size:14px;padding:12px 0}
 #who{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px}#who button{flex:none;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:19px;font-size:14px}#who [aria-pressed=true]{background:var(--soft);border-color:var(--mark);font-weight:600}#duo[hidden],#who[hidden]{display:none}
 #inv>*{flex:none}#im{grid-template-columns:1fr 1fr}#inv #icode{font-size:25px;font-weight:600;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;margin:12px 0 0;white-space:nowrap;user-select:all;-webkit-user-select:all;cursor:pointer}@media(max-width:374px){#inv #icode{font-size:21px}}#inv p{margin:12px 0 0;font-size:15px}#inv [hidden]{display:none}#ij{text-transform:uppercase}#ij::placeholder{text-transform:none}#ipl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#ipl{margin-top:12px}#igo:disabled{opacity:.5}
 #tip{display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);font-size:14px;padding:0 max(8px,4vw - 8px) 0 max(16px,4vw)}#tip[hidden]{display:none}#tip span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tip button{min-height:40px;padding:0 8px;white-space:nowrap}#tgo2{text-decoration:underline;font-weight:600}body.tight[data-v=calc] #tip{display:none}
@@ -164,7 +164,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <button class="go" id="eok">저장</button><div class="links" id="eo"><button class="txt" id="eload">오늘 한 번 더 쓰기</button><button class="txt" id="edel">이 항목 지우기</button></div></dialog>
 <dialog id="add" aria-label="홈 화면에 추가하기"><div class="rh"><h2>홈 화면에 추가하기</h2><button class="txt" data-close>닫기</button></div><p id="adt" style="margin-top:0"></p><ol id="ads"></ol><p id="adn"></p><button class="go" id="adgo"></button></dialog>
 <dialog id="mor" aria-label="더보기"><div class="rh"><h2>더보기</h2><button class="txt" data-close>닫기</button></div>
-<div class="menu"><button id="budget">여행 이름, 날짜, 예산 수정하기</button><button id="export" hidden>엑셀용으로 복사</button><div id="bak"><button id="bsave">백업하기</button><button id="bload">되살리기</button></div><button id="howto" hidden>홈 화면에 추가하기</button><button id="clear" hidden>지출 모두 지우기</button></div><p id="note"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></dialog>
+<div class="menu"><button id="budget">여행 이름, 날짜, 예산 수정하기</button><button id="export" hidden>엑셀용으로 복사</button><div id="bak"><button id="bsave">백업하기</button><button id="bload">되살리기</button></div><button id="howto" hidden>홈 화면에 추가하기</button><button id="clear" hidden>지출 모두 지우기</button></div><p id="note"></p><a class="txt" id="priv" href="privacy.html">개인정보 처리방침</a><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></dialog>
 <dialog id="bdg" aria-label="여행 정보"><div class="rh"><h2 id="bh"></h2><button class="txt" data-close>닫기</button></div>
 <label class="f">여행 이름<input id="bn" maxlength="30" autocomplete="off"></label>
 <label class="f">첫날<input id="b1" type="date"></label><label class="f">마지막 날<input id="b2" type="date"></label>
@@ -521,7 +521,7 @@ $("bfile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(
   S.bk={at:Date.now(),n:alone()};remind();
   note("되살린 기록: "+[tn&&`여행 ${tn}개`,rn&&`지출 ${rn}건`,cn&&`현금 기록 ${cn}건`].filter(Boolean).join(", ")+"."+miss,()=>{const[t,id,fee]=JSON.parse(before);
     S.trips=t.map(o=>{const c=S.trips.find(q=>q.id===o.id);if(!c?.sh)return o;c.rec=c.rec.filter(r=>!added.has(r));c.cash=c.cash.filter(r=>!added.has(r));return c});S.fee=fee;use(id);choose(T.cc);list();note("되살리기 전으로 돌렸어요.")})};
-if(window.claude)$("bak").hidden=true; // 미리보기에서는 파일을 주고받을 수 없다
+if(window.claude)$("bak").hidden=true,$("priv").remove(); // 미리보기에서는 파일을 주고받을 수 없다
 /* ── 같이 쓰기 ── 초대 코드로 여행 하나를 여럿이 쓴다. 코드에서 만든 열쇠로 잠가 보내므로 서버는 내용을 모른다.
    마지막으로 맞춘 내용의 지문(sh.base)과 견줘 양쪽에서 바뀐 줄만 합친다. 한쪽은 지우고 한쪽은 고쳤으면 고친 것을 남긴다 */
 const ABC="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",web=/^https?:$/.test(location.protocol)&&!window.claude&&!!window.crypto?.subtle;

@@ -24,6 +24,7 @@ Vercel에서 이 저장소를 가져와 Deploy를 누르면 됩니다. 같이 �
 - `index.html`: 배포되는 파일
 - `version.json`: 켜 둔 앱이 새 버전을 알아보는 값. `build.py`가 함께 만듭니다
 - `og.png`: 링크 미리보기 그림
+- `privacy.html`: 개인정보 처리방침. 정보를 다루는 방식이 바뀌면 함께 고친다
 - `sw.js`, `manifest.webmanifest`: 오프라인 사용과 홈 화면 추가
 - `flags/`: 국기 그림. [flag-icons](https://github.com/lipis/flag-icons) (MIT, `flags/LICENSE`)
 - `api/rates.js`: 환율을 받아 오는 서버 함수
