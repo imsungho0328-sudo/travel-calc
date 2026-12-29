@@ -11,7 +11,7 @@ async function save(req, res) {
 }
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.pathname.includes("/api/")) return; // 환율은 페이지가 따로 보관한다
+  if (e.request.method !== "GET" || u.pathname.includes("/api/") || u.pathname.endsWith("/version.json")) return; // 환율은 페이지가 따로 보관한다
   if (e.request.mode === "navigate") {
     const net = fetch(e.request).then(r => save("./", r));
     e.waitUntil(net.catch(() => {}));

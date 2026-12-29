@@ -14,4 +14,5 @@ for a, b in {"/*RATES*/{}": json.dumps(rates), "/*FLAGS*/{}": json.dumps(flags),
              "/*DAY*/": day}.items():
     t = t.replace(a, b)
 pathlib.Path("index.html").write_text(t, encoding="utf-8")
+pathlib.Path("version.json").write_text(json.dumps({"built": int(now.timestamp() * 1000)}))  # 켜 둔 앱이 새 버전을 알아보는 값
 print(len(rates), "통화", len(flags), "국기", len(t) // 1024, "KB")

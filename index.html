@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>여행 환율 계산기</title>
 <meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고친다. 인원수로 나누고, 가계부에 분류별로 담고, 결과 아래 현금 쓰기, 카드 쓰기 버튼으로 바로 기록한다. 여행별로 예산과 현금 지갑 잔액, 오늘 쓸 수 있는 돈을 본다. 고른 나라의 국기가 배경에 깔린다. Travel currency converter, calculator and expense tracker, KRW.">
+<meta name="description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
+<meta property="og:type" content="website"><meta property="og:title" content="여행 환율 계산기">
+<meta property="og:description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
+<meta property="og:image" content="https://travel-calc-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#58131f">
@@ -83,10 +87,13 @@ h2{font-size:20px;margin:0;font-weight:600}
 #note{color:var(--sub);font-size:14px;margin:8px 0 0}
 #duo{display:block;text-align:left;font-size:15px;padding:0;text-decoration:underline}#who{margin:2px 0 0;font-size:15px}#duo[hidden],#who[hidden]{display:none}
 #inv>*{flex:none}#im{grid-template-columns:1fr 1fr}#inv #icode{font-size:25px;font-weight:600;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;margin:12px 0 0;white-space:nowrap;user-select:all;-webkit-user-select:all;cursor:pointer}@media(max-width:374px){#inv #icode{font-size:21px}}#inv p{margin:12px 0 0;font-size:15px}#inv [hidden]{display:none}#ij{text-transform:uppercase}#ij::placeholder{text-transform:none}#ipl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#ipl{margin-top:12px}#igo:disabled{opacity:.5}
+#tip{display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);font-size:14px;padding:0 max(8px,4vw - 8px) 0 max(16px,4vw)}#tip[hidden]{display:none}#tip span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tip button{min-height:40px;padding:0 8px;white-space:nowrap}#tgo2{text-decoration:underline;font-weight:600}body.tight[data-v=calc] #tip{display:none}
+#add>*{flex:none}#add ol{margin:12px 0 0;padding-left:22px}#add li{padding:5px 0}#add p{margin:12px 0 0;font-size:15px}#add [hidden],#rem[hidden]{display:none}#rem{background:var(--soft);border-radius:12px;padding:10px 14px 2px;margin-top:6px;font-size:15px}#rem p{margin:0}
 #bak[hidden]{display:none}#bak{margin-top:4px;font-size:14px;color:var(--sub)}#bmsg{margin:4px 0 0;font-size:15px}
-#ent,#bdg,#csh,#trs,#inv{height:fit-content;max-height:92dvh;overflow-y:auto}
+#ent,#bdg,#csh,#trs,#inv,#add{height:fit-content;max-height:92dvh;overflow-y:auto}
 .f{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
 .f input{display:block;width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 12px;color:var(--ink);font-size:16px;margin-top:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
 .opts button{border:1px solid var(--line);border-radius:10px}
 .opts [aria-pressed=true]{background:var(--soft);border-color:var(--mark);font-weight:600}
@@ -120,6 +127,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 #tabs{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}#tabs button{height:52px;color:var(--sub);font-weight:500}#tabs [aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px var(--mark)}body:not([data-v=book]) #rec,[data-v=book] header,[data-v=book] .set,[data-v=book] #calc{display:none}}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 </style></head><body>
+<div id="tip" hidden><span id="tipt"></span><button id="tgo2">방법 보기</button><button id="tno" aria-label="안내 닫기">닫기</button></div>
 <header><div id="flag"></div>
 <div class="w">
 <div class="top"><h1>여행 환율 계산기</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
@@ -134,19 +142,20 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <div class="sub"><span id="stamp"></span><button id="reset" hidden>되돌리기</button><button id="wallet"></button></div></div>
 <main><section id="calc"><div id="chips" role="group" aria-label="최근 나라"></div><div id="pad"></div></section>
 <section id="rec"><div class="rh"><button id="trip" aria-haspopup="dialog"></button><button class="txt" id="budget">여행 수정하기</button></div>
-<button id="duo" aria-haspopup="dialog" hidden></button><p id="total"></p><p id="split"></p><p id="who" hidden></p><div id="bud"></div><div id="wals"></div><div id="cats"></div><div id="list"></div>
+<button id="duo" aria-haspopup="dialog" hidden></button><p id="total"></p><p id="split"></p><p id="who" hidden></p><div id="bud"></div><div id="wals"></div><div id="rem" role="status" hidden><p id="remt"></p><div class="links" style="margin:0"><button class="txt" id="remgo">지금 백업하기</button><button class="txt" id="remno">나중에</button></div></div><div id="cats"></div><div id="list"></div>
 <p id="empty">계산한 금액을 담으면 날짜별로 정리되고, 분류별 합계가 나와요.</p>
 <div class="links"><button class="txt" id="export" hidden>엑셀용으로 복사</button><button class="txt" id="clear" hidden>지출 모두 지우기</button><button class="txt" id="undo" hidden>되돌리기</button></div>
-<p id="note" hidden></p><div class="links" id="bak"><button class="txt" id="bsave">백업하기</button><button class="txt" id="bload">되살리기</button></div><p id="bmsg" role="status"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></section></main></div>
+<p id="note" hidden></p><div class="links" id="bak"><button class="txt" id="bsave">백업하기</button><button class="txt" id="bload">되살리기</button><button class="txt" id="howto" hidden>홈 화면에 추가하기</button></div><p id="bmsg" role="status"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></section></main></div>
 <dialog id="dlg" aria-label="나라 고르기"><div class="rh"><h2>어디로 가세요?</h2><button id="shut" class="txt">닫기</button></div><input id="q" placeholder="나라, 도시, 통화 검색" aria-label="나라, 도시, 통화 검색" autocomplete="off"><div id="all"></div></dialog>
 <dialog id="ent" aria-label="가계부 항목"><div class="rh"><h2 id="eh"></h2><button class="txt" data-close>닫기</button></div><div id="es"></div>
 <div class="opts" id="ep" role="group" aria-label="결제"></div>
 <div class="opts" id="share" role="group" aria-label="담을 금액"></div>
 <div class="opts" id="ec" role="group" aria-label="분류"></div>
 <p id="ew" style="margin:10px 0 0;font-size:15px"></p>
+<div class="pair"><label class="f"><span id="exl"></span><input id="ex" inputmode="decimal" autocomplete="off"></label><label class="f">날짜<input id="ed" type="date"></label></div><p id="ee" class="err" role="alert" hidden></p>
 <label class="f">메모<input id="em" maxlength="60" autocomplete="off" placeholder="예: 라멘, 지하철"></label>
-<label class="f">날짜<input id="ed" type="date"></label>
-<button class="go" id="eok">저장</button><div class="links" id="eo"><button class="txt" id="eload">계산기로 불러오기</button><button class="txt" id="edel">이 항목 지우기</button></div></dialog>
+<button class="go" id="eok">저장</button><div class="links" id="eo"><button class="txt" id="eload">같은 금액 한 번 더 적기</button><button class="txt" id="edel">이 항목 지우기</button></div></dialog>
+<dialog id="add" aria-label="홈 화면에 추가하기"><div class="rh"><h2>홈 화면에 추가하기</h2><button class="txt" data-close>닫기</button></div><p id="adt" style="margin-top:0"></p><ol id="ads"></ol><p id="adn"></p><button class="go" id="adgo"></button></dialog>
 <dialog id="bdg" aria-label="여행 정보"><div class="rh"><h2 id="bh"></h2><button class="txt" data-close>닫기</button></div>
 <label class="f">여행 이름<input id="bn" maxlength="30" autocomplete="off"></label>
 <label class="f">첫날<input id="b1" type="date"></label><label class="f">마지막 날<input id="b2" type="date"></label>
@@ -172,7 +181,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.21648, "USD": 1336.41, "EUR": 1426.92, "VND": 0.0513984, "THB": 39.2681, "TWD": 40.4262, "CNY": 200.097, "HKD": 170.354, "PHP": 20.7662, "SGD": 1027.45, "MYR": 320.867, "IDR": 0.0724577, "GBP": 1708.48, "CHF": 1545.27, "AUD": 869.379, "NZD": 718.964, "CAD": 930.777, "TRY": 25.8774, "CZK": 58.206, "HUF": 3.90113, "MOP": 165.391, "KHR": 0.327185, "LAK": 0.0595522, "MNT": 0.368187, "INR": 14.3085, "AED": 363.897, "DKK": 190.875, "NOK": 134.323, "SEK": 127.059, "PLN": 321.693, "RON": 266.738, "RSD": 12.1348, "ALL": 15.9877, "BAM": 729.561, "MKD": 23.1678, "RUB": 16.2699, "GEL": 516.747, "AMD": 3.7447, "AZN": 786.124, "KZT": 2.93394, "UZS": 0.110374, "NPR": 8.93382, "LKR": 4.00362, "MVR": 86.7973, "PKR": 4.82877, "BDT": 10.6682, "BND": 1027.45, "QAR": 367.146, "SAR": 356.376, "OMR": 3475.71, "BHD": 3554.28, "KWD": 4299.77, "JOD": 1884.92, "ILS": 402.109, "EGP": 24.8094, "MAD": 129.901, "TND": 428.007, "KES": 10.2872, "TZS": 0.4771, "UGX": 0.308825, "RWF": 0.903602, "ZAR": 74.9651, "NAD": 74.9651, "ZMW": 58.6917, "MUR": 28.1006, "SCR": 91.2157, "MGA": 0.28845, "MXN": 67.0821, "BRL": 235.586, "ARS": 0.820155, "CLP": 1.31278, "PEN": 382.465, "COP": 0.392266, "BOB": 114.525, "PYG": 0.216003, "UYU": 32.3218, "CRC": 2.9961, "GTQ": 174.473, "DOP": 21.7476, "JMD": 8.47976, "BSD": 1336.41, "XPF": 11.9664}, BUILT=1798554822184;
+const RATES={"JPY": 8.21648, "USD": 1336.41, "EUR": 1426.92, "VND": 0.0513984, "THB": 39.2681, "TWD": 40.4262, "CNY": 200.097, "HKD": 170.354, "PHP": 20.7662, "SGD": 1027.45, "MYR": 320.867, "IDR": 0.0724577, "GBP": 1708.48, "CHF": 1545.27, "AUD": 869.379, "NZD": 718.964, "CAD": 930.777, "TRY": 25.8774, "CZK": 58.206, "HUF": 3.90113, "MOP": 165.391, "KHR": 0.327185, "LAK": 0.0595522, "MNT": 0.368187, "INR": 14.3085, "AED": 363.897, "DKK": 190.875, "NOK": 134.323, "SEK": 127.059, "PLN": 321.693, "RON": 266.738, "RSD": 12.1348, "ALL": 15.9877, "BAM": 729.561, "MKD": 23.1678, "RUB": 16.2699, "GEL": 516.747, "AMD": 3.7447, "AZN": 786.124, "KZT": 2.93394, "UZS": 0.110374, "NPR": 8.93382, "LKR": 4.00362, "MVR": 86.7973, "PKR": 4.82877, "BDT": 10.6682, "BND": 1027.45, "QAR": 367.146, "SAR": 356.376, "OMR": 3475.71, "BHD": 3554.28, "KWD": 4299.77, "JOD": 1884.92, "ILS": 402.109, "EGP": 24.8094, "MAD": 129.901, "TND": 428.007, "KES": 10.2872, "TZS": 0.4771, "UGX": 0.308825, "RWF": 0.903602, "ZAR": 74.9651, "NAD": 74.9651, "ZMW": 58.6917, "MUR": 28.1006, "SCR": 91.2157, "MGA": 0.28845, "MXN": 67.0821, "BRL": 235.586, "ARS": 0.820155, "CLP": 1.31278, "PEN": 382.465, "COP": 0.392266, "BOB": 114.525, "PYG": 0.216003, "UYU": 32.3218, "CRC": 2.9961, "GTQ": 174.473, "DOP": 21.7476, "JMD": 8.47976, "BSD": 1336.41, "XPF": 11.9664}, BUILT=1798555478836;
 let rday="2026-12-29",got=0,failed=false; // rday: 환율 날짜, got: 서버에서 마지막으로 확인한 때
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
@@ -392,7 +401,7 @@ function list(){
   $("cats").innerHTML=n?'<div style="height:12px"></div>'+CATS.filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>`<div class="cat"><span>${k}</span><div class="bar"><i style="width:${by[k]/sum*100}%"></i></div><b>${won(by[k])}</b></div>`).join(""):"";
   $("list").innerHTML=[...new Set(T.rec.map(r=>r.d))].sort().reverse().map(d=>{const rs=T.rec.filter(r=>r.d===d);
     return `<div class="day"><span>${esc(dayName(d))}</span><span>${won(rs.reduce((a,r)=>a+mine(r),0))}</span></div>`+rs.map(r=>`<button class="row" data-i="${T.rec.indexOf(r)}"><span>${esc(r.m||r.k)}<small>${r.m?r.k+", ":""}${r.pay==="cash"?"현금":"카드"}, ${PL[r.p][0]} ${esc(src(r))}${r.n>1?", "+r.n+"명 중 "+(r.by&&r.by!==T.me?"1명":"내")+" 몫":""}${many(T)?", "+esc(whose(r)):""}</small></span><b>${won(mine(r))}</b></button>`).join("")}).join("");
-  $("empty").hidden=n>0;$("export").hidden=!n&&!T.cash.length;$("clear").hidden=$("note").hidden=!n;if(T.sh)$("clear").hidden=true;$("note").textContent=T.sh?"같이 쓰는 여행은 암호로 잠가 서버에도 보관해요. 초대 코드가 없으면 서버에서도 읽을 수 없어요.":"가계부는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 휴대폰을 바꿔도 되살릴 수 있어요.";together();soon();$("undo").hidden=!old;$("bsave").hidden=!S.trips.some(used);keep();
+  $("empty").hidden=n>0;$("export").hidden=!n&&!T.cash.length;$("clear").hidden=$("note").hidden=!n;if(T.sh)$("clear").hidden=true;$("note").textContent=T.sh?"같이 쓰는 여행은 암호로 잠가 서버에도 보관해요. 초대 코드가 없으면 서버에서도 읽을 수 없어요.":"가계부는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 휴대폰을 바꿔도 되살릴 수 있어요.";together();remind();soon();$("undo").hidden=!old;$("bsave").hidden=!S.trips.some(used);keep();
 }
 let D=null,at=-1; // 작성 중인 항목, 고치는 위치(-1은 새 항목)
 function price(){ // 현금은 환전한 환율, 카드는 수수료를 넣은 환율
@@ -413,7 +422,8 @@ function entry(){
   $("share").innerHTML=[[D.of,"내 몫만"],[1,"전체 금액"]].map(([n,l])=>`<button data-n="${n}" aria-pressed="${D.n===n}">${l}</button>`).join("");
   $("ec").innerHTML=CATS.map(k=>`<button data-k="${k}" aria-pressed="${k===D.k}">${k}</button>`).join("");
 }
-function edit(i){at=i;$("em").value=D.m;$("ed").value=D.d;$("eo").hidden=i<0;$("eo").style.display=i<0?"none":"";$("em").blur();entry();$("ent").showModal();$("eok").focus()}
+let per=0; // 고치는 항목에 적용된 환율(카드 수수료 포함). 반올림 때문에 생긴 차이면 지금 환율을 쓴다
+function edit(i){at=i;const now=base(D.c)*(1+num(S.fee)/100);per=D.x>0&&Math.round(D.x*now)!==D.card?D.card/D.x:now;$("ex").value=pretty(D.e);$("exl").textContent="금액("+(D.rev?"원":CUR[D.c][0])+")";$("ee").hidden=true;$("em").value=D.m;$("ed").value=D.d;$("eo").hidden=i<0;$("eo").style.display=i<0?"none":"";$("em").blur();entry();$("ent").showModal();$("eok").focus()}
 let last=0;
 document.querySelector(".pay").onclick=e=>{const b=e.target.closest("[data-pay]");if(!b||!R||!(R.krw>0)||Date.now()-last<700)return;last=Date.now();
   D={p:S.cc,c:S.code,e:S.expr.replace(/[+−×÷(]+$/,""),rev:S.rev,x:R.fx,card:Math.round(R.krw),t:0,pay:b.dataset.pay,n:S.n,of:S.n,k:S.cat,m:"",d:today()};
@@ -423,9 +433,12 @@ $("list").onclick=e=>{const b=e.target.closest("[data-i]");if(b){D={...T.rec[+b.
 $("ep").onclick=e=>{const b=e.target.closest("[data-k]");if(b){D.pay=b.dataset.k;entry()}};
 $("share").onclick=e=>{const b=e.target.closest("[data-n]");if(b){D.n=+b.dataset.n;entry()}};
 $("ec").onclick=e=>{const b=e.target.closest("[data-k]");if(b){D.k=b.dataset.k;entry()}};
-$("eok").onclick=()=>{D.m=$("em").value.trim();D.d=$("ed").value||today();S.cat=D.k;$("ent").close();
+$("eok").onclick=()=>{if(!(amount($("ex"))>0)){$("ee").textContent="금액을 확인해 주세요.";$("ee").hidden=false;return}D.m=$("em").value.trim();D.d=$("ed").value||today();S.cat=D.k;$("ent").close();
   if(at<0)return record();
   old=null;keepRate();T.rec[at]=D;list();show()};
+$("ex").oninput=()=>{const x=$("ex");if(x.selectionStart===x.value.length)x.value=pretty(clean(x.value));const v=amount(x);if(!(v>0))return;$("ee").hidden=true;
+  D.e=clean(x.value).replace(/[+−×÷(]+$/,"");D.x=D.rev?v/per:v;D.card=Math.round(D.rev?v:v*per);entry()};
+$("ex").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("em").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()};
 $("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
@@ -445,12 +458,18 @@ $("export").onclick=async()=>{const b=$("export");
 const used=t=>!!(t.sh||t.rec.length||t.cash.length||t.name||t.t||t.a);
 const note=(m,undo)=>{$("bmsg").textContent=m;if(undo){const b=document.createElement("button");b.className="txt";b.textContent="되돌리기";b.onclick=undo;$("bmsg").append(" ",b)}};
 $("bsave").onclick=async()=>{
-  const trips=S.trips.filter(used),n=trips.reduce((a,t)=>a+t.rec.length,0),name="여행가계부_백업_"+today()+".txt",done=()=>note(`여행 ${trips.length}개, 지출 ${n}건을 백업했어요.`);
+  const trips=S.trips.filter(used),n=trips.reduce((a,t)=>a+t.rec.length,0),name="여행가계부_백업_"+today()+".txt",done=()=>{backed();note(`여행 ${trips.length}개, 지출 ${n}건을 백업했어요.`)};
   const file=new File([JSON.stringify({app:"trip-fx",v:1,at:Date.now(),trip:S.trip,fee:S.fee,trips:trips.map(({sh,me,mem,...t})=>({...t,rec:t.rec.map(bare),cash:t.cash.map(bare)}))})],name,{type:"text/plain"});
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]}))
     try{await navigator.share({files:[file]});return done()}catch(e){if(e.name==="AbortError")return note("백업을 취소했어요.")}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done()};
 const ID=/^[a-z0-9]{1,40}$/,tags=o=>({...(ID.test(o.i)?{i:o.i}:{}),...(ID.test(o.by)?{by:o.by}:{})});
+// 이 휴대폰에만 있는 지출이 10건 넘게 쌓이면 알려 준다. 같이 쓰는 여행은 코드로 되찾을 수 있어 세지 않는다
+const alone=()=>S.trips.reduce((a,t)=>a+(t.sh?0:t.rec.length),0),WEEK=6048e5;
+function backed(){S.bk={at:Date.now(),n:alone()};remind();keep()}
+function remind(){const n=alone(),b=S.bk||{at:0,n:0};
+  $("rem").hidden=!!window.claude||n-Math.min(b.n,n)<10||Date.now()-Math.max(b.at,S.bkl||0)<WEEK;$("remt").textContent=`지출 ${n}건이 이 휴대폰에만 있어요. 백업해 두면 휴대폰을 잃어버려도 되살릴 수 있어요.`}
+$("remgo").onclick=()=>{$("bsave").click();$("bak").scrollIntoView({block:"center"})};$("remno").onclick=()=>{S.bkl=Date.now();remind();keep()};
 function unpack(d){ // 파일은 믿지 않고 하나씩 확인한다. 읽을 수 없는 항목은 빼고 센다
   if(!d||d.app!=="trip-fx"||!Array.isArray(d.trips))throw 0;
   let bad=0;const n=v=>typeof v==="number"&&isFinite(v),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(date(v)),str=(v,l)=>typeof v==="string"?v.slice(0,l):"",has=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k);
@@ -475,6 +494,7 @@ $("bfile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(
   if(!tn&&!rn&&!cn)return list(),note("더할 기록이 없어요. 백업 내용이 이미 다 있어요."+miss);
   const blank=!used(T);S.trips=S.trips.filter(used);if(!S.fee&&num(raw.fee)>0)S.fee=String(Math.min(num(raw.fee),100));
   use(blank?raw.trip:S.trip);if(blank)choose(T.cc);else{list();show()}
+  S.bk={at:Date.now(),n:alone()};remind();
   note("되살린 기록: "+[tn&&`여행 ${tn}개`,rn&&`지출 ${rn}건`,cn&&`현금 기록 ${cn}건`].filter(Boolean).join(", ")+"."+miss,()=>{const[t,id,fee]=JSON.parse(before);
     S.trips=t.map(o=>{const c=S.trips.find(q=>q.id===o.id);if(!c?.sh)return o;c.rec=c.rec.filter(r=>!added.has(r));c.cash=c.cash.filter(r=>!added.has(r));return c});S.fee=fee;use(id);choose(T.cc);list();note("되살리기 전으로 돌렸어요.")})};
 if(window.claude)$("bak").hidden=true; // 미리보기에서는 파일을 주고받을 수 없다
@@ -599,6 +619,31 @@ if(web){let n=0;setInterval(()=>{if(T?.sh&&!editing()&&(S.view==="book"||++n%3==
   document.addEventListener("visibilitychange",()=>{if(S.trips.some(t=>t.sh))even()});addEventListener("online",()=>{if(S.trips.some(t=>t.sh))even()});
   const check=()=>{if(!linked&&!document.hidden)fetch("api/share").then(r=>r.ok?r.json():{}).then(d=>{linked=d.on===true;if(T)together()}).catch(()=>{})};
   check();document.addEventListener("visibilitychange",check);addEventListener("online",check)}
+/* ── 홈 화면에 추가 ── 쓰는 휴대폰과 브라우저에 맞춰 알려 준다. 이미 추가했거나 컴퓨터면 보이지 않는다 */
+const UA=navigator.userAgent,droid=/Android/.test(UA),apple=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1;
+const inside=/KAKAOTALK/i.test(UA)?"카카오톡":/Instagram/.test(UA)?"인스타그램":/FBA[NV]/.test(UA)?"페이스북":/NAVER\(/.test(UA)?"네이버 앱":/ Line\//.test(UA)?"라인":"",browser=droid?"Chrome":"Safari";
+const phone=web&&(droid||apple)&&!matchMedia("(display-mode:standalone)").matches&&!navigator.standalone;let ask1=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask1=e});addEventListener("appinstalled",()=>{S.tip=1;tip();keep()});
+function tip(){$("howto").hidden=!phone;$("tip").hidden=!phone||!!S.tip;$("tipt").textContent=inside?browser+"에서 열면 앱처럼 쓸 수 있어요":"홈 화면에 두면 앱처럼 열려요";
+  document.body.classList.remove("tight");if(!$("tip").hidden&&S.view==="calc")document.body.classList.toggle("tight",document.documentElement.scrollHeight>innerHeight)} // 계산기는 늘 한 화면에 들어와야 한다
+function howto(){
+  const step=a=>$("ads").innerHTML=a.map(x=>`<li>${x}</li>`).join(""),has=S.trips.some(t=>t.rec.length);
+  $("adt").textContent=inside?`지금은 ${inside} 안에서 열려 있어요. ${browser}에서 열어야 홈 화면에 추가할 수 있어요.`:"한 번만 해 두면 앱처럼 바로 열리고, 인터넷이 없어도 쓸 수 있어요.";
+  step(inside?["아래 버튼으로 주소를 복사하세요",browser+"를 열고 주소 칸에 붙여 넣으세요","열린 화면에서 이 안내를 다시 보세요"]
+    :droid?ask1?["아래 버튼을 누르세요","휴대폰이 물어보면 <b>설치</b>를 누르세요"]:["오른쪽 위 <b>점 3개(⋮)</b>를 누르세요","<b>홈 화면에 추가</b>를 누르세요","<b>설치</b> 또는 <b>추가</b>를 누르세요"]
+    :["<b>공유 버튼</b>(네모에 위쪽 화살표)을 누르세요. 안 보이면 <b>점 3개(⋯)</b>를 먼저 누르세요","<b>홈 화면에 추가</b>를 누르세요","오른쪽 위 <b>추가</b>를 누르세요"]);
+  $("adn").textContent=has&&(inside||apple)?"여기에 적은 지출은 저절로 옮겨지지 않아요. 가계부 아래 백업하기로 저장한 다음, 새로 연 앱에서 되살리기를 눌러 주세요.":"";
+  $("adgo").textContent=inside?"주소 복사하기":droid&&ask1?"홈 화면에 추가하기":"알겠어요";$("add").showModal()}
+$("tgo2").onclick=$("howto").onclick=howto;$("tno").onclick=()=>{S.tip=1;tip();show()};
+$("adgo").onclick=async()=>{
+  if(inside){const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u)}catch{const a=document.createElement("textarea");a.value=u;a.readOnly=true;$("add").append(a);a.select();document.execCommand("copy");a.remove()}$("adgo").textContent="복사했어요. "+browser+"에 붙여 넣으세요";return}
+  $("add").close();if(droid&&ask1){const q=ask1;ask1=null;q.prompt()}};
+/* ── 새 버전 ── 앱을 켜 둔 채 돌아와도 고친 내용이 보이게 한다. 적던 식과 기록은 저장돼 있어 그대로 남는다 */
+async function fresh(){
+  if(!web||document.hidden)return;
+  try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).built,k=KEY+"-try",[was,at]=(sessionStorage.getItem(k)||"").split(" ");
+    if(!(v>BUILT)||busy||document.hidden||document.querySelector("dialog[open]")||!$("toast").hidden||was===String(v)&&Date.now()-at<6e5)return; // 같은 버전은 10분에 한 번만
+    sessionStorage.setItem(k,v+" "+Date.now());keep();location.reload()}catch{}}
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)
 function tripForm(t){N=t;const b=t||T;$("bh").textContent=t?"새 여행":"여행 수정하기";$("bn").value=b.name;$("bn").placeholder=PL[b.cc][0]+" 여행";
@@ -616,7 +661,7 @@ document.querySelectorAll("#ent,#bdg,#csh,#trs").forEach(d=>d.addEventListener("
 $("trip").onclick=()=>{$("trips").innerHTML=S.trips.map(t=>`<button data-t="${esc(t.id)}" aria-pressed="${t===T}"><span>${pic(t.cc)}${esc(tname(t))}<small>${t.a?dayName(t.a)+(t.b?" ~ "+dayName(t.b):""):"지출 "+t.rec.length+"건"}</small></span><b>${won(t.rec.reduce((a,r)=>a+mine(r),0))}</b></button>`).join("");$("trs").showModal()};
 $("trips").onclick=e=>{const b=e.target.closest("[data-t]");if(b){use(b.dataset.t);$("trs").close();choose(T.cc);list()}};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-function view(v){S.view=v;document.body.dataset.v=v;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));keep()}
+function view(v){S.view=v;document.body.dataset.v=v;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));keep();if(web&&T)tip()}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-v]");if(b){view(b.dataset.v);scrollTo(0,0);if(b.dataset.v==="book")list();else show()}};
 /* ── 통화 고르기 ── */
 function all(){
@@ -760,13 +805,13 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web)landed();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web){landed();tip();fresh();document.addEventListener("visibilitychange",fresh)}setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();
 }
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
-addEventListener("resize",show);document.fonts?.ready.then(show);
+addEventListener("resize",()=>{if(web)tip();show()});document.fonts?.ready.then(show);
 }
 </script></body></html>
