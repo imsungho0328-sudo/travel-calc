@@ -156,7 +156,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <p id="ew" style="margin:10px 0 0;font-size:15px"></p>
 <div class="pair"><label class="f"><span id="exl"></span><input id="ex" inputmode="decimal" autocomplete="off"></label><label class="f">날짜<input id="ed" type="date"></label></div><p id="ee" class="err" role="alert" hidden></p>
 <label class="f">메모<input id="em" maxlength="60" autocomplete="off" placeholder="예: 라멘, 지하철"></label>
-<button class="go" id="eok">저장</button><div class="links" id="eo"><button class="txt" id="eload">같은 금액 한 번 더 적기</button><button class="txt" id="edel">이 항목 지우기</button></div></dialog>
+<button class="go" id="eok">저장</button><div class="links" id="eo"><button class="txt" id="eload">오늘 한 번 더 쓰기</button><button class="txt" id="edel">이 항목 지우기</button></div></dialog>
 <dialog id="add" aria-label="홈 화면에 추가하기"><div class="rh"><h2>홈 화면에 추가하기</h2><button class="txt" data-close>닫기</button></div><p id="adt" style="margin-top:0"></p><ol id="ads"></ol><p id="adn"></p><button class="go" id="adgo"></button></dialog>
 <dialog id="mor" aria-label="더보기"><div class="rh"><h2>더보기</h2><button class="txt" data-close>닫기</button></div>
 <div class="menu"><button id="budget">여행 이름, 날짜, 예산 수정하기</button><button id="export" hidden>엑셀용으로 복사</button><div id="bak"><button id="bsave">백업하기</button><button id="bload">되살리기</button></div><button id="howto" hidden>홈 화면에 추가하기</button><button id="clear" hidden>지출 모두 지우기</button></div><p id="note"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></dialog>
@@ -457,7 +457,10 @@ $("ex").oninput=()=>{const x=$("ex");if(x.selectionStart===x.value.length)x.valu
 $("ex").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("em").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()};
-$("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
+$("eload").onclick=()=>{ // 저장된 항목을 분류와 메모까지 그대로 오늘 날짜로 하나 더 쓴다. 환율은 지금 것을 쓴다
+  const trip=T,r=T.rec[at];D={...bare(r),d:today()};delete D.wr;D.card=Math.round(D.rev?r.card:D.x*base(D.c)*(1+num(S.fee)/100));at=-1;price();if(D.pay==="cash")D.wr=D.x?D.t/D.x:0;
+  const add=D;old=null;who1="";T.rec.unshift(add);$("ent").close();list();scrollTo(0,0);const s=plan();
+  note(`${add.m||add.k} ${won(mine(add))}, 오늘 한 번 더 썼어요.${s?" "+s[2]+".":""}`,()=>{const k=trip.rec.indexOf(add);if(k>=0)trip.rec.splice(k,1);$("bmsg").textContent="";list()})};
 $("clear").onclick=()=>{old=[...T.rec];T.rec=[];list()};
 $("undo").onclick=()=>{ // 같이 쓰는 여행은 그사이 받은 지출을 지키고 지운 것만 되돌린다
   if(T.sh){const has=new Set(T.rec.map(r=>r.i));T.rec=[...old.filter(r=>!r.i||!has.has(r.i)).filter(r=>!T.rec.includes(r)),...T.rec]}else T.rec=old;old=null;list()};
@@ -820,7 +823,7 @@ function start(d){
   try{take(JSON.parse(localStorage.getItem(KEY+"-rates")))}catch{}
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
-  use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
+  use(S.trip);view(performance.getEntriesByType("navigation")[0]?.type==="reload"?S.view:"calc");frame();list();put(S.expr,S.expr);
   if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web){landed();tip();fresh();document.addEventListener("visibilitychange",fresh)}setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
