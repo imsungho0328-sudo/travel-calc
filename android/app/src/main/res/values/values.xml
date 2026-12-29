@@ -1,0 +1,1 @@
+<resources><string name="app_name">환율여행</string><color name="brand">#5b2a9c</color><style name="App" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/brand</item><item name="android:statusBarColor">@color/brand</item><item name="android:navigationBarColor">@color/brand</item></style></resources>

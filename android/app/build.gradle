@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def key = new Properties()
+def keyFile = System.getenv('HWANYUL_KEY') // 서명 정보 파일의 위치. 저장소에는 올리지 않는다
+if (keyFile) file(keyFile).withInputStream { key.load(it) }
+
+android {
+    namespace = 'com.hwanyultrip.app'
+    compileSdk = 36
+    buildToolsVersion = '36.0.0'
+    defaultConfig {
+        applicationId = 'com.hwanyultrip.app' // 스토어에 올린 뒤에는 바꿀 수 없다
+        minSdk = 24
+        targetSdk = 36
+        versionCode = appVersionCode.toInteger()
+        versionName = appVersionName
+        resValue 'string', 'site', "https://$siteHost/"
+        resValue 'string', 'links', "[{\\\"relation\\\":[\\\"delegate_permission/common.handle_all_urls\\\"],\\\"target\\\":{\\\"namespace\\\":\\\"web\\\",\\\"site\\\":\\\"https://$siteHost\\\"}}]"
+        manifestPlaceholders = [siteHost: siteHost]
+    }
+    signingConfigs {
+        if (keyFile) upload {
+            storeFile = file(keyFile).parentFile.toPath().resolve(key.storeFile).toFile()
+            storePassword = key.storePassword
+            keyAlias = key.keyAlias
+            keyPassword = key.storePassword
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keyFile) signingConfig = signingConfigs.upload
+        }
+    }
+    compileOptions { sourceCompatibility = 17; targetCompatibility = 17 }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

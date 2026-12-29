@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.hwanyultrip.app",
+    "sha256_cert_fingerprints": [
+      "49:B6:07:1C:5C:D5:AB:BB:25:0C:34:64:C5:08:92:61:6B:BC:D4:54:C6:88:23:F1:0A:7D:E1:C1:E3:16:CF:EB"
+    ]
+  }
+}]

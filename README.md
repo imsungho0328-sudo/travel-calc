@@ -43,3 +43,12 @@ Vercel에서 이 저장소를 가져와 Deploy를 누르면 됩니다. 같이 �
 ## 같이 쓰기
 
 초대 코드로 여행 하나를 여럿이 씁니다. 로그인은 없습니다. 코드에서 만든 열쇠로 휴대폰에서 잠근 뒤(AES-GCM) 보내므로 서버는 내용을 읽을 수 없고, 코드도 서버로 가지 않습니다. 공유하지 않은 여행은 휴대폰 밖으로 나가지 않습니다. 인터넷이 없을 때 적은 지출은 연결되면 합쳐지고, 한쪽이 지우고 한쪽이 고친 지출은 고친 것을 남깁니다. 400일 동안 바뀌지 않은 여행은 서버에서 지워집니다.
+
+## 안드로이드 앱
+
+`android/`는 사이트를 전체 화면으로 여는 앱(Trusted Web Activity)이다. 화면을 고칠 때는 앱을 다시 올릴 필요가 없다.
+
+- 만들기: `cd android && HWANYUL_KEY=/경로/key.properties gradle assembleRelease bundleRelease` (Android SDK 36, `ANDROID_HOME` 필요)
+- 서명 열쇠는 저장소에 올리지 않는다.
+- 사이트 주소와 버전: `android/gradle.properties`
+- `.well-known/assetlinks.json`: 앱과 사이트를 잇는 파일. 서명 지문이 맞아야 주소창이 사라진다. 플레이스토어에 올린 뒤에는 구글이 만든 서명 지문도 더한다.
