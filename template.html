@@ -60,7 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 
 h2{font-size:20px;margin:0;font-weight:600}
 .rh{display:flex;justify-content:space-between;align-items:center;min-height:50px}
 .bar{height:7px;border-radius:4px;overflow:hidden;display:block}.bar i{display:block;height:100%;background:currentColor;border-radius:4px}
-#card{display:block;width:100%;text-align:left;background:var(--note);color:#fff;border-radius:18px;padding:15px 18px;margin-top:4px;font-size:14px}#card #ask{border-top:1px solid #ffffff40;padding-top:9px;margin-top:10px}#card>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:8px}#card>small{display:block;font-size:14px}#card>strong{display:block;font-size:31px;font-weight:600;line-height:1.25;letter-spacing:-.01em}#card .bar{background:#ffffff40;margin-top:9px}
+#card{display:block;width:100%;text-align:left;background:var(--note);color:#fff;border-radius:14px;padding:10px 14px;margin-top:2px;font-size:13.5px;line-height:1.4}#card>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:5px}#card>.hd{align-items:baseline;margin:0;font-size:14.5px}#card strong{font-size:20px;font-weight:600;margin-left:auto}#card .bar{background:#ffffff40;margin-top:6px;height:5px}#card #ask{border-top:1px solid #ffffff40;padding-top:6px;margin-top:7px}
 #duo{flex:none;margin-left:auto;border:1px solid var(--mark);color:var(--mark);border-radius:20px;padding:0 13px;min-height:36px;font-size:14px;font-weight:600;white-space:nowrap}#menu{flex:none;width:44px;margin-right:-10px;color:var(--sub);display:grid;place-items:center}#duo[hidden]+#menu{margin-left:auto}
 #by{display:grid;grid-template-columns:1fr 1fr;background:var(--key);border-radius:12px;padding:3px;margin-top:8px}#by[hidden]{display:none}#by button{min-height:38px;border-radius:9px;font-size:15px;color:var(--sub)}#by [aria-pressed=true]{background:light-dark(#fff,#3a3a3a);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0002}
 .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--mark);display:grid;place-items:center}
@@ -396,9 +396,9 @@ function plan(){ // 예산이 있으면 [이름, 금액, 저장 알림에 쓸 �
   return v<0?["오늘 몫을 넘긴 돈",-v,"오늘 몫을 "+won(-v)+" 넘겼어요"]:["오늘 더 쓸 수 있는 돈",v,"오늘 "+won(v)+" 남았어요"]}
 function card(sum){ // 예산이 있으면 오늘 쓸 돈을, 없으면 쓴 돈을 크게 보여 준다
   const b=T,ca=T.rec.filter(r=>r.pay==="cash").reduce((a,r)=>a+mine(r),0),pays=`<span id="split"><span>현금 ${won(ca)}</span><span>카드 ${won(sum-ca)}</span></span>`,s=plan();
-  if(!s){$("card").removeAttribute("aria-expanded");$("card").innerHTML=`<small>총 쓴 돈</small><strong id="total">${won(sum)}</strong>${pays}<span id="ask">예산을 넣으면 오늘 쓸 돈을 알려 드려요 ›</span>`;return}
+  if(!s){$("card").removeAttribute("aria-expanded");$("card").innerHTML=`<span class="hd">총 쓴 돈<strong id="total">${won(sum)}</strong></span>${pays}<span id="ask">예산을 넣으면 오늘 쓸 돈을 알려 드려요 ›</span>`;return}
   $("card").setAttribute("aria-expanded",wide1);
-  $("card").innerHTML=`<small>${s[0]}</small><strong id="big">${won(s[1])}</strong><i class="bar"><i style="width:${Math.min(100,sum/b.t*100)}%"></i></i><span><span>쓴 돈 <span id="total">${won(sum)}</span></span><span>예산 ${won(b.t)}</span></span>${wide1?pays+`<span><span>남은 예산 ${won(Math.max(0,b.t-sum))}</span></span>`:""}`;
+  $("card").innerHTML=`<span class="hd">${s[0]}<strong id="big">${won(s[1])}</strong></span><i class="bar"><i style="width:${Math.min(100,sum/b.t*100)}%"></i></i><span><span>쓴 돈 <span id="total">${won(sum)}</span></span><span>예산 ${won(b.t)}</span></span>${wide1?pays+`<span><span>남은 예산 ${won(Math.max(0,b.t-sum))}</span></span>`:""}`;
 }
 $("card").onclick=()=>{if(!plan())return tripForm(null);wide1=!wide1;list()};
 function list(){
