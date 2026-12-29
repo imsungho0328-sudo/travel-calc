@@ -583,7 +583,8 @@ $("iend").onclick=async()=>{const t=T;
   delete t.sh;$("inv").close();list();note(I&&"같이 쓰기를 끝냈어요. 기록은 이 휴대폰에 그대로 있어요.")};
 if(web){let n=0;setInterval(()=>{if(T?.sh&&!editing()&&(S.view==="book"||++n%3===0))even()},2e4);
   document.addEventListener("visibilitychange",()=>{if(S.trips.some(t=>t.sh))even()});addEventListener("online",()=>{if(S.trips.some(t=>t.sh))even()});
-  fetch("api/share").then(r=>r.ok?r.json():{}).then(d=>{linked=d.on===true;if(T)together()}).catch(()=>{})}
+  const check=()=>{if(!linked&&!document.hidden)fetch("api/share").then(r=>r.ok?r.json():{}).then(d=>{linked=d.on===true;if(T)together()}).catch(()=>{})};
+  check();document.addEventListener("visibilitychange",check);addEventListener("online",check)}
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)
 function tripForm(t){N=t;const b=t||T;$("bh").textContent=t?"새 여행":"여행 수정하기";$("bn").value=b.name;$("bn").placeholder=PL[b.cc][0]+" 여행";
