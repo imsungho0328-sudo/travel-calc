@@ -164,8 +164,8 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.18961, "USD": 1332.18, "EUR": 1421.45, "VND": 0.0512969, "THB": 39.1357, "TWD": 40.2873, "CNY": 199.628, "HKD": 169.956, "PHP": 20.7031, "SGD": 1024.2, "MYR": 319.966, "IDR": 0.0720682, "GBP": 1702.68, "CHF": 1539.2, "AUD": 867.531, "NZD": 716.264, "CAD": 927.831, "TRY": 25.7893, "CZK": 57.9184, "HUF": 3.89064, "MOP": 165.011, "KHR": 0.326922, "LAK": 0.0592667, "MNT": 0.368006, "INR": 14.2243, "AED": 362.735, "DKK": 190.138, "NOK": 134.176, "SEK": 126.704, "PLN": 320.305, "RON": 265.78, "RSD": 12.1332, "ALL": 16.0446, "BAM": 727.093, "MKD": 23.2411, "RUB": 16.1506, "GEL": 517.11, "AMD": 3.73746, "AZN": 783.866, "KZT": 2.93251, "UZS": 0.109361, "NPR": 8.89332, "LKR": 3.98988, "MVR": 86.393, "PKR": 4.81354, "BDT": 10.6788, "BND": 1024.36, "QAR": 365.984, "SAR": 354.964, "OMR": 3461.11, "BHD": 3534.57, "KWD": 4297.35, "JOD": 1882.14, "ILS": 402.642, "EGP": 24.7479, "MAD": 129.762, "TND": 427.597, "KES": 10.2554, "TZS": 0.479374, "UGX": 0.308682, "RWF": 0.903112, "ZAR": 74.6478, "NAD": 74.6449, "ZMW": 58.5574, "MUR": 28.1347, "SCR": 91.9366, "MGA": 0.288154, "MXN": 67.0515, "BRL": 234.621, "ARS": 0.81779, "CLP": 1.30968, "PEN": 382.47, "COP": 0.390164, "BOB": 114.942, "PYG": 0.216291, "UYU": 32.2562, "CRC": 2.9936, "GTQ": 173.868, "DOP": 22.0414, "JMD": 8.44274, "BSD": 1332.18, "XPF": 11.9532}, STAMP="2026년 12월 29일 13:17", BUILT=1798517836573;
-let liveAt=0,failed=false;
+const RATES={"JPY": 8.23701, "USD": 1337.69, "EUR": 1429.06, "VND": 0.0514773, "THB": 39.2918, "TWD": 40.4649, "CNY": 200.193, "HKD": 170.53, "PHP": 20.7974, "SGD": 1028.68, "MYR": 321.359, "IDR": 0.0725665, "GBP": 1709.51, "CHF": 1546.8, "AUD": 870.155, "NZD": 719.885, "CAD": 931.863, "TRY": 25.9137, "CZK": 58.3431, "HUF": 3.90521, "MOP": 165.564, "KHR": 0.327574, "LAK": 0.0596172, "MNT": 0.369152, "INR": 14.3621, "AED": 364.245, "DKK": 191.205, "NOK": 134.386, "SEK": 127.231, "PLN": 322.436, "RON": 267.212, "RSD": 12.1487, "ALL": 16.0049, "BAM": 730.659, "MKD": 23.2194, "RUB": 16.2815, "GEL": 517.482, "AMD": 3.74819, "AZN": 786.876, "KZT": 2.9275, "UZS": 0.1108, "NPR": 8.95795, "LKR": 4.01082, "MVR": 86.8912, "PKR": 4.83392, "BDT": 10.6785, "BND": 1028.68, "QAR": 367.497, "SAR": 356.717, "OMR": 3479.04, "BHD": 3557.69, "KWD": 4304.58, "JOD": 1886.73, "ILS": 403.259, "EGP": 24.8272, "MAD": 129.918, "TND": 428.568, "KES": 10.2978, "TZS": 0.477503, "UGX": 0.308929, "RWF": 0.904132, "ZAR": 75.1414, "NAD": 75.2056, "ZMW": 58.797, "MUR": 28.1441, "SCR": 91.4797, "MGA": 0.288196, "MXN": 67.1565, "BRL": 236.283, "ARS": 0.821057, "CLP": 1.31622, "PEN": 383.084, "COP": 0.392356, "BOB": 114.629, "PYG": 0.216315, "UYU": 32.3442, "CRC": 2.99998, "GTQ": 174.813, "DOP": 21.8049, "JMD": 8.48142, "BSD": 1337.69, "XPF": 11.9779}, BUILT=1798519227851;
+let rday="2026-12-29",got=0,failed=false; // rday: 환율 날짜, got: 서버에서 마지막으로 확인한 때
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
 // 나라: [이름, 통화, 함께 찾을 말, 색(없으면 통화 색)]
@@ -591,20 +591,19 @@ $("sgo").onclick=()=>{ // 식이 +나 ×로 끝나 있으면 이어 붙이고, �
   $("scan").close();if(S.rev){S.rev=false;frame()}put(v,v);done=true};
 $("scan").onclose=()=>{job++;rest=setTimeout(()=>{ocr?.then(w=>w.terminate()).catch(()=>{});ocr=null},6e4)};
 if(window.claude)$("cam").hidden=true; // 미리보기에서는 글자 읽기를 쓸 수 없다
-/* ── 실시간 환율 ── 서버(/api/rates)가 있으면 1분마다 갱신, 없으면 마지막 환율을 쓴다 */
+/* ── 오늘의 환율 ── 서버(/api/rates)가 있으면 열 때와 10분마다 확인하고, 없으면 마지막 환율을 쓴다 */
 function stamp(){
-  if(!liveAt)return STAMP+" 시장 환율";
-  const d=new Date(liveAt),t=d.toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});
-  return Date.now()-liveAt<18e4&&!failed?"실시간 환율, "+t+" 갱신":"마지막으로 받은 환율, "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+t;
+  const[,m,d]=rday.split("-").map(Number),t=m+"월 "+d+"일";
+  return failed?"마지막으로 받은 환율, "+t:!got?t+" 환율":(rday>=today()?"오늘의 환율, ":"가장 최근 환율, ")+t;
 }
-function take(d){
-  if(!d||!(d.at>BUILT)||!d.rates)return false;
+function take(d){ // 페이지에 들어 있는 환율보다 새것만 쓴다
+  if(!d||!(d.at>BUILT)||!d.rates)return;
   let n=0;for(const c in CUR)if(d.rates[c]>0&&isFinite(d.rates[c])){RATES[c]=+d.rates[c];n++}
-  if(n)liveAt=d.at;return n>0;
+  if(n&&/^\d{4}-\d\d-\d\d$/.test(d.day))rday=d.day;
 }
 async function live(){
-  if(document.hidden)return;
-  try{const r=await fetch("api/rates",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!take(d))throw 0;failed=false;
+  if(document.hidden||(!failed&&Date.now()-got<6e5))return;
+  try{const r=await fetch("api/rates",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!d.rates)throw 0;take(d);failed=false;got=Date.now();
     try{localStorage.setItem(KEY+"-rates",JSON.stringify(d))}catch{}}
   catch{failed=true}
   frame();
@@ -628,7 +627,7 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e4);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();

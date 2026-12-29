@@ -164,8 +164,8 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES=/*RATES*/{}, STAMP="/*STAMP*/", BUILT=/*BUILT*/0;
-let liveAt=0,failed=false;
+const RATES=/*RATES*/{}, BUILT=/*BUILT*/0;
+let rday="/*DAY*/",got=0,failed=false; // rday: 환율 날짜, got: 서버에서 마지막으로 확인한 때
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
 // 나라: [이름, 통화, 함께 찾을 말, 색(없으면 통화 색)]
@@ -591,20 +591,19 @@ $("sgo").onclick=()=>{ // 식이 +나 ×로 끝나 있으면 이어 붙이고, �
   $("scan").close();if(S.rev){S.rev=false;frame()}put(v,v);done=true};
 $("scan").onclose=()=>{job++;rest=setTimeout(()=>{ocr?.then(w=>w.terminate()).catch(()=>{});ocr=null},6e4)};
 if(window.claude)$("cam").hidden=true; // 미리보기에서는 글자 읽기를 쓸 수 없다
-/* ── 실시간 환율 ── 서버(/api/rates)가 있으면 1분마다 갱신, 없으면 마지막 환율을 쓴다 */
+/* ── 오늘의 환율 ── 서버(/api/rates)가 있으면 열 때와 10분마다 확인하고, 없으면 마지막 환율을 쓴다 */
 function stamp(){
-  if(!liveAt)return STAMP+" 시장 환율";
-  const d=new Date(liveAt),t=d.toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});
-  return Date.now()-liveAt<18e4&&!failed?"실시간 환율, "+t+" 갱신":"마지막으로 받은 환율, "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+t;
+  const[,m,d]=rday.split("-").map(Number),t=m+"월 "+d+"일";
+  return failed?"마지막으로 받은 환율, "+t:!got?t+" 환율":(rday>=today()?"오늘의 환율, ":"가장 최근 환율, ")+t;
 }
-function take(d){
-  if(!d||!(d.at>BUILT)||!d.rates)return false;
+function take(d){ // 페이지에 들어 있는 환율보다 새것만 쓴다
+  if(!d||!(d.at>BUILT)||!d.rates)return;
   let n=0;for(const c in CUR)if(d.rates[c]>0&&isFinite(d.rates[c])){RATES[c]=+d.rates[c];n++}
-  if(n)liveAt=d.at;return n>0;
+  if(n&&/^\d{4}-\d\d-\d\d$/.test(d.day))rday=d.day;
 }
 async function live(){
-  if(document.hidden)return;
-  try{const r=await fetch("api/rates",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!take(d))throw 0;failed=false;
+  if(document.hidden||(!failed&&Date.now()-got<6e5))return;
+  try{const r=await fetch("api/rates",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!d.rates)throw 0;take(d);failed=false;got=Date.now();
     try{localStorage.setItem(KEY+"-rates",JSON.stringify(d))}catch{}}
   catch{failed=true}
   frame();
@@ -628,7 +627,7 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e4);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();
