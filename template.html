@@ -292,10 +292,11 @@ function frame(){
 }
 function choose(p){S.cc=p;S.code=PL[p][1];if(!S.recent.includes(p))S.recent=[p,...S.recent].slice(0,6);if(!T.rec.length&&!T.cash.length)T.cc=p;frame();list()}
 /* ── 입력 ── */
+let caret=0; // 입력칸이 선택되지 않았을 때 쓸 커서 자리. 옛 크롬은 이때 커서를 0으로 알려 줘서 숫자가 거꾸로 들어간다
 function put(text,left){ // 쉼표를 다시 찍어도 커서 자리를 지킨다
   S.expr=clean(text);const e=$("expr"),n=clean(left).length;e.value=pretty(S.expr);
   let p=0,k=0;while(k<n&&p<e.value.length)if(e.value[p++]!==",")k++;
-  try{e.setSelectionRange(p,p)}catch{}
+  caret=p;try{e.setSelectionRange(p,p)}catch{}
   if(p===e.value.length)e.scrollLeft=e.scrollWidth;
   show();
 }
@@ -303,7 +304,7 @@ function press(k){
   const e=$("expr");
   if(k==="C"){done=false;return put("","")}
   if(k==="="){if(!R)return;const v=plain(S.rev?R.krw:R.fx);put(v,v);done=true;return}
-  let a=e.selectionStart??e.value.length,b=e.selectionEnd??a;const v=e.value;
+  const v=e.value,on=document.activeElement===e;let a=on?e.selectionStart:Math.min(caret,v.length),b=on?e.selectionEnd:a;
   if(done&&/[\d.(]/.test(k)){done=false;return put(k,k)}
   done=false;
   if(k==="⌫"){if(a===b){a--;if(v[a]===",")a--;if(a<0)return}return put(v.slice(0,a)+v.slice(b),v.slice(0,a))}
@@ -314,6 +315,7 @@ const KEYS=["7","8","9","÷","⌫","4","5","6","×","C","1","2","3","−","(","0
 $("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k}</button>`).join("");
 $("pad").onpointerdown=e=>e.preventDefault();
 $("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b){$("toast").hidden=true;press(b.dataset.k)}};
+$("expr").onblur=e=>{caret=e.target.selectionStart};
 $("expr").oninput=e=>{const t=e.target;done=false;put(t.value,t.value.slice(0,t.selectionStart))};
 $("expr").onkeydown=e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
