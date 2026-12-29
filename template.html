@@ -94,6 +94,11 @@ h2{font-size:20px;margin:0;font-weight:600}
 #ent,#mor,#bdg,#csh,#trs,#inv,#add{height:fit-content;max-height:92dvh;overflow-y:auto}
 .f{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
 .f input{display:block;width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 12px;color:var(--ink);font-size:16px;margin-top:4px}
+/* 날짜 칸: 아이폰과 갤럭시가 글자 자리를 다르게 잡아서, 직접 가로와 세로 가운데에 둔다. 달력 그림은 숨기고 칸 전체를 누르게 한다 */
+.f input[type=date]{-webkit-appearance:none;appearance:none;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;line-height:normal;min-width:0;margin-inline:0}
+.f input::-webkit-date-and-time-value{margin:0;padding:0;min-height:0;text-align:center;flex:1}
+.f input::-webkit-datetime-edit{flex:1;padding:0;text-align:center}.f input::-webkit-datetime-edit-fields-wrapper{justify-content:center;padding:0}
+.f input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
 .opts button{border:1px solid var(--line);border-radius:10px}
