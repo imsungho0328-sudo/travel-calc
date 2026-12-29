@@ -82,7 +82,7 @@ h2{font-size:20px;margin:0;font-weight:600}
 #empty{color:var(--sub);margin:12px 0 0}
 #note{color:var(--sub);font-size:14px;margin:8px 0 0}
 #duo{display:block;text-align:left;font-size:15px;padding:0;text-decoration:underline}#who{margin:2px 0 0;font-size:15px}#duo[hidden],#who[hidden]{display:none}
-#inv>*{flex:none}#im{grid-template-columns:1fr 1fr}#inv #icode{font-size:25px;font-weight:600;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;margin:12px 0 0;white-space:nowrap;user-select:all;-webkit-user-select:all}@media(max-width:374px){#inv #icode{font-size:21px}}#inv p{margin:12px 0 0;font-size:15px}#inv [hidden]{display:none}#ij{text-transform:uppercase}#ij::placeholder{text-transform:none}#ipl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#ipl{margin-top:12px}#igo:disabled{opacity:.5}
+#inv>*{flex:none}#im{grid-template-columns:1fr 1fr}#inv #icode{font-size:25px;font-weight:600;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;margin:12px 0 0;white-space:nowrap;user-select:all;-webkit-user-select:all;cursor:pointer}@media(max-width:374px){#inv #icode{font-size:21px}}#inv p{margin:12px 0 0;font-size:15px}#inv [hidden]{display:none}#ij{text-transform:uppercase}#ij::placeholder{text-transform:none}#ipl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#ipl{margin-top:12px}#igo:disabled{opacity:.5}
 #bak[hidden]{display:none}#bak{margin-top:4px;font-size:14px;color:var(--sub)}#bmsg{margin:4px 0 0;font-size:15px}
 #ent,#bdg,#csh,#trs,#inv{height:fit-content;max-height:92dvh;overflow-y:auto}
 .f{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
@@ -155,9 +155,9 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <dialog id="trs" aria-label="여행 고르기"><div class="rh"><h2>내 여행</h2><button class="txt" data-close>닫기</button></div><div id="trips"></div><button class="go" id="tnew">새 여행 만들기</button><button class="txt" id="tjoin" hidden>초대 코드 넣기</button></dialog>
 <dialog id="inv" aria-label="같이 쓰기"><div class="rh"><h2>같이 쓰기</h2><button class="txt" data-close>닫기</button></div>
 <div class="opts" id="im" role="group" aria-label="방법"><button data-k="new">초대하기</button><button data-k="join">초대 코드 넣기</button></div>
-<div id="iset"><p id="itx"></p><label class="f" id="ijl">받은 초대 코드<input id="ij" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="받은 메시지를 그대로 붙여 넣어도 돼요"></label>
+<div id="iset"><p id="itx"></p><label class="f" id="ijl">받은 초대 코드<input id="ij" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="받은 메시지를 그대로 붙여 넣어도 돼요"></label><button class="txt" id="ipaste" style="margin-top:4px">복사한 코드 붙여넣기</button>
 <label class="f">내 이름<input id="iname" maxlength="12" autocomplete="off" placeholder="예: 민지"></label></div>
-<div id="ion"><p id="icode"></p><p>코드를 아는 사람은 이 여행을 보고 고칠 수 있어요. 함께 쓸 사람에게만 보내 주세요.</p><div id="ipl"></div><p id="ist" role="status"></p></div>
+<div id="ion"><p id="icode" role="button" tabindex="0" aria-label="초대 코드 복사"></p><p id="iwarn"></p><div id="ipl"></div><p id="ist" role="status"></p></div>
 <p id="ie" class="err" role="alert"></p><button class="go" id="igo"></button><div class="links"><button class="txt" id="iend"></button></div></dialog>
 <dialog id="csh" aria-label="현금 지갑"><div class="rh"><h2 id="ct"></h2><button class="txt" data-close>닫기</button></div><div id="cs"></div>
 <div class="opts" id="cc" role="group" aria-label="통화"></div><div class="opts" id="ck" role="group" aria-label="종류"></div>
@@ -539,23 +539,36 @@ function together(){
   const names=[...new Set(Object.values(T.mem||{}))],by={};if(many(T))T.rec.forEach(r=>by[whose(r)]=(by[whose(r)]||0)+mine(r));
   $("duo").hidden=!T.sh&&!linked;$("tjoin").hidden=!linked;$("duo").textContent=T.sh?(names.length>1?names.join(", ")+" 같이 쓰는 중":"초대 코드를 보내 주세요"):"같이 쓰기";
   $("who").hidden=!many(T)||!T.rec.length;$("who").textContent=names.map(n=>n+" "+won(by[n]||0)).join(", ");
-  if(T.sh){const s=state[T.id]||{};$("ist").textContent=s.err?ERR[s.err]||ERR.net:s.at?"모두 같은 내용이에요":"맞추는 중이에요…";
+  if(T.sh&&I!=="got"){const s=state[T.id]||{};$("ist").textContent=s.err?ERR[s.err]||ERR.net:s.at?"모두 같은 내용이에요":"맞추는 중이에요…";
     $("ipl").innerHTML=names.map(n=>`<div><span>${esc(n)}${n===T.mem[T.me]?" (나)":""}</span><b>${won(T.rec.filter(r=>whose(r)===n).reduce((a,r)=>a+mine(r),0))}</b></div>`).join("")}}
-let I="new",twice="",iend=false;
-function invite(k){I=k||I;const on=!!T.sh&&I==="new";$("iset").hidden=on;$("ion").hidden=!on;$("im").style.display=T.sh?"none":"";if(T.sh&&I==="join"){$("im").style.display="none"}
+let G="",I="new",twice="",iend=false;
+function invite(k){I=k||I;const on=!!T.sh&&I==="new",got=I==="got";$("iset").hidden=on||got;$("ion").hidden=!on&&!got;$("im").style.display=T.sh||got?"none":"";$("ipaste").hidden=I!=="join"||!navigator.clipboard?.readText;
   $("im").innerHTML=[["new","초대하기"],["join","초대 코드 넣기"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===I}">${l}</button>`).join("");
   $("itx").textContent=I==="join"?"초대받은 여행이 내 여행 목록에 더해져요. 지금 있는 여행은 그대로예요.":tname(T)+"의 지출"+(T.rec.length?" "+T.rec.length+"건":"")+"과 현금 지갑을 함께 보고 적어요. 다른 여행은 보이지 않아요.";
   $("ijl").hidden=I!=="join";$("ie").textContent="";twice="";iend=false;$("igo").disabled=false;
-  $("igo").textContent=on?"초대 코드 보내기":I==="join"?"같이 쓰기 시작":"초대 코드 만들기";
-  $("iend").hidden=!on;$("iend").textContent=T.sh?.own?"같이 쓰기 끝내기":"나만 나가기";if(T.sh)$("icode").textContent=T.sh.code;together()}
+  $("igo").textContent=got?"초대 코드 복사하기":on?"초대 보내기":I==="join"?"같이 쓰기 시작":"초대 코드 만들기";
+  $("iend").hidden=!on&&!got;$("iend").textContent=got?"앱이 없어요. 여기서 바로 시작할게요":T.sh?.own?"같이 쓰기 끝내기":"나만 나가기";
+  $("icode").textContent=got?G:T.sh?T.sh.code:"";$("iwarn").textContent=got?"여행 가계부에 초대받았어요. 홈 화면에 이 앱이 있으면 코드를 복사한 다음, 그 앱에서 가계부 → 같이 쓰기 → 초대 코드 넣기를 누르고 붙여 넣으세요.":"코드를 아는 사람은 이 여행을 보고 고칠 수 있어요. 함께 쓸 사람에게만 보내 주세요.";
+  if(got){$("ipl").innerHTML="";$("ist").textContent=""}together()}
+async function copyCode(){const c=$("icode").textContent;let done=true;
+  try{await navigator.clipboard.writeText(c)}catch{const a=document.createElement("textarea");a.value=c;a.readOnly=true;$("inv").append(a);a.select();done=document.execCommand("copy");a.remove()} // 카카오톡 안에서 열린 창
+  $("ist").textContent=done?"초대 코드를 복사했어요.":"위 코드를 길게 눌러 복사해 주세요."}
+$("icode").onclick=copyCode;$("icode").onkeydown=e=>{if(e.key==="Enter")copyCode()};
+$("ipaste").onclick=async()=>{try{const c=codeIn(await navigator.clipboard.readText());$("ie").textContent=c?"":"복사한 글에 초대 코드가 없어요.";if(c)$("ij").value=c}catch{$("ie").textContent="칸을 길게 눌러 붙여 넣어 주세요."}};
+// 초대 링크(#코드)로 열었을 때. # 뒤는 서버로 가지 않는다. 홈 화면 앱에서 열렸으면 바로 코드 넣기로 간다
+function landed(){const c=codeIn(location.hash.slice(1));if(!c)return;G=c;view("book");document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+  if(matchMedia("(display-mode:standalone)").matches||navigator.standalone){openInvite("join");$("ij").value=c}else openInvite("got")}
+addEventListener("hashchange",()=>{if(web)landed()});
+$("inv").addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname)});
 function openInvite(k){$("iname").value=S.nick||"";$("ij").value="";invite(k);$("inv").showModal()}
 $("duo").onclick=()=>openInvite("new");$("tjoin").onclick=()=>{$("trs").close();openInvite("join")};
 $("im").onclick=e=>{const b=e.target.closest("[data-k]");if(b)invite(b.dataset.k)};
 const codeIn=s=>{const u=s.toUpperCase(),m=u.match(/(?:^|[^A-Z\d])([2-9A-HJ-NP-Z]{4}(?:-[2-9A-HJ-NP-Z]{4}){3})(?![A-Z\d])/)||u.replace(/[\s-]/g,"").match(/^([2-9A-HJ-NP-Z]{16})$/);return m?m[1].replace(/-/g,"").match(/.{4}/g).join("-"):""};
-async function send(){const u=location.origin+location.pathname,t=`${tname(T)} 가계부를 같이 써요!\n\n1. 앱 열기: ${u}\n2. 가계부에서 '같이 쓰기' 누르기\n3. '초대 코드 넣기'에 이 메시지를 그대로 붙여 넣기\n\n초대 코드: ${T.sh.code}`;
+async function send(){const u=location.origin+location.pathname,t=`${tname(T)} 가계부를 같이 써요!\n\n👇 누르면 초대 코드를 복사할 수 있어요\n${u}#${T.sh.code}`;
   if(matchMedia("(pointer:coarse)").matches&&navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(t);$("ist").textContent="초대 메시지를 복사했어요. 함께 쓸 사람에게 붙여 넣어 보내세요."}catch{$("ist").textContent="위 코드를 길게 눌러 복사해 주세요."}}
 $("igo").onclick=async()=>{
+  if(I==="got")return copyCode();
   if(T.sh&&I==="new")return send();
   const name=$("iname").value.trim(),say=m=>{$("ie").textContent=m;$("igo").disabled=false};if(!name)return say("내 이름을 적어 주세요.");
   if(I==="join"&&!codeIn($("ij").value))return say("초대 코드를 확인해 주세요. ABCD-EFGH-JKLM-NPQR처럼 16자리예요.");
@@ -578,6 +591,7 @@ $("igo").onclick=async()=>{
   catch(e){say(e==="many"||e==="big"||e==="new"?ERR[e]+".":"연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.")}
   finally{$("igo").disabled=false}};
 $("iend").onclick=async()=>{const t=T;
+  if(I==="got"){invite("join");$("ij").value=G;$("iname").focus();return}
   if(!iend){iend=true;$("iend").textContent=t.sh.own?"모두의 연결이 끊겨요. 기록은 각자 남아요. 한 번 더 누르면 끝내요":"기록은 내 휴대폰에 남아요. 한 번 더 누르면 나가요";return}
   if(t.sh.own)try{await ask({op:"end",id:(await lock(t.sh.code)).id})}catch{$("ie").textContent="연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.";return}
   delete t.sh;$("inv").close();list();note(I&&"같이 쓰기를 끝냈어요. 기록은 이 휴대폰에 그대로 있어요.")};
@@ -746,7 +760,7 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web)landed();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();
