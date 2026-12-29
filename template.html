@@ -81,8 +81,10 @@ h2{font-size:20px;margin:0;font-weight:600}
 .txt{text-decoration:underline;padding:0 4px}.rh .txt{flex:none;white-space:nowrap}
 #empty{color:var(--sub);margin:12px 0 0}
 #note{color:var(--sub);font-size:14px;margin:8px 0 0}
+#duo{display:block;text-align:left;font-size:15px;padding:0;text-decoration:underline}#who{margin:2px 0 0;font-size:15px}#duo[hidden],#who[hidden]{display:none}
+#inv>*{flex:none}#im{grid-template-columns:1fr 1fr}#inv #icode{font-size:25px;font-weight:600;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;margin:12px 0 0;white-space:nowrap;user-select:all;-webkit-user-select:all}@media(max-width:374px){#inv #icode{font-size:21px}}#inv p{margin:12px 0 0;font-size:15px}#inv [hidden]{display:none}#ij{text-transform:uppercase}#ij::placeholder{text-transform:none}#ipl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}#ipl{margin-top:12px}#igo:disabled{opacity:.5}
 #bak[hidden]{display:none}#bak{margin-top:4px;font-size:14px;color:var(--sub)}#bmsg{margin:4px 0 0;font-size:15px}
-#ent,#bdg,#csh,#trs{height:fit-content;max-height:92dvh;overflow-y:auto}
+#ent,#bdg,#csh,#trs,#inv{height:fit-content;max-height:92dvh;overflow-y:auto}
 .f{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
 .f input{display:block;width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 12px;color:var(--ink);font-size:16px;margin-top:4px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
@@ -132,10 +134,10 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <div class="sub"><span id="stamp"></span><button id="reset" hidden>되돌리기</button><button id="wallet"></button></div></div>
 <main><section id="calc"><div id="chips" role="group" aria-label="최근 나라"></div><div id="pad"></div></section>
 <section id="rec"><div class="rh"><button id="trip" aria-haspopup="dialog"></button><button class="txt" id="budget">여행 수정하기</button></div>
-<p id="total"></p><p id="split"></p><div id="bud"></div><div id="wals"></div><div id="cats"></div><div id="list"></div>
+<button id="duo" aria-haspopup="dialog" hidden></button><p id="total"></p><p id="split"></p><p id="who" hidden></p><div id="bud"></div><div id="wals"></div><div id="cats"></div><div id="list"></div>
 <p id="empty">계산한 금액을 담으면 날짜별로 정리되고, 분류별 합계가 나와요.</p>
 <div class="links"><button class="txt" id="export" hidden>엑셀용으로 복사</button><button class="txt" id="clear" hidden>지출 모두 지우기</button><button class="txt" id="undo" hidden>되돌리기</button></div>
-<p id="note" hidden>가계부는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 휴대폰을 바꿔도 되살릴 수 있어요.</p><div class="links" id="bak"><button class="txt" id="bsave">백업하기</button><button class="txt" id="bload">되살리기</button></div><p id="bmsg" role="status"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></section></main></div>
+<p id="note" hidden></p><div class="links" id="bak"><button class="txt" id="bsave">백업하기</button><button class="txt" id="bload">되살리기</button></div><p id="bmsg" role="status"></p><input type="file" id="bfile" accept=".txt,.json,text/plain,application/json" hidden></section></main></div>
 <dialog id="dlg" aria-label="나라 고르기"><div class="rh"><h2>어디로 가세요?</h2><button id="shut" class="txt">닫기</button></div><input id="q" placeholder="나라, 도시, 통화 검색" aria-label="나라, 도시, 통화 검색" autocomplete="off"><div id="all"></div></dialog>
 <dialog id="ent" aria-label="가계부 항목"><div class="rh"><h2 id="eh"></h2><button class="txt" data-close>닫기</button></div><div id="es"></div>
 <div class="opts" id="ep" role="group" aria-label="결제"></div>
@@ -150,7 +152,13 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <label class="f">첫날<input id="b1" type="date"></label><label class="f">마지막 날<input id="b2" type="date"></label>
 <label class="f">예산(원), 없으면 비워 두세요<input id="bt" inputmode="numeric" autocomplete="off" placeholder="1,000,000"></label>
 <p id="be" class="err" role="alert"></p><button class="go" id="bok">저장</button><div class="links"><button class="txt" id="bdel">이 여행 지우기</button></div></dialog>
-<dialog id="trs" aria-label="여행 고르기"><div class="rh"><h2>내 여행</h2><button class="txt" data-close>닫기</button></div><div id="trips"></div><button class="go" id="tnew">새 여행 만들기</button></dialog>
+<dialog id="trs" aria-label="여행 고르기"><div class="rh"><h2>내 여행</h2><button class="txt" data-close>닫기</button></div><div id="trips"></div><button class="go" id="tnew">새 여행 만들기</button><button class="txt" id="tjoin" hidden>초대 코드 넣기</button></dialog>
+<dialog id="inv" aria-label="같이 쓰기"><div class="rh"><h2>같이 쓰기</h2><button class="txt" data-close>닫기</button></div>
+<div class="opts" id="im" role="group" aria-label="방법"><button data-k="new">초대하기</button><button data-k="join">초대 코드 넣기</button></div>
+<div id="iset"><p id="itx"></p><label class="f" id="ijl">받은 초대 코드<input id="ij" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="받은 메시지를 그대로 붙여 넣어도 돼요"></label>
+<label class="f">내 이름<input id="iname" maxlength="12" autocomplete="off" placeholder="예: 민지"></label></div>
+<div id="ion"><p id="icode"></p><p>코드를 아는 사람은 이 여행을 보고 고칠 수 있어요. 함께 쓸 사람에게만 보내 주세요.</p><div id="ipl"></div><p id="ist" role="status"></p></div>
+<p id="ie" class="err" role="alert"></p><button class="go" id="igo"></button><div class="links"><button class="txt" id="iend"></button></div></dialog>
 <dialog id="csh" aria-label="현금 지갑"><div class="rh"><h2 id="ct"></h2><button class="txt" data-close>닫기</button></div><div id="cs"></div>
 <div class="opts" id="cc" role="group" aria-label="통화"></div><div class="opts" id="ck" role="group" aria-label="종류"></div>
 <label class="f"><span id="cl"></span><input id="ca" inputmode="decimal" autocomplete="off"></label>
@@ -336,7 +344,7 @@ function cashLabel(){const p=purse(S.code),need=R&&S.n<2&&S.expr!==spent?R.fx:0;
 function wallets(){
   cashLabel();
   $("wals").innerHTML=[...new Set(T.cash.map(x=>x.c))].map(c=>{const p=purse(c);
-    return `<button class="wal" data-c="${c}"><span>현금 지갑<b>${fx(p.left,c)}</b></span><div class="bar"><i style="width:${p.got>0?Math.max(0,Math.min(100,p.left/p.got*100)):0}%"></i></div><small>${p.left<0?"넣은 돈보다 많이 썼어요. 환전하거나 뽑은 돈을 더 넣어 주세요":"약 "+won(p.left*p.rate)+" 남음"}</small></button>`}).join("")+(T.cash.length?"":'<button class="wal" data-c=""><span>현금 지갑<b>현금 넣기</b></span><small>환전하거나 뽑은 돈을 넣으면, 현금을 쓸 때마다 줄어들어요.</small></button>');
+    return `<button class="wal" data-c="${c}"><span>${T.sh?"함께 쓰는 지갑":"현금 지갑"}<b>${fx(p.left,c)}</b></span><div class="bar"><i style="width:${p.got>0?Math.max(0,Math.min(100,p.left/p.got*100)):0}%"></i></div><small>${p.left<0?"넣은 돈보다 많이 썼어요. 환전하거나 뽑은 돈을 더 넣어 주세요":"약 "+won(p.left*p.rate)+" 남음"}</small></button>`}).join("")+(T.cash.length?"":'<button class="wal" data-c=""><span>현금 지갑<b>현금 넣기</b></span><small>환전하거나 뽑은 돈을 넣으면, 현금을 쓸 때마다 줄어들어요.</small></button>');
   const p=purse(S.code);$("wallet").textContent=p.has?"지갑 "+fx(p.left,S.code):"현금 넣기";
 }
 let W={c:"JPY",k:"ex"};
@@ -383,8 +391,8 @@ function list(){
   const by={};T.rec.forEach(r=>by[r.k]=(by[r.k]||0)+mine(r));
   $("cats").innerHTML=n?'<div style="height:12px"></div>'+CATS.filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>`<div class="cat"><span>${k}</span><div class="bar"><i style="width:${by[k]/sum*100}%"></i></div><b>${won(by[k])}</b></div>`).join(""):"";
   $("list").innerHTML=[...new Set(T.rec.map(r=>r.d))].sort().reverse().map(d=>{const rs=T.rec.filter(r=>r.d===d);
-    return `<div class="day"><span>${esc(dayName(d))}</span><span>${won(rs.reduce((a,r)=>a+mine(r),0))}</span></div>`+rs.map(r=>`<button class="row" data-i="${T.rec.indexOf(r)}"><span>${esc(r.m||r.k)}<small>${r.m?r.k+", ":""}${r.pay==="cash"?"현금":"카드"}, ${PL[r.p][0]} ${esc(src(r))}${r.n>1?", "+r.n+"명 중 내 몫":""}</small></span><b>${won(mine(r))}</b></button>`).join("")}).join("");
-  $("empty").hidden=n>0;$("export").hidden=!n&&!T.cash.length;$("clear").hidden=$("note").hidden=!n;$("undo").hidden=!old;$("bsave").hidden=!S.trips.some(used);keep();
+    return `<div class="day"><span>${esc(dayName(d))}</span><span>${won(rs.reduce((a,r)=>a+mine(r),0))}</span></div>`+rs.map(r=>`<button class="row" data-i="${T.rec.indexOf(r)}"><span>${esc(r.m||r.k)}<small>${r.m?r.k+", ":""}${r.pay==="cash"?"현금":"카드"}, ${PL[r.p][0]} ${esc(src(r))}${r.n>1?", "+r.n+"명 중 "+(r.by&&r.by!==T.me?"1명":"내")+" 몫":""}${many(T)?", "+esc(whose(r)):""}</small></span><b>${won(mine(r))}</b></button>`).join("")}).join("");
+  $("empty").hidden=n>0;$("export").hidden=!n&&!T.cash.length;$("clear").hidden=$("note").hidden=!n;if(T.sh)$("clear").hidden=true;$("note").textContent=T.sh?"같이 쓰는 여행은 암호로 잠가 서버에도 보관해요. 초대 코드가 없으면 서버에서도 읽을 수 없어요.":"가계부는 이 기기에만 저장돼요. 백업 파일을 만들어 두면 휴대폰을 바꿔도 되살릴 수 있어요.";together();soon();$("undo").hidden=!old;$("bsave").hidden=!S.trips.some(used);keep();
 }
 let D=null,at=-1; // 작성 중인 항목, 고치는 위치(-1은 새 항목)
 function price(){ // 현금은 환전한 환율, 카드는 수수료를 넣은 환율
@@ -422,7 +430,8 @@ $("em").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("eok").click()};
 $("edel").onclick=()=>{old=[...T.rec];T.rec.splice(at,1);$("ent").close();list()};
 $("eload").onclick=()=>{S.expr=D.e;S.rev=!!D.rev;S.n=D.of||1;done=false;$("ent").close();view("calc");choose(D.p);put(D.e,D.e);scrollTo(0,0)};
 $("clear").onclick=()=>{old=[...T.rec];T.rec=[];list()};
-$("undo").onclick=()=>{T.rec=old;old=null;list()};
+$("undo").onclick=()=>{ // 같이 쓰는 여행은 그사이 받은 지출을 지키고 지운 것만 되돌린다
+  if(T.sh){const has=new Set(T.rec.map(r=>r.i));T.rec=[...old.filter(r=>!r.i||!has.has(r.i)).filter(r=>!T.rec.includes(r)),...T.rec]}else T.rec=old;old=null;list()};
 $("export").onclick=async()=>{const b=$("export");
   // 엑셀은 날짜로 읽은 값이 칸보다 길면 #####로 보여 준다. 짧은 글자로 넣고 연도는 따로 둔다
   const md=d=>d.slice(5).replace("-",".")+" ("+date(d).toLocaleDateString("ko-KR",{weekday:"short"})+")",byDay=a=>[...a].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
@@ -430,47 +439,155 @@ $("export").onclick=async()=>{const b=$("export");
   // 외화는 통화끼리만 더한다. 통화가 하나면 총 지출 한 줄, 여럿이면 통화별 합계를 먼저 둔다
   const add=(a,g)=>a.reduce((n,r)=>n+g(r),0),line=(l,c,a)=>[l,"","","","","","",c?f(add(a,r=>r.x/r.n),2):"",f(add(a,mine),0)];
   const cs=[...new Set(byDay(T.rec).map(r=>r.c))],sums=cs.length>1?[...cs.map(c=>line(CUR[c][0]+" 합계",c,T.rec.filter(r=>r.c===c))),line("총 지출","",T.rec)]:cs.length?[line("총 지출",cs[0],T.rec)]:[];
-  const t=[["연도","날짜","분류","메모","결제","나라","통화","외화","원화"],...byDay(T.rec).map(r=>[r.d.slice(0,4),md(r.d),r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],r.c,f(r.x/r.n,2),f(mine(r),0)]),...sums,...(T.cash.length?[[""],["연도","날짜","현금 지갑","통화","외화","원화"],...byDay(T.cash).map(x=>[x.d.slice(0,4),md(x.d),KIND[x.k],x.c,f(x.v,2),f(x.w,0)])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
+  const t=[["연도","날짜","분류","메모","결제","나라","통화","외화","원화",...(many(T)?["쓴 사람"]:[])],...byDay(T.rec).map(r=>[r.d.slice(0,4),md(r.d),r.k,q(r.m),r.pay==="cash"?"현금":"카드",PL[r.p][0],r.c,f(r.x/r.n,2),f(mine(r),0),...(many(T)?[q(whose(r))]:[])]),...sums,...(T.cash.length?[[""],["연도","날짜","현금 지갑","통화","외화","원화"],...byDay(T.cash).map(x=>[x.d.slice(0,4),md(x.d),KIND[x.k],x.c,f(x.v,2),f(x.w,0)])]:[])].map(r=>r.map(v=>String(v).replace(/[\t\n]/g," ")).join("\t")).join("\n");
   try{await navigator.clipboard.writeText(t);b.textContent="복사했어요. 엑셀에 붙여넣으세요"}catch{b.textContent="복사가 막혀 있어요"}setTimeout(()=>b.textContent="엑셀용으로 복사",2500)};
 /* ── 백업 ── 모든 여행을 파일 하나로 저장한다. 되살릴 때는 지금 기록을 두고 빠진 것만 더한다 */
-const used=t=>!!(t.rec.length||t.cash.length||t.name||t.t||t.a);
+const used=t=>!!(t.sh||t.rec.length||t.cash.length||t.name||t.t||t.a);
 const note=(m,undo)=>{$("bmsg").textContent=m;if(undo){const b=document.createElement("button");b.className="txt";b.textContent="되돌리기";b.onclick=undo;$("bmsg").append(" ",b)}};
 $("bsave").onclick=async()=>{
   const trips=S.trips.filter(used),n=trips.reduce((a,t)=>a+t.rec.length,0),name="여행가계부_백업_"+today()+".txt",done=()=>note(`여행 ${trips.length}개, 지출 ${n}건을 백업했어요.`);
-  const file=new File([JSON.stringify({app:"trip-fx",v:1,at:Date.now(),trip:S.trip,fee:S.fee,trips})],name,{type:"text/plain"});
+  const file=new File([JSON.stringify({app:"trip-fx",v:1,at:Date.now(),trip:S.trip,fee:S.fee,trips:trips.map(({sh,me,mem,...t})=>({...t,rec:t.rec.map(bare),cash:t.cash.map(bare)}))})],name,{type:"text/plain"});
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]}))
     try{await navigator.share({files:[file]});return done()}catch(e){if(e.name==="AbortError")return note("백업을 취소했어요.")}
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done()};
+const ID=/^[a-z0-9]{1,40}$/,tags=o=>({...(ID.test(o.i)?{i:o.i}:{}),...(ID.test(o.by)?{by:o.by}:{})});
 function unpack(d){ // 파일은 믿지 않고 하나씩 확인한다. 읽을 수 없는 항목은 빼고 센다
   if(!d||d.app!=="trip-fx"||!Array.isArray(d.trips))throw 0;
   let bad=0;const n=v=>typeof v==="number"&&isFinite(v),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(date(v)),str=(v,l)=>typeof v==="string"?v.slice(0,l):"",has=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k);
   const rows=(a,f)=>(Array.isArray(a)?a:[]).map(o=>{const x=o&&typeof o==="object"?f(o):null;if(!x)bad++;return x}).filter(Boolean);
   const trips=rows(d.trips,t=>{if(!has(PL,t.cc)||!/^[a-z0-9]{1,40}$/.test(t.id))return null;
     return{id:t.id,name:str(t.name,30),cc:t.cc,a:dt(t.a)?t.a:"",b:dt(t.b)?t.b:"",t:n(t.t)&&t.t>0?t.t:0,
-      rec:rows(t.rec,r=>has(PL,r.p)&&has(CUR,r.c)&&n(r.x)&&n(r.card)&&n(r.t)&&dt(r.d)?{p:r.p,c:r.c,e:clean(str(r.e,200)),rev:!!r.rev,x:r.x,card:r.card,t:r.t,pay:r.pay==="cash"?"cash":"card",n:r.n>=1&&n(r.n)?r.n:1,of:r.of>=1&&n(r.of)?r.of:1,k:CATS.includes(r.k)?r.k:"기타",m:str(r.m,60),d:r.d,...(n(r.wr)?{wr:r.wr}:{})}:null),
-      cash:rows(t.cash,x=>has(CUR,x.c)&&has(KIND,x.k)&&n(x.v)&&n(x.w)&&dt(x.d)?{c:x.c,k:x.k,v:x.v,w:x.w,d:x.d}:null)}});
+      rec:rows(t.rec,r=>has(PL,r.p)&&has(CUR,r.c)&&n(r.x)&&n(r.card)&&n(r.t)&&dt(r.d)?{p:r.p,c:r.c,e:clean(str(r.e,200)),rev:!!r.rev,x:r.x,card:r.card,t:r.t,pay:r.pay==="cash"?"cash":"card",n:r.n>=1&&n(r.n)?r.n:1,of:r.of>=1&&n(r.of)?r.of:1,k:CATS.includes(r.k)?r.k:"기타",m:str(r.m,60),d:r.d,...(n(r.wr)?{wr:r.wr}:{}),...tags(r)}:null),
+      cash:rows(t.cash,x=>has(CUR,x.c)&&has(KIND,x.k)&&n(x.v)&&n(x.w)&&dt(x.d)?{c:x.c,k:x.k,v:x.v,w:x.w,d:x.d,...tags(x)}:null)}});
   return{trips,bad}}
-const same=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+const bare=({i,by,...o})=>o,same=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
 function join(a,b){ // b에만 있는 줄을 a에 더한다. 똑같은 지출이 두 번이면 두 번 다 남긴다
-  const left={};for(const o of a)left[same(o)]=(left[same(o)]||0)+1;
-  const add=b.filter(o=>!(left[same(o)]-->0));a.push(...add);return add.length}
+  const left={},k=o=>same(bare(o));for(const o of a)left[k(o)]=(left[k(o)]||0)+1;
+  const add=b.filter(o=>!(left[k(o)]-->0));a.push(...add);return add}
 $("bload").onclick=()=>$("bfile").click();
 $("bfile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;
   let b,raw;try{if(file.size>2e7)throw 0;raw=JSON.parse((await file.text()).replace(/^\ufeff/,""));b=unpack(raw)}catch{return note("이 앱의 백업 파일이 아니에요. '여행가계부_백업'으로 시작하는 파일을 골라 주세요.")}
-  const before=JSON.stringify([S.trips,S.trip,S.fee]);let tn=0,rn=0,cn=0;
-  for(const t of b.trips){const m=S.trips.find(q=>q.id===t.id);
+  const before=JSON.stringify([S.trips,S.trip,S.fee]);const added=new Set();let tn=0,rn=0,cn=0;
+  for(const t of b.trips){t.rec=t.rec.map(bare);t.cash=t.cash.map(bare);const m=S.trips.find(q=>q.id===t.id);
     if(!m){S.trips.push(t);tn++;rn+=t.rec.length;cn+=t.cash.length;continue}
-    rn+=join(m.rec,t.rec);cn+=join(m.cash,t.cash);m.name=m.name||t.name;m.t=m.t||t.t;if(!m.a&&!m.b){m.a=t.a;m.b=t.b}}
+    const x=join(m.rec,t.rec),y=join(m.cash,t.cash);rn+=x.length;cn+=y.length;for(const o of[...x,...y])added.add(o);m.name=m.name||t.name;m.t=m.t||t.t;if(!m.a&&!m.b){m.a=t.a;m.b=t.b}}
   const miss=b.bad?` 읽을 수 없는 ${b.bad}개는 뺐어요.`:"";
   if(!tn&&!rn&&!cn)return list(),note("더할 기록이 없어요. 백업 내용이 이미 다 있어요."+miss);
   const blank=!used(T);S.trips=S.trips.filter(used);if(!S.fee&&num(raw.fee)>0)S.fee=String(Math.min(num(raw.fee),100));
   use(blank?raw.trip:S.trip);if(blank)choose(T.cc);else{list();show()}
-  note("되살린 기록: "+[tn&&`여행 ${tn}개`,rn&&`지출 ${rn}건`,cn&&`현금 기록 ${cn}건`].filter(Boolean).join(", ")+"."+miss,()=>{const[t,id,fee]=JSON.parse(before);S.trips=t;S.fee=fee;use(id);choose(T.cc);list();note("되살리기 전으로 돌렸어요.")})};
+  note("되살린 기록: "+[tn&&`여행 ${tn}개`,rn&&`지출 ${rn}건`,cn&&`현금 기록 ${cn}건`].filter(Boolean).join(", ")+"."+miss,()=>{const[t,id,fee]=JSON.parse(before);
+    S.trips=t.map(o=>{const c=S.trips.find(q=>q.id===o.id);if(!c?.sh)return o;c.rec=c.rec.filter(r=>!added.has(r));c.cash=c.cash.filter(r=>!added.has(r));return c});S.fee=fee;use(id);choose(T.cc);list();note("되살리기 전으로 돌렸어요.")})};
 if(window.claude)$("bak").hidden=true; // 미리보기에서는 파일을 주고받을 수 없다
+/* ── 같이 쓰기 ── 초대 코드로 여행 하나를 여럿이 쓴다. 코드에서 만든 열쇠로 잠가 보내므로 서버는 내용을 모른다.
+   마지막으로 맞춘 내용의 지문(sh.base)과 견줘 양쪽에서 바뀐 줄만 합친다. 한쪽은 지우고 한쪽은 고쳤으면 고친 것을 남긴다 */
+const ABC="23456789ABCDEFGHJKLMNPQRSTUVWXYZ",web=/^https?:$/.test(location.protocol)&&!window.claude&&!!window.crypto?.subtle;
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>(b%36).toString(36)).join("");
+const whose=r=>(T.mem||{})[r.by||T.me]||"나",many=t=>Object.keys(t.mem||{}).length>1;
+const bytes=s=>new TextEncoder().encode(s),sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",bytes(s)));
+const locks={};
+const lock=c=>locks[c]||=(async()=>({id:[...await sha("trip-fx id "+c)].map(b=>b.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.importKey("raw",await sha("trip-fx key "+c),"AES-GCM",false,["encrypt","decrypt"])}))();
+async function seal(c,o){const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},(await lock(c)).key,bytes(JSON.stringify(o))));
+  let s="";for(const a of[iv,d])for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}
+async function unseal(c,s){const a=Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+  const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:a.subarray(0,12)},(await lock(c)).key,a.subarray(12))));if(d.v!==1)throw"new";return tidy(d.trip)}
+function tidy(t){const o=unpack({app:"trip-fx",trips:[t]}).trips[0];if(!o)throw 0;
+  o.mem={};for(const[k,n]of Object.entries(t.mem||{}))if(ID.test(k)&&typeof n==="string"&&n)o.mem[k]=n.slice(0,12);
+  o.rec=o.rec.filter(r=>r.i);o.cash=o.cash.filter(r=>r.i);return o}
+function pack(t){for(const o of[...t.rec,...t.cash]){o.i=o.i||rid();o.by=o.by||t.me}return tidy(t)}
+const mark=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a,33)^c;b=Math.imul(b,31)+c|0}return(a>>>0).toString(36)+(b>>>0).toString(36)};
+function marks(o){const m={};for(const[k,v]of[["name",o.name],["days",o.a+o.b],["sum",o.t],["cc",o.cc]])m[k]=mark(String(v));
+  for(const k in o.mem)m["m"+k]=mark(o.mem[k]);for(const r of o.rec)m["r"+r.i]=mark(same(r));for(const x of o.cash)m["c"+x.i]=mark(same(x));return m}
+const dirty=t=>{const a=marks(pack(t)),b=t.sh.base,k=Object.keys(a);return k.length!==Object.keys(b).length||k.some(x=>a[x]!==b[x])};
+function merge(t,far){
+  const b=t.sh.base,l=marks(pack(t)),r=marks(far),keepMine=k=>l[k]!==b[k]&&(k in l||r[k]===b[k]);
+  if(!keepMine("name"))t.name=far.name;if(!keepMine("days")){t.a=far.a;t.b=far.b}if(!keepMine("sum"))t.t=far.t;if(!keepMine("cc"))t.cc=far.cc;
+  for(const k in far.mem)if(!keepMine("m"+k))t.mem[k]=far.mem[k];
+  for(const[f,p]of[["rec","r"],["cash","c"]]){
+    const mineOf=new Map(t[f].map(o=>[o.i,o])),out=[];
+    for(const o of far[f]){const m=mineOf.get(o.i);mineOf.delete(o.i);
+      if(!keepMine(p+o.i)){if(m){for(const k in m)delete m[k];Object.assign(m,o)}out.push(m||o)}else if(m)out.push(m)} // 화면이 쥐고 있는 객체는 그대로 쓴다
+    t[f]=[...[...mineOf.values()].filter(o=>!(p+o.i in l)||keepMine(p+o.i)),...out]}
+  t.sh.base=r}
+async function ask(b){const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch("api/share",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b),signal:c.signal});
+    if(r.status===413)throw"big";if(r.status===429)throw"many";if(!r.ok&&r.status!==409)throw"net";return{...await r.json(),ok:r.ok}}finally{clearTimeout(to)}}
+const editing=()=>!!document.querySelector("dialog[open]:not(#inv)");
+async function sync(t){ // 받아서 합치고, 바뀐 것이 있으면 보낸다. 그사이 상대가 바꿨으면 다시 합친다
+  const s=t.sh,{id}=await lock(s.code),gone=()=>t.sh!==s||!S.trips.includes(t);
+  const got=async a=>{
+    if(a.v==="-1"){if(gone())return;delete t.sh;if(t===T)$("bmsg").textContent="이 여행의 같이 쓰기가 끝났어요. 기록은 이 휴대폰에 그대로 있어요.";if($("inv").open)$("inv").close();list();return}
+    if(a.v==="0"){s.v="0";s.base={};return true}
+    if(a.d){const far=await unseal(s.code,a.d);if(gone()||editing())return;merge(t,far);s.v=a.v;if(t===T){list();frame()}else keep()}
+    return true};
+  if(!await got(await ask({op:"get",id,v:s.v})))return;
+  for(let k=0;k<6;k++){
+    if(gone()||editing()||!dirty(t))return;
+    const o=pack(t),a=await ask({op:"put",id,v:s.v,d:await seal(s.code,{v:1,trip:o})});
+    if(a.ok){if(!gone()){s.v=a.v;s.base=marks(o);keep()}if(!dirty(t))return}
+    else if(!await got(a))return}}
+const ready=new Set();let busy=false,again=false,wait,state={}; // state: 여행마다 마지막 결과
+async function even(){
+  if(!web||document.hidden)return;if(busy){again=true;return}busy=true;
+  try{for(const t of S.trips.filter(t=>t.sh&&(t===T||!ready.has(t.id)||dirty(t))))
+    try{await sync(t);state[t.id]={at:Date.now()};ready.add(t.id)}catch(e){state[t.id]={...state[t.id],err:typeof e==="string"?e:"net"}}}
+  finally{busy=false;together()}
+  if(again){again=false;soon()}}
+function soon(){if(!web||!T.sh)return;clearTimeout(wait);wait=setTimeout(()=>{if(S.trips.some(t=>t.sh&&(!ready.has(t.id)||dirty(t))))even()},900)}
+let linked=false; // 서버에 저장소가 연결돼 있는지
+const ERR={net:"인터넷이 연결되면 자동으로 맞춰요",big:"기록이 너무 많아 더 맞출 수 없어요. 새 여행을 만들어 주세요",many:"오늘은 초대 코드를 더 만들 수 없어요. 내일 다시 해 주세요",new:"앱을 완전히 닫았다가 다시 열어 주세요"};
+function together(){
+  const names=[...new Set(Object.values(T.mem||{}))],by={};if(many(T))T.rec.forEach(r=>by[whose(r)]=(by[whose(r)]||0)+mine(r));
+  $("duo").hidden=!T.sh&&!linked;$("tjoin").hidden=!linked;$("duo").textContent=T.sh?(names.length>1?names.join(", ")+" 같이 쓰는 중":"초대 코드를 보내 주세요"):"같이 쓰기";
+  $("who").hidden=!many(T)||!T.rec.length;$("who").textContent=names.map(n=>n+" "+won(by[n]||0)).join(", ");
+  if(T.sh){const s=state[T.id]||{};$("ist").textContent=s.err?ERR[s.err]||ERR.net:s.at?"모두 같은 내용이에요":"맞추는 중이에요…";
+    $("ipl").innerHTML=names.map(n=>`<div><span>${esc(n)}${n===T.mem[T.me]?" (나)":""}</span><b>${won(T.rec.filter(r=>whose(r)===n).reduce((a,r)=>a+mine(r),0))}</b></div>`).join("")}}
+let I="new",twice="",iend=false;
+function invite(k){I=k||I;const on=!!T.sh&&I==="new";$("iset").hidden=on;$("ion").hidden=!on;$("im").style.display=T.sh?"none":"";if(T.sh&&I==="join"){$("im").style.display="none"}
+  $("im").innerHTML=[["new","초대하기"],["join","초대 코드 넣기"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===I}">${l}</button>`).join("");
+  $("itx").textContent=I==="join"?"초대받은 여행이 내 여행 목록에 더해져요. 지금 있는 여행은 그대로예요.":tname(T)+"의 지출"+(T.rec.length?" "+T.rec.length+"건":"")+"과 현금 지갑을 함께 보고 적어요. 다른 여행은 보이지 않아요.";
+  $("ijl").hidden=I!=="join";$("ie").textContent="";twice="";iend=false;$("igo").disabled=false;
+  $("igo").textContent=on?"초대 코드 보내기":I==="join"?"같이 쓰기 시작":"초대 코드 만들기";
+  $("iend").hidden=!on;$("iend").textContent=T.sh?.own?"같이 쓰기 끝내기":"나만 나가기";if(T.sh)$("icode").textContent=T.sh.code;together()}
+function openInvite(k){$("iname").value=S.nick||"";$("ij").value="";invite(k);$("inv").showModal()}
+$("duo").onclick=()=>openInvite("new");$("tjoin").onclick=()=>{$("trs").close();openInvite("join")};
+$("im").onclick=e=>{const b=e.target.closest("[data-k]");if(b)invite(b.dataset.k)};
+const codeIn=s=>{const u=s.toUpperCase(),m=u.match(/(?:^|[^A-Z\d])([2-9A-HJ-NP-Z]{4}(?:-[2-9A-HJ-NP-Z]{4}){3})(?![A-Z\d])/)||u.replace(/[\s-]/g,"").match(/^([2-9A-HJ-NP-Z]{16})$/);return m?m[1].replace(/-/g,"").match(/.{4}/g).join("-"):""};
+async function send(){const u=location.origin+location.pathname,t=`${tname(T)} 가계부를 같이 써요!\n\n1. 앱 열기: ${u}\n2. 가계부에서 '같이 쓰기' 누르기\n3. '초대 코드 넣기'에 이 메시지를 그대로 붙여 넣기\n\n초대 코드: ${T.sh.code}`;
+  if(matchMedia("(pointer:coarse)").matches&&navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(t);$("ist").textContent="초대 메시지를 복사했어요. 함께 쓸 사람에게 붙여 넣어 보내세요."}catch{$("ist").textContent="위 코드를 길게 눌러 복사해 주세요."}}
+$("igo").onclick=async()=>{
+  if(T.sh&&I==="new")return send();
+  const name=$("iname").value.trim(),say=m=>{$("ie").textContent=m;$("igo").disabled=false};if(!name)return say("내 이름을 적어 주세요.");
+  if(I==="join"&&!codeIn($("ij").value))return say("초대 코드를 확인해 주세요. ABCD-EFGH-JKLM-NPQR처럼 16자리예요.");
+  $("igo").disabled=true;$("ie").textContent="";
+  try{
+    if(I==="new"){const t=T,code=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>ABC[b&31]).join("").match(/.{4}/g).join("-");
+      const before={me:t.me,mem:t.mem};t.me=t.me||rid();t.mem={...t.mem,[t.me]:name};
+      const o=pack(t),a=await ask({op:"put",id:(await lock(code)).id,v:"0",d:await seal(code,{v:1,trip:o})}).catch(e=>{Object.assign(t,before);if(!t.me){delete t.me;delete t.mem}throw e});
+      t.sh={code,v:a.v,base:marks(o),own:true};S.nick=name;state[t.id]={at:Date.now()};ready.add(t.id);list();if(t===T)invite("new");return}
+    const code=codeIn($("ij").value),have=S.trips.find(t=>t.sh?.code===code);
+    if(have){use(have.id);choose(T.cc);$("inv").close();return}
+    const a=await ask({op:"get",id:(await lock(code)).id,v:"0"});
+    if(a.v==="0")return say("없는 초대 코드예요. 받은 메시지를 다시 확인해 주세요.");
+    if(a.v==="-1")return say("같이 쓰기가 끝난 여행이에요. 새 초대 코드를 받아 주세요.");
+    const far=await unseal(code,a.d),was=Object.keys(far.mem).find(k=>far.mem[k]===name);
+    if(was&&twice!==name){twice=name;return say(`이미 ${name} 이름을 쓰는 사람이 있어요. 본인이면 한 번 더 누르고, 아니면 다른 이름을 적어 주세요.`)}
+    const mineToo=S.trips.find(t=>t.id===far.id),base=marks(far),t={...far,me:was||rid(),sh:{code,v:a.v,base}};t.mem={...far.mem,[t.me]:name};
+    if(mineToo&&!mineToo.sh){join(t.rec,mineToo.rec.map(bare));join(t.cash,mineToo.cash.map(bare))}else if(mineToo)t.id=rid(); // 백업에서 되살린 같은 여행이면 하나로 합친다
+    S.trips=[t,...S.trips.filter(q=>q!==mineToo||mineToo.sh).filter(used)];S.nick=name;state[t.id]={at:Date.now()};ready.add(t.id);use(t.id);choose(T.cc);$("inv").close();scrollTo(0,0);even()}
+  catch(e){say(e==="many"||e==="big"||e==="new"?ERR[e]+".":"연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.")}
+  finally{$("igo").disabled=false}};
+$("iend").onclick=async()=>{const t=T;
+  if(!iend){iend=true;$("iend").textContent=t.sh.own?"모두의 연결이 끊겨요. 기록은 각자 남아요. 한 번 더 누르면 끝내요":"기록은 내 휴대폰에 남아요. 한 번 더 누르면 나가요";return}
+  if(t.sh.own)try{await ask({op:"end",id:(await lock(t.sh.code)).id})}catch{$("ie").textContent="연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.";return}
+  delete t.sh;$("inv").close();list();note(I&&"같이 쓰기를 끝냈어요. 기록은 이 휴대폰에 그대로 있어요.")};
+if(web){let n=0;setInterval(()=>{if(T?.sh&&!editing()&&(S.view==="book"||++n%3===0))even()},2e4);
+  document.addEventListener("visibilitychange",()=>{if(S.trips.some(t=>t.sh))even()});addEventListener("online",()=>{if(S.trips.some(t=>t.sh))even()});
+  fetch("api/share").then(r=>r.ok?r.json():{}).then(d=>{linked=d.on===true;if(T)together()}).catch(()=>{})}
 /* ── 여행 만들기와 고치기 ── */
 let N=null,sure=false; // N: 새로 만드는 여행(null이면 지금 여행을 고침)
 function tripForm(t){N=t;const b=t||T;$("bh").textContent=t?"새 여행":"여행 수정하기";$("bn").value=b.name;$("bn").placeholder=PL[b.cc][0]+" 여행";
-  $("bt").value=b.t?f(b.t,0):"";$("b1").value=b.a;$("b2").value=b.b;$("be").textContent="";sure=false;$("bdel").textContent="이 여행 지우기";$("bdel").hidden=!!t;$("bdg").showModal()}
+  $("bt").value=b.t?f(b.t,0):"";$("b1").value=b.a;$("b2").value=b.b;$("be").textContent="";sure=false;$("bdel").textContent=T.sh&&!t?"내 휴대폰에서만 지우기":"이 여행 지우기";$("bdel").hidden=!!t;$("bdg").showModal()}
 $("budget").onclick=()=>tripForm(null);
 $("tnew").onclick=()=>{$("trs").close();tripForm(trip(S.cc))};
 $("bt").oninput=e=>{const n=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=n?f(+n,0):""};
@@ -478,8 +595,9 @@ $("bok").onclick=()=>{const t=num($("bt").value),a=$("b1").value,b=$("b2").value
   if(a&&b&&b<a||(t&&(!a||!b))){$("be").textContent=t&&(!a||!b)?"예산을 쓰려면 첫날과 마지막 날을 넣어 주세요.":"마지막 날이 첫날보다 빨라요.";return}
   if(N){S.trips.unshift(N);use(N.id)}
   Object.assign(T,{name:$("bn").value.trim(),t,a,b});$("bdg").close();list()};
-$("bdel").onclick=()=>{if(!sure&&(T.rec.length||T.cash.length)){sure=true;$("bdel").textContent="기록이 모두 사라져요. 한 번 더 누르면 지워요";return}
+$("bdel").onclick=()=>{if(!sure&&(T.rec.length||T.cash.length)){sure=true;$("bdel").textContent=T.sh?"함께 쓰는 사람의 기록은 남아요. 한 번 더 누르면 지워요":"기록이 모두 사라져요. 한 번 더 누르면 지워요";return}
   S.trips=S.trips.filter(t=>t!==T);use("");$("bdg").close();choose(T.cc);list()};
+document.querySelectorAll("#ent,#bdg,#csh,#trs").forEach(d=>d.addEventListener("close",()=>soon()));
 $("trip").onclick=()=>{$("trips").innerHTML=S.trips.map(t=>`<button data-t="${esc(t.id)}" aria-pressed="${t===T}"><span>${pic(t.cc)}${esc(tname(t))}<small>${t.a?dayName(t.a)+(t.b?" ~ "+dayName(t.b):""):"지출 "+t.rec.length+"건"}</small></span><b>${won(t.rec.reduce((a,r)=>a+mine(r),0))}</b></button>`).join("");$("trs").showModal()};
 $("trips").onclick=e=>{const b=e.target.closest("[data-t]");if(b){use(b.dataset.t);$("trs").close();choose(T.cc);list()}};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
@@ -627,7 +745,7 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(S.view);frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();
