@@ -7,7 +7,8 @@
 <meta name="description" content="환율여행 앱이 어떤 정보를 다루고, 어디에 얼마나 보관하는지 알려 드려요.">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#161616,#f3f3f3);--sub:light-dark(#5c5c5c,#ababab);--line:light-dark(#dcdcda,#363636);--mark:light-dark(#5b2a9c,#c3a2f2);--soft:light-dark(#f3edfb,#271a3b)}
+:root{color-scheme:light dark;--bg:#fff;--ink:#161616;--sub:#5c5c5c;--line:#dcdcda;--mark:#5b2a9c;--soft:#f3edfb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131313;--ink:#f3f3f3;--sub:#ababab;--line:#363636;--mark:#c3a2f2;--soft:#271a3b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:720px;margin:0 auto;padding:24px 20px 64px}
