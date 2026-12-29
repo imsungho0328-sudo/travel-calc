@@ -13,9 +13,9 @@
 <meta name="theme-color" content="#58131f">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#161616;--sub:#5c5c5c;--key:#f1f1f0;--line:#dcdcda;--note:#7a3b1d;--deep:color-mix(in srgb,var(--note) 62%,#000);--mark:var(--note);--soft:color-mix(in srgb,var(--note) 16%,#fff);--lift:#fff;--bad:#b3201c;--flip:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131313;--ink:#f3f3f3;--sub:#ababab;--key:#242424;--line:#363636;--mark:color-mix(in srgb,var(--note) 55%,#fff);--soft:color-mix(in srgb,var(--note) 48%,#131313);--lift:#3a3a3a;--bad:#ff9a92;--flip:#161616}}
-:root[data-theme=dark]{--bg:#131313;--ink:#f3f3f3;--sub:#ababab;--key:#242424;--line:#363636;--mark:color-mix(in srgb,var(--note) 55%,#fff);--soft:color-mix(in srgb,var(--note) 48%,#131313);--lift:#3a3a3a;--bad:#ff9a92;--flip:#161616}
+:root{color-scheme:light dark;--bg:#fff;--ink:#161616;--sub:#5c5c5c;--key:#f1f1f0;--line:#dcdcda;--note:#7a3b1d;--deep:#4c2512;--deep66:#4c2512a8;--deep72:#4c2512b8;--note45:#7a3b1d73;--markd:#b69483;--softl:#eae0db;--softd:#442617;--haze:#ffffff73;--mark:var(--note);--soft:var(--softl);--lift:#fff;--bad:#b3201c;--flip:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131313;--ink:#f3f3f3;--sub:#ababab;--key:#242424;--line:#363636;--mark:var(--markd);--soft:var(--softd);--haze:#13131373;--lift:#3a3a3a;--bad:#ff9a92;--flip:#161616}}
+:root[data-theme=dark]{--bg:#131313;--ink:#f3f3f3;--sub:#ababab;--key:#242424;--line:#363636;--mark:var(--markd);--soft:var(--softd);--haze:#13131373;--lift:#3a3a3a;--bad:#ff9a92;--flip:#161616}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -25,8 +25,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:mani
 .w{max-width:1040px;margin:auto;padding-inline:max(16px,4vw)}
 header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
 #flag{position:absolute;inset:0;background:center/cover no-repeat}
-#flag::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 20%,#ffffff1f 34%,#0000 48%,#00000026 62%,#ffffff17 76%,#0000 90%),color-mix(in srgb,var(--deep) 66%,transparent)}
-@media(min-width:900px){.amt,.mid,.won,.pay{width:60%;margin-left:auto}.who{margin:0}#flag{right:auto;aspect-ratio:4/3;height:100%}#flag::after{background:linear-gradient(100deg,#0000 12%,#ffffff24 26%,#0000 40%,#00000024 54%,#0000 70%),linear-gradient(90deg,#0000 22%,color-mix(in srgb,var(--deep) 72%,transparent) 62%,var(--deep) 96%)}h1{background:#000a;padding:3px 10px;border-radius:8px}}
+#flag::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 20%,#ffffff1f 34%,#0000 48%,#00000026 62%,#ffffff17 76%,#0000 90%),var(--deep66)}
+@media(min-width:900px){.amt,.mid,.won,.pay{width:60%;margin-left:auto}.who{margin:0}#flag{right:auto;aspect-ratio:4/3;height:100%}#flag::after{background:linear-gradient(100deg,#0000 12%,#ffffff24 26%,#0000 40%,#00000024 54%,#0000 70%),linear-gradient(90deg,#0000 22%,var(--deep72) 62%,var(--deep) 96%)}h1{background:#000a;padding:3px 10px;border-radius:8px}}
 header .w{position:relative;padding-block:14px 18px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 h1{font-size:16px;font-weight:500;margin:0 auto 0 0}
@@ -73,7 +73,7 @@ h2{font-size:20px;margin:0;font-weight:600}
 .pay .main{flex:1;max-width:170px;line-height:1.15;padding:0 6px;font-weight:600}.pay .main small{display:block;font-size:13px;font-weight:400;white-space:nowrap}.pay .main:disabled{opacity:.55}
 #copy{flex:1;display:block;color:inherit;padding:0}#out{display:block}
 .set{position:relative}#toast{position:absolute;inset:0 calc(-1*max(16px,4vw));padding:0 max(16px,4vw);background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:0 14px;z-index:1;font-size:15px;line-height:1.3}#toast[hidden]{display:none}#toast>b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toast.two{bottom:-6px}#toast.two>b{line-height:1.2}#toast small{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis}#toast>button{text-decoration:underline;white-space:nowrap;padding:0 2px}
-#tcat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:0 1 420px}#tcat button{min-height:38px;padding:0;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);border-radius:19px;white-space:nowrap}#tcat [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
+#tcat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:0 1 420px}#tcat button{min-height:38px;padding:0;border:1px solid var(--haze);border-radius:19px;white-space:nowrap}#tcat [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600}
 #tform{display:flex;gap:8px;flex:0 1 420px;margin:0}#tm{flex:1;height:38px;text-align:left;font-weight:500;border:0;border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}#tform button{min-height:38px;padding:0 18px;border-radius:10px;background:var(--mark);color:var(--flip);font-weight:600}
 @media(min-width:681px){#tgo{display:none}}
 @media(max-width:899px){#toast.two{flex-wrap:wrap;align-content:center}#toast.two>button{min-height:30px}#tcat,#tform{flex:1 0 100%}}
@@ -93,7 +93,7 @@ h2{font-size:20px;margin:0;font-weight:600}
 #tip{display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);font-size:14px;padding:0 max(8px,4vw - 8px) 0 max(16px,4vw)}#tip[hidden]{display:none}#tip span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tip button{min-height:40px;padding:0 8px;white-space:nowrap}#tgo2{text-decoration:underline;font-weight:600}body.tight[data-v=calc] #tip{display:none}
 #add>*{flex:none}#add ol{margin:12px 0 0;padding-left:22px}#add li{padding:5px 0}#add p{margin:12px 0 0;font-size:15px}#add [hidden],#rem[hidden]{display:none}#rem{background:var(--soft);border-radius:12px;padding:10px 14px 2px;margin-top:6px;font-size:15px}#rem p{margin:0}
 #bmsg{margin:4px 0 8px;font-size:15px;background:var(--soft);border-radius:12px;padding:10px 14px}#bmsg:empty{display:none}
-#ent,#mor,#bdg,#csh,#trs,#inv,#add{height:fit-content;max-height:92dvh;overflow-y:auto}
+#ent,#mor,#bdg,#csh,#trs,#inv,#add{height:fit-content;max-height:92vh;max-height:92dvh;overflow-y:auto}
 .f{display:block;margin-top:12px;font-size:15px;color:var(--sub)}
 .f input{display:block;width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 12px;color:var(--ink);font-size:16px;margin-top:4px}
 /* 날짜 칸: 아이폰과 갤럭시가 글자 자리를 다르게 잡아서, 직접 가로와 세로 가운데에 둔다. 달력 그림은 숨기고 칸 전체를 누르게 한다 */
@@ -109,10 +109,10 @@ h2{font-size:20px;margin:0;font-weight:600}
 .go{width:100%;background:var(--note);color:#fff;border-radius:12px;height:52px;font-weight:600;margin-top:16px;flex:none}
 #tabs{display:none}
 .top button{white-space:nowrap}#pick{overflow:hidden;text-overflow:ellipsis}#cam{flex:none;padding:0 14px}#cam svg{vertical-align:-4px;margin-right:6px}#swap{flex:none}@media(max-width:430px){#pick{padding:0 12px}.mini{font-size:0}#cam.mini svg{margin:0}}
-#scan>*{flex:none}#scan{height:fit-content;max-height:94dvh;overflow-y:auto}#shot{position:relative;width:fit-content;margin:0 auto;line-height:0;border-radius:10px;overflow:hidden}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:32dvh}
-#shot button{position:absolute;min-height:0;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #000a;padding:0}#shot [aria-pressed=true]{background:color-mix(in srgb,var(--note) 45%,transparent)}
+#scan>*{flex:none}#scan{height:fit-content;max-height:94vh;max-height:94dvh;overflow-y:auto}#shot{position:relative;width:fit-content;margin:0 auto;line-height:0;border-radius:10px;overflow:hidden}#shot[hidden]{display:none}#shot img{max-width:100%;max-height:32vh;max-height:32dvh}
+#shot button{position:absolute;min-height:0;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 2px #000a;padding:0}#shot [aria-pressed=true]{background:var(--note45)}
 #sst{margin:8px 0;font-size:15px}#found{display:grid;grid-template-columns:1fr 1fr;gap:7px}#found button{border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left;line-height:1.3}#found b{display:block;font-weight:600;overflow-wrap:anywhere}#found small{font-size:14px}#found [aria-pressed=true]{background:var(--soft);border-color:var(--mark)}#sgo:disabled{opacity:.5}
-dialog{border:0;border-radius:18px;padding:18px;width:min(460px,calc(100vw - 24px));height:min(620px,86dvh);background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:18px;padding:18px;width:min(460px,calc(100vw - 24px));height:min(620px,86vh);height:min(620px,86dvh);background:var(--bg);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0009}
 #q{width:100%;height:48px;border:1px solid var(--sub);border-radius:10px;background:none;padding:0 14px;margin:6px 0 8px;flex:none}
@@ -121,7 +121,7 @@ dialog::backdrop{background:#0009}
 #all h3{font-size:15px;font-weight:600;margin:0;padding:16px 6px 4px;color:var(--mark)}#all i{font-style:normal;color:var(--sub);font-size:14px}
 @media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}body{padding-bottom:52px}
 /* 계산기 화면: 금액부터 키패드까지 한 화면. 남는 높이는 모두 키패드가 쓴다 */
-body[data-v=calc]{min-height:100dvh;display:flex;flex-direction:column}body[data-v=calc]>.w{flex:1;display:flex;flex-direction:column;width:100%}
+body[data-v=calc]{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body[data-v=calc]>.w{flex:1;display:flex;flex-direction:column;width:100%}
 body[data-v=calc] main{flex:1;padding-block:8px}#calc{display:flex;flex-direction:column}
 #pad{flex:1;grid-auto-rows:minmax(38px,1fr);gap:6px;max-height:460px}#pad button{height:auto;min-height:0;font-size:25px}
 h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.wide{display:none}
@@ -197,6 +197,10 @@ let rday="/*DAY*/",got=0,failed=false; // rday: 환율 날짜, got: 서버에서
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
 // 나라: [이름, 통화, 함께 찾을 말, 색(없으면 통화 색)]
+// 나라 색에서 진한 색과 연한 색을 만든다. CSS의 color-mix는 옛 크롬(110 이하)에 없어서 직접 섞는다
+const mix=(a,p,b)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*p+parseInt(b.slice(i,i+2),16)*(1-p)).toString(16).padStart(2,"0")).join("");
+function paint(c){const deep=mix(c,.62,"#000000"),s=document.documentElement.style;
+  for(const[k,v]of Object.entries({note:c,deep,deep66:deep+"a8",deep72:deep+"b8",note45:c+"73",markd:mix(c,.55,"#ffffff"),softl:mix(c,.16,"#ffffff"),softd:mix(c,.48,"#131313")}))s.setProperty("--"+k,v)}
 const PL={jp:["일본","JPY","도쿄 오사카 후쿠오카 교토 삿포로 오키나와"],us:["미국","USD","뉴욕 하와이 로스앤젤레스 샌프란시스코 라스베이거스"],gu:["괌","USD",""],vn:["베트남","VND","다낭 나트랑 하노이 호치민 푸꾸옥"],th:["태국","THB","방콕 푸켓 치앙마이"],tw:["대만","TWD","타이베이 타이완"],cn:["중국","CNY","상하이 베이징 칭다오"],hk:["홍콩","HKD",""],ph:["필리핀","PHP","세부 보라카이 마닐라"],sg:["싱가포르","SGD",""],my:["말레이시아","MYR","코타키나발루 쿠알라룸푸르"],id:["인도네시아","IDR","발리"],eu:["유로존","EUR","유럽"],fr:["프랑스","EUR","파리","#24387c"],it:["이탈리아","EUR","로마 밀라노 베네치아","#1c6540"],es:["스페인","EUR","바르셀로나 마드리드","#9a1f24"],de:["독일","EUR","베를린 뮌헨","#8a2320"],at:["오스트리아","EUR","빈 비엔나","#9c2230"],nl:["네덜란드","EUR","암스테르담","#26407f"],pt:["포르투갈","EUR","리스본 포르투","#1c6540"],gr:["그리스","EUR","아테네 산토리니","#1f5796"],gb:["영국","GBP","런던"],ch:["스위스","CHF","취리히 인터라켄"],cz:["체코","CZK","프라하"],hu:["헝가리","HUF","부다페스트"],tr:["튀르키예","TRY","터키 이스탄불"],au:["호주","AUD","시드니 멜버른"],nz:["뉴질랜드","NZD","오클랜드"],ca:["캐나다","CAD","밴쿠버 토론토"],mo:["마카오","MOP",""],kh:["캄보디아","KHR","앙코르와트 시엠립"],la:["라오스","LAK","비엔티안 루앙프라방"],mn:["몽골","MNT","울란바토르"],in:["인도","INR","뉴델리"],ae:["아랍에미리트","AED","두바이 아부다비"],mp:["사이판","USD","북마리아나","#23408a"],np:["네팔","NPR","카트만두 포카라 히말라야"],lk:["스리랑카","LKR","콜롬보 캔디"],mv:["몰디브","MVR","말레"],pk:["파키스탄","PKR","훈자"],bd:["방글라데시","BDT","다카"],bn:["브루나이","BND","반다르스리브가완"],kz:["카자흐스탄","KZT","알마티 아스타나"],uz:["우즈베키스탄","UZS","타슈켄트 사마르칸트"],qa:["카타르","QAR","도하"],sa:["사우디아라비아","SAR","리야드 제다"],om:["오만","OMR","무스카트"],bh:["바레인","BHD","마나마"],kw:["쿠웨이트","KWD",""],jo:["요르단","JOD","페트라 암만"],il:["이스라엘","ILS","예루살렘 텔아비브"],ge:["조지아","GEL","트빌리시"],am:["아르메니아","AMD","예레반"],az:["아제르바이잔","AZN","바쿠"],fi:["핀란드","EUR","헬싱키","#23408a"],be:["벨기에","EUR","브뤼셀","#8f4a14"],ie:["아일랜드","EUR","더블린","#1c6540"],lu:["룩셈부르크","EUR","","#1f5f86"],hr:["크로아티아","EUR","두브로브니크 자그레브","#a3202b"],si:["슬로베니아","EUR","블레드 류블랴나","#23408a"],sk:["슬로바키아","EUR","브라티슬라바","#23408a"],ee:["에스토니아","EUR","탈린","#1f5f86"],lv:["라트비아","EUR","리가","#7a2440"],lt:["리투아니아","EUR","빌뉴스","#1c6540"],mt:["몰타","EUR","발레타","#a3202b"],cy:["키프로스","EUR","사이프러스","#8f4a14"],bg:["불가리아","EUR","소피아","#1c6540"],me:["몬테네그로","EUR","코토르","#a3202b"],mc:["모나코","EUR","","#a3202b"],va:["바티칸","EUR","교황청","#7a5410"],dk:["덴마크","DKK","코펜하겐"],no:["노르웨이","NOK","오슬로 베르겐"],se:["스웨덴","SEK","스톡홀름"],pl:["폴란드","PLN","바르샤바 크라쿠프"],ro:["루마니아","RON","부쿠레슈티"],rs:["세르비아","RSD","베오그라드"],al:["알바니아","ALL","티라나"],ba:["보스니아","BAM","모스타르 사라예보"],mk:["북마케도니아","MKD","오흐리드"],ru:["러시아","RUB","모스크바 블라디보스토크"],eg:["이집트","EGP","카이로 룩소르 다합"],ma:["모로코","MAD","마라케시 카사블랑카"],tn:["튀니지","TND","튀니스"],ke:["케냐","KES","나이로비"],tz:["탄자니아","TZS","세렝게티 잔지바르"],ug:["우간다","UGX","캄팔라"],rw:["르완다","RWF","키갈리"],za:["남아프리카공화국","ZAR","남아공 케이프타운"],na:["나미비아","NAD","빈트후크"],zm:["잠비아","ZMW","빅토리아폭포"],mu:["모리셔스","MUR",""],sc:["세이셸","SCR",""],mg:["마다가스카르","MGA",""],mx:["멕시코","MXN","칸쿤 멕시코시티"],br:["브라질","BRL","리우 상파울루 이구아수"],ar:["아르헨티나","ARS","부에노스아이레스 파타고니아"],cl:["칠레","CLP","산티아고"],pe:["페루","PEN","마추픽추 쿠스코 리마"],bo:["볼리비아","BOB","우유니"],co:["콜롬비아","COP","보고타"],ec:["에콰도르","USD","갈라파고스","#7a5410"],py:["파라과이","PYG","아순시온"],uy:["우루과이","UYU","몬테비데오"],cr:["코스타리카","CRC","산호세"],pa:["파나마","USD","","#23408a"],gt:["과테말라","GTQ","안티구아"],do:["도미니카공화국","DOP","푼타카나"],jm:["자메이카","JMD","킹스턴"],bs:["바하마","BSD","나소"],pr:["푸에르토리코","USD","산후안","#a3202b"],pw:["팔라우","USD","코로르","#1f5f86"],nc:["뉴칼레도니아","XPF","누메아"],pf:["타히티","XPF","보라보라 폴리네시아","#a3202b"]};
 const REG=[["아시아","jp vn th tw cn hk mo ph sg my id kh la mn in np lk mv pk bd bn kz uz"],["중동과 코카서스","tr ae qa sa om bh kw jo il ge am az"],["유럽","eu fr it es de at nl pt gr gb ch cz hu fi be ie lu hr si sk ee lv lt mt cy bg me mc va dk no se pl ro rs al ba mk ru"],["아메리카","us ca mx br ar cl pe bo co ec py uy cr pa gt do jm bs pr"],["괌과 오세아니아","gu mp au nz pw nc pf"],["아프리카","eg ma tn ke tz ug rw za na zm mu sc mg"]];
 const FLAGS=/*FLAGS*/{};
@@ -275,7 +279,7 @@ function show(){
 }
 function frame(){
   const c=S.code,p=S.cc,[u,k,color]=CUR[c];
-  document.documentElement.style.setProperty("--note",PL[p][3]||color);
+  paint(PL[p][3]||color);
   $("flag").style.backgroundImage=`url("${url(p)}")`;
   $("pick").innerHTML=pic(p)+PL[p][0]+" ▾";$("cam").classList.toggle("mini",PL[p][0].length>4);
   $("from").textContent=S.rev?"원":u;$("expr").setAttribute("aria-label","금액 또는 계산식");
@@ -498,7 +502,7 @@ function remind(){const n=alone(),b=S.bk||{at:0,n:0};
 $("remgo").onclick=()=>{$("bsave").click();scrollTo(0,0)};$("remno").onclick=()=>{S.bkl=Date.now();remind();keep()};
 function unpack(d){ // 파일은 믿지 않고 하나씩 확인한다. 읽을 수 없는 항목은 빼고 센다
   if(!d||d.app!=="trip-fx"||!Array.isArray(d.trips))throw 0;
-  let bad=0;const n=v=>typeof v==="number"&&isFinite(v),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(date(v)),str=(v,l)=>typeof v==="string"?v.slice(0,l):"",has=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k);
+  let bad=0;const n=v=>typeof v==="number"&&isFinite(v),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(date(v)),str=(v,l)=>typeof v==="string"?v.slice(0,l):"",has=(o,k)=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k);
   const rows=(a,f)=>(Array.isArray(a)?a:[]).map(o=>{const x=o&&typeof o==="object"?f(o):null;if(!x)bad++;return x}).filter(Boolean);
   const trips=rows(d.trips,t=>{if(!has(PL,t.cc)||!/^[a-z0-9]{1,40}$/.test(t.id))return null;
     return{id:t.id,name:str(t.name,30),cc:t.cc,a:dt(t.a)?t.a:"",b:dt(t.b)?t.b:"",t:n(t.t)&&t.t>0?t.t:0,
