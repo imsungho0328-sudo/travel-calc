@@ -1,0 +1,11 @@
+{
+  // Cloudflare 설정. name은 Cloudflare 화면의 이름과 같아야 한다
+  "name": "travel-calc",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 화면에서 넣은 값(저장소 주소와 열쇠)을 배포할 때 지우지 않는다
+  "keep_vars": true,
+  // html_handling을 켜 두면 privacy.html이 /privacy로 옮겨 가서 오프라인 저장이 꼬인다
+  "assets": { "directory": ".", "binding": "ASSETS", "html_handling": "none" }
+}

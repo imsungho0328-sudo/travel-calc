@@ -1,0 +1,17 @@
+# 손님에게 보내지 않을 파일
+.git
+.gitignore
+.vercelignore
+.wrangler
+.dev.vars
+node_modules
+android
+api
+/README.md
+/build.py
+/template.html
+/worker.js
+/wrangler.jsonc
+/package.json
+/flags/*.svg
+/flags/*.webp

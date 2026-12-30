@@ -3,3 +3,6 @@ build.py
 flags/*.svg
 flags/*.webp
 android
+/worker.js
+wrangler.jsonc
+.assetsignore
