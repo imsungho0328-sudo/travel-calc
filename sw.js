@@ -1,6 +1,6 @@
 // 오프라인 지원: 인터넷이 되면 항상 최신 페이지를, 안 되거나 느리면 저장해 둔 페이지를 연다.
 const CACHE = "travel-calc-v1";
-const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-mask-512.png", "privacy.html"]; // 아이콘 2판
+const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-mask-512.png", "privacy.html"]; // 아이콘 3판
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
