@@ -663,6 +663,10 @@ function leave(){location.href=exit;setTimeout(()=>{if(!document.hidden){stuck=t
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask1=e});addEventListener("appinstalled",()=>{S.tip=1;tip();keep()});
 function tip(){$("howto").hidden=!phone;$("tip").hidden=!phone||!!S.tip;$("tipt").textContent=inside?`지금은 ${inside} 안이에요`:"홈 화면에 두면 앱처럼 열려요";$("tgo2").textContent=inside&&!stuck?browser+(droid?"으로 열기":"로 열기"):"방법 보기";
   document.body.classList.remove("tight");if(!$("tip").hidden&&S.view==="calc")document.body.classList.toggle("tight",document.documentElement.scrollHeight>innerHeight)} // 계산기는 늘 한 화면에 들어와야 한다
+// 임시: 카카오톡에서 사파리가 열리는 방법을 찾는 시험 화면(?opentest). 찾으면 지운다
+function openTest(){const u=here+"?add",e=encodeURIComponent(u),d=document.createElement("dialog"),a=(n,h,x="")=>`<p style="margin:10px 0"><a href="${h}" ${x} style="display:block;background:var(--note);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:600;text-decoration:none">${n}번 눌러 보기</a></p>`;
+  d.innerHTML="<h2>사파리 열기 시험</h2><p>하나씩 눌러 보고, 사파리로 넘어간 번호를 알려 주세요.</p>"+a(1,"kakaotalk://web/openExternal?url="+e)+a(2,u.replace(/^http/,"x-safari-http"))+a(3,"com-apple-mobilesafari-tab:"+u)+a(4,u,'target="_blank" rel="noopener"')+`<p style="font-size:12px;word-break:break-all;color:var(--sub)"></p>`;
+  d.lastChild.textContent=UA;document.body.append(d);d.showModal()}
 function howto(){
   const step=a=>$("ads").innerHTML=a.map(x=>`<li>${x}</li>`).join(""),has=S.trips.some(t=>t.rec.length);
   $("adt").textContent=inside?`지금은 ${inside} 안에서 열려 있어요. ${browser}에서 열어야 홈 화면에 추가할 수 있어요.`:"한 번만 해 두면 앱처럼 바로 열리고, 인터넷이 없어도 쓸 수 있어요.";
@@ -845,7 +849,7 @@ function start(d){
   const moved={"카페·간식":"식비","항공":"교통","유심·보험":"기타"}; // 잠시 있었던 분류
   S.trips.forEach(t=>t.rec.forEach(r=>r.k=moved[r.k]||r.k));S.cat=moved[S.cat]||S.cat;
   use(S.trip);view(performance.getEntriesByType("navigation")[0]?.type==="reload"?S.view:"calc");frame();list();put(S.expr,S.expr);
-  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web){landed();tip();if(/[?&]add\b/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);if(phone&&!inside&&!location.hash)howto()}fresh();document.addEventListener("visibilitychange",fresh)}setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
+  if(/^https?:$/.test(location.protocol)&&!window.claude){live();if(S.trips.some(t=>t.sh))even();if(web){landed();tip();if(/[?&]opentest\b/.test(location.search))openTest();if(/[?&]add\b/.test(location.search)){history.replaceState(null,"",location.pathname+location.hash);if(phone&&!inside&&!location.hash)howto()}fresh();document.addEventListener("visibilitychange",fresh)}setInterval(live,6e5);document.addEventListener("visibilitychange",live);addEventListener("online",live);navigator.serviceWorker?.register("sw.js").catch(()=>{});
     // 첫 방문에 이미 받은 글꼴도 오프라인용으로 보관한다
     navigator.serviceWorker?.ready.then(()=>setTimeout(()=>performance.getEntriesByType("resource").filter(x=>/^https:\/\/fonts\./.test(x.name)).forEach(x=>fetch(x.name).catch(()=>{})),1500))}
   if(matchMedia("(hover:hover)").matches)$("expr").focus();
