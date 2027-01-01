@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>환율여행</title>
-<meta name="apple-mobile-web-app-title" content="환율여행">
+<title>환율가계부</title>
+<meta name="apple-mobile-web-app-title" content="환율가계부">
 <meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고친다. 인원수로 나누고, 가계부에 분류별로 담고, 결과 아래 현금 쓰기, 카드 쓰기 버튼으로 바로 기록한다. 여행별로 예산과 현금 지갑 잔액, 오늘 쓸 수 있는 돈을 본다. 고른 나라의 국기가 배경에 깔린다. Travel currency converter, calculator and expense tracker, KRW.">
 <meta name="description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
-<meta property="og:type" content="website"><meta property="og:title" content="환율여행 - 여행 가계부·환율 계산기">
+<meta property="og:type" content="website"><meta property="og:title" content="환율가계부 - 여행 가계부·환율 계산기">
 <meta property="og:description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
 <meta property="og:image" content="https://travel-calc-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -56,7 +56,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 
 #chips [aria-pressed=true]{background:var(--soft);border-color:var(--note);font-weight:600}
 #pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 #pad button{height:50px;border-radius:12px;background:var(--key);font-size:23px;font-weight:500;user-select:none;-webkit-user-select:none}
-#pad [data-k="⌫"]{font-size:17px}#pad .op{background:var(--soft)}
+#pad [data-k="⌫"]{font-size:17px}#pad [data-k="C"]{font-size:15px;line-height:1.15;padding:0}#pad .op{background:var(--soft)}
 #pad .eq{grid-column:span 3;background:var(--note);color:#fff}
 #pad button:active{filter:brightness(.88)}
 h2{font-size:20px;margin:0;font-weight:600}
@@ -138,7 +138,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <div id="tip" hidden><span id="tipt"></span><button id="tgo2">방법 보기</button><button id="tno" aria-label="안내 닫기">닫기</button></div>
 <header><div id="flag"></div>
 <div class="w">
-<div class="top"><h1>환율여행</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
+<div class="top"><h1>환율가계부</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
 <div class="amt"><input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0"><label for="expr" id="from"></label></div>
 <div class="mid"><div id="parts" aria-label="항목별 금액"></div><div id="sum"></div></div>
 <div class="won"><div id="each"></div><button id="copy" aria-label="결과 복사"><output id="out" for="expr"></output></button></div>
@@ -312,7 +312,7 @@ function press(k){
 }
 const KEYS=["7","8","9","÷","⌫","4","5","6","×","C","1","2","3","−","(","0","00","000","+",")",".","%","="],
  NAME={C:"모두 지우기","⌫":"한 글자 지우기","÷":"나누기","×":"곱하기","−":"빼기","+":"더하기","%":"퍼센트","=":"계산","(":"여는 괄호",")":"닫는 괄호"};
-$("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k}</button>`).join("");
+$("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k==="C"?"전체<br>지움":k}</button>`).join("");
 $("pad").onpointerdown=e=>e.preventDefault();
 $("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b){$("toast").hidden=true;press(b.dataset.k)}};
 $("expr").onblur=e=>{caret=e.target.selectionStart};

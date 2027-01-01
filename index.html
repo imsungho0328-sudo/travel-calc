@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>환율여행</title>
-<meta name="apple-mobile-web-app-title" content="환율여행">
+<title>환율가계부</title>
+<meta name="apple-mobile-web-app-title" content="환율가계부">
 <meta name="claude:search" content="여행지에서 쓰는 환율 계산기. 금액 칸에 1200+850×3처럼 식을 그대로 입력하면 바로 원화로 보여 준다. 통화를 고르고, 환율과 카드 수수료를 직접 고친다. 인원수로 나누고, 가계부에 분류별로 담고, 결과 아래 현금 쓰기, 카드 쓰기 버튼으로 바로 기록한다. 여행별로 예산과 현금 지갑 잔액, 오늘 쓸 수 있는 돈을 본다. 고른 나라의 국기가 배경에 깔린다. Travel currency converter, calculator and expense tracker, KRW.">
 <meta name="description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
-<meta property="og:type" content="website"><meta property="og:title" content="환율여행 - 여행 가계부·환율 계산기">
+<meta property="og:type" content="website"><meta property="og:title" content="환율가계부 - 여행 가계부·환율 계산기">
 <meta property="og:description" content="외국 가격표를 찍거나 금액을 넣으면 바로 원화로. 여행 가계부까지 무료로, 가입 없이.">
 <meta property="og:image" content="https://travel-calc-one.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -56,7 +56,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 
 #chips [aria-pressed=true]{background:var(--soft);border-color:var(--note);font-weight:600}
 #pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 #pad button{height:50px;border-radius:12px;background:var(--key);font-size:23px;font-weight:500;user-select:none;-webkit-user-select:none}
-#pad [data-k="⌫"]{font-size:17px}#pad .op{background:var(--soft)}
+#pad [data-k="⌫"]{font-size:17px}#pad [data-k="C"]{font-size:15px;line-height:1.15;padding:0}#pad .op{background:var(--soft)}
 #pad .eq{grid-column:span 3;background:var(--note);color:#fff}
 #pad button:active{filter:brightness(.88)}
 h2{font-size:20px;margin:0;font-weight:600}
@@ -138,7 +138,7 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <div id="tip" hidden><span id="tipt"></span><button id="tgo2">방법 보기</button><button id="tno" aria-label="안내 닫기">닫기</button></div>
 <header><div id="flag"></div>
 <div class="w">
-<div class="top"><h1>환율여행</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
+<div class="top"><h1>환율가계부</h1><button class="txt" id="swap">방향 바꾸기</button><button class="pill" id="cam" aria-label="가격표 촬영" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>촬영</button><button class="pill" id="pick" aria-haspopup="dialog"></button></div>
 <div class="amt"><input id="expr" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0"><label for="expr" id="from"></label></div>
 <div class="mid"><div id="parts" aria-label="항목별 금액"></div><div id="sum"></div></div>
 <div class="won"><div id="each"></div><button id="copy" aria-label="결과 복사"><output id="out" for="expr"></output></button></div>
@@ -192,8 +192,8 @@ h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.
 <script>
 {
 // RATES: 외화 1단위당 원화. build.py가 채웁니다.
-const RATES={"JPY": 8.19578, "USD": 1333.29, "EUR": 1420.39, "VND": 0.051308, "THB": 39.2271, "TWD": 40.3526, "CNY": 199.903, "HKD": 169.961, "PHP": 20.7438, "SGD": 1025.29, "MYR": 320.402, "IDR": 0.0722024, "GBP": 1701.32, "CHF": 1538.48, "AUD": 866.786, "NZD": 716.053, "CAD": 926.282, "TRY": 25.796, "CZK": 57.8936, "HUF": 3.89021, "MOP": 165.011, "KHR": 0.326414, "LAK": 0.0592336, "MNT": 0.367627, "INR": 14.2613, "AED": 363.047, "DKK": 189.925, "NOK": 133.541, "SEK": 126.426, "PLN": 319.926, "RON": 265.131, "RSD": 12.0857, "ALL": 15.9123, "BAM": 726.232, "MKD": 23.0382, "RUB": 16.1964, "GEL": 515.74, "AMD": 3.73785, "AZN": 784.196, "KZT": 2.94104, "UZS": 0.109421, "NPR": 8.90225, "LKR": 3.99224, "MVR": 86.5329, "PKR": 4.82307, "BDT": 10.6382, "BND": 1025.29, "QAR": 366.288, "SAR": 355.544, "OMR": 3467.59, "BHD": 3545.98, "KWD": 4280.64, "JOD": 1880.52, "ILS": 401.376, "EGP": 24.8035, "MAD": 129.444, "TND": 425.971, "KES": 10.2632, "TZS": 0.475413, "UGX": 0.308428, "RWF": 0.901292, "ZAR": 74.6749, "NAD": 74.6749, "ZMW": 58.6165, "MUR": 28.2297, "SCR": 93.2279, "MGA": 0.288462, "MXN": 66.9658, "BRL": 234.883, "ARS": 0.818316, "CLP": 1.30307, "PEN": 380.777, "COP": 0.389644, "BOB": 113.861, "PYG": 0.213497, "UYU": 32.2129, "CRC": 2.98422, "GTQ": 173.966, "DOP": 21.6675, "JMD": 8.45353, "BSD": 1333.29, "XPF": 11.8906}, BUILT=1798646386863;
-let rday="2026-12-30",got=0,failed=false; // rday: 환율 날짜, got: 서버에서 마지막으로 확인한 때
+const RATES={"JPY": 8.19164, "USD": 1331.96, "EUR": 1412.71, "VND": 0.0512312, "THB": 39.1523, "TWD": 40.2563, "CNY": 199.862, "HKD": 169.724, "PHP": 20.7293, "SGD": 1023.17, "MYR": 319.185, "IDR": 0.0720953, "GBP": 1694.8, "CHF": 1532.75, "AUD": 863.619, "NZD": 712.659, "CAD": 923.946, "TRY": 25.7259, "CZK": 57.6257, "HUF": 3.87897, "MOP": 164.781, "KHR": 0.325984, "LAK": 0.0591562, "MNT": 0.367075, "INR": 14.2364, "AED": 362.685, "DKK": 188.834, "NOK": 133.116, "SEK": 125.775, "PLN": 317.845, "RON": 263.828, "RSD": 12.0191, "ALL": 15.8586, "BAM": 722.321, "MKD": 22.9902, "RUB": 15.9516, "GEL": 515.425, "AMD": 3.72994, "AZN": 783.368, "KZT": 2.93616, "UZS": 0.108554, "NPR": 8.88744, "LKR": 3.99101, "MVR": 86.4196, "PKR": 4.8221, "BDT": 10.6242, "BND": 1023.17, "QAR": 365.923, "SAR": 355.189, "OMR": 3464.14, "BHD": 3542.45, "KWD": 4272.94, "JOD": 1878.65, "ILS": 398.04, "EGP": 24.9086, "MAD": 129.263, "TND": 424.759, "KES": 10.2498, "TZS": 0.474536, "UGX": 0.306859, "RWF": 0.899973, "ZAR": 74.1741, "NAD": 74.2105, "ZMW": 58.9885, "MUR": 28.5424, "SCR": 93.1923, "MGA": 0.288044, "MXN": 66.6113, "BRL": 233.78, "ARS": 0.817871, "CLP": 1.30212, "PEN": 380.647, "COP": 0.385433, "BOB": 113.016, "PYG": 0.21308, "UYU": 32.1729, "CRC": 2.97512, "GTQ": 173.71, "DOP": 21.5423, "JMD": 8.44349, "BSD": 1331.96, "XPF": 11.8281}, BUILT=1798778025610;
+let rday="2027-01-02",got=0,failed=false; // rday: 환율 날짜, got: 서버에서 마지막으로 확인한 때
 // 통화: [단위 이름, 표시 단위, 화면 색]
 const CUR={JPY:["엔",100,"#8d1f35"],USD:["달러",1,"#2c3f78"],EUR:["유로",1,"#1d3f8f"],VND:["동",100,"#9c2a1f"],THB:["밧",1,"#3b3577"],TWD:["대만 달러",1,"#a3202b"],CNY:["위안",1,"#a3231f"],HKD:["홍콩 달러",1,"#a3202b"],PHP:["페소",1,"#1f4699"],SGD:["싱가포르 달러",1,"#a02a3a"],MYR:["링깃",1,"#28407f"],IDR:["루피아",100,"#a3202b"],GBP:["파운드",1,"#26376f"],CHF:["프랑",1,"#a3201f"],AUD:["호주 달러",1,"#23366f"],NZD:["뉴질랜드 달러",1,"#23366f"],CAD:["캐나다 달러",1,"#a3202b"],TRY:["리라",1,"#a3202b"],CZK:["코루나",1,"#254a7d"],HUF:["포린트",100,"#8f3036"],MOP:["파타카",1,"#0e6650"],KHR:["리엘",100,"#2a3f83"],LAK:["킵",100,"#273f7a"],MNT:["투그릭",100,"#9c2530"],INR:["루피",1,"#8f4a14"],AED:["디르함",1,"#1c5f3c"],DKK:["크로네",1,"#a3202b"],NOK:["크로네",1,"#a3202b"],SEK:["크로나",1,"#23408a"],PLN:["즈워티",1,"#a3202b"],RON:["레우",1,"#23408a"],RSD:["디나르",1,"#23408a"],ALL:["레크",1,"#a3202b"],BAM:["마르카",1,"#23408a"],MKD:["데나르",1,"#a3202b"],RUB:["루블",1,"#23408a"],GEL:["라리",1,"#a3202b"],AMD:["드람",100,"#8f4a14"],AZN:["마나트",1,"#1f5f86"],KZT:["텡게",100,"#1f5f86"],UZS:["숨",1000,"#1f5f86"],NPR:["루피",1,"#7a2440"],LKR:["루피",100,"#7a2440"],MVR:["루피야",1,"#a3202b"],PKR:["루피",100,"#1c6540"],BDT:["타카",1,"#1c6540"],BND:["브루나이 달러",1,"#7a5410"],QAR:["리얄",1,"#7a2440"],SAR:["리얄",1,"#1c6540"],OMR:["리알",1,"#a3202b"],BHD:["디나르",1,"#a3202b"],KWD:["디나르",1,"#1c6540"],JOD:["디나르",1,"#3a3d46"],ILS:["셰켈",1,"#23408a"],EGP:["이집트 파운드",1,"#3a3d46"],MAD:["디르함",1,"#a3202b"],TND:["디나르",1,"#a3202b"],KES:["실링",1,"#3a3d46"],TZS:["실링",100,"#1c6540"],UGX:["실링",100,"#3a3d46"],RWF:["프랑",100,"#1f5f86"],ZAR:["랜드",1,"#1c6540"],NAD:["나미비아 달러",1,"#23408a"],ZMW:["콰차",1,"#1c6540"],MUR:["루피",1,"#a3202b"],SCR:["루피",1,"#23408a"],MGA:["아리아리",100,"#1c6540"],MXN:["페소",1,"#1c6540"],BRL:["헤알",1,"#1c6540"],ARS:["페소",100,"#1f5f86"],CLP:["페소",100,"#23408a"],PEN:["솔",1,"#a3202b"],COP:["페소",100,"#7a5410"],BOB:["볼리비아노",1,"#1c6540"],PYG:["과라니",100,"#a3202b"],UYU:["페소",1,"#1f5f86"],CRC:["콜론",100,"#23408a"],GTQ:["케찰",1,"#1f5f86"],DOP:["페소",1,"#23408a"],JMD:["자메이카 달러",1,"#1c6540"],BSD:["바하마 달러",1,"#1f5f86"],XPF:["퍼시픽 프랑",1,"#23408a"]};
 // 나라: [이름, 통화, 함께 찾을 말, 색(없으면 통화 색)]
@@ -312,7 +312,7 @@ function press(k){
 }
 const KEYS=["7","8","9","÷","⌫","4","5","6","×","C","1","2","3","−","(","0","00","000","+",")",".","%","="],
  NAME={C:"모두 지우기","⌫":"한 글자 지우기","÷":"나누기","×":"곱하기","−":"빼기","+":"더하기","%":"퍼센트","=":"계산","(":"여는 괄호",")":"닫는 괄호"};
-$("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k}</button>`).join("");
+$("pad").innerHTML=KEYS.map(k=>`<button data-k="${k}" class="${k==="="?"eq":/^\d|^\.$/.test(k)?"":"op"}"${NAME[k]?` aria-label="${NAME[k]}"`:""}>${k==="⌫"?"지움":k==="C"?"전체<br>지움":k}</button>`).join("");
 $("pad").onpointerdown=e=>e.preventDefault();
 $("pad").onclick=e=>{const b=e.target.closest("[data-k]");if(b){$("toast").hidden=true;press(b.dataset.k)}};
 $("expr").onblur=e=>{caret=e.target.selectionStart};
